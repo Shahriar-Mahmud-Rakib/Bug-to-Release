@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, BookOpen, ShieldCheck } from "lucide-react";
+import { Menu, X, BookOpen } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -66,15 +66,7 @@ export function Navbar() {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden items-center gap-2.5 md:flex">
-          <Link
-            href="/admin"
-            title="Admin Portal"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/15 px-3 py-2 text-xs font-mono font-medium text-white transition hover:bg-white/25"
-          >
-            <ShieldCheck className="h-3.5 w-3.5 text-[#FEF08A]" />
-            Admin
-          </Link>
+        <div className="hidden items-center md:flex">
           <Link
             href="/ebooks"
             className="inline-flex items-center gap-2 rounded-xl bg-[#FEF08A] px-4 py-2 text-sm font-bold text-[#0F172A] shadow-sm transition hover:bg-[#FDE047]"
@@ -109,13 +101,6 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/admin"
-              onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-sky-100 hover:bg-white/15 hover:text-white"
-            >
-              Admin Dashboard
-            </Link>
             <Link
               href="/ebooks"
               onClick={() => setOpen(false)}

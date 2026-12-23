@@ -46,11 +46,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable} dark h-full antialiased`}
+      className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-[#0B0F19] text-gray-100 selection:bg-[#7C3AED]/40 selection:text-white"
+        className="min-h-full flex flex-col bg-white text-slate-900 selection:bg-[#7C3AED]/15 selection:text-[#4F46E5]"
       >
         <Navbar />
         <main className="flex-1">{children}</main>

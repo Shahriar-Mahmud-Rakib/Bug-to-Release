@@ -36,30 +36,30 @@ export default function EbooksPage() {
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="max-w-3xl space-y-4">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#6366F1]/30 bg-[#6366F1]/10 px-3 py-1 font-mono text-xs text-[#A78BFA]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-xs text-[#4F46E5]">
           <BookOpen className="h-3.5 w-3.5" />
           Bug to Release Bookstore
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
           Practical SQA Playbooks for Real Engineering Teams
         </h1>
-        <p className="text-base leading-relaxed text-gray-300">
+        <p className="text-base leading-relaxed text-slate-600">
           Skip dry academic theory. Every e-book is packed with real defect
           patterns, Chrome DevTools workflows, API assertions, and release
           checklists you can apply on Monday morning.
         </p>
 
-        <div className="flex flex-wrap gap-4 pt-2 text-xs text-gray-400">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#1F2937] bg-[#111827] px-3 py-1.5">
-            <Smartphone className="h-3.5 w-3.5 text-[#10B981]" />
+        <div className="flex flex-wrap gap-4 pt-2 text-xs text-slate-600">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <Smartphone className="h-3.5 w-3.5 text-[#059669]" />
             bKash &amp; Rocket (BDT)
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#1F2937] bg-[#111827] px-3 py-1.5">
-            <Globe className="h-3.5 w-3.5 text-[#818CF8]" />
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <Globe className="h-3.5 w-3.5 text-[#4F46E5]" />
             Card / PayPal via Gumroad (USD)
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#1F2937] bg-[#111827] px-3 py-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#A78BFA]" />
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#7C3AED]" />
             Lifetime Updates Included
           </span>
         </div>
@@ -77,17 +77,17 @@ export default function EbooksPage() {
 
       {/* Book 1 Chapter Preview */}
       {book1 && (
-        <section className="mt-20 rounded-3xl border border-[#1F2937] bg-[#111827] p-8 sm:p-10">
+        <section className="mt-20 rounded-3xl border border-slate-200 bg-slate-50 p-8 sm:p-10">
           <div className="max-w-2xl">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#10B981]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#059669]">
               Inside Book 01
             </span>
-            <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
               Chapter-by-Chapter Preview
             </h2>
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-slate-600">
               Here&apos;s what you&apos;ll master inside{" "}
-              <strong className="text-gray-200">{book1.title}</strong>.
+              <strong className="text-slate-900">{book1.title}</strong>.
             </p>
           </div>
 
@@ -95,18 +95,18 @@ export default function EbooksPage() {
             {book1.chapters.map((chapter) => (
               <div
                 key={chapter.number}
-                className="rounded-2xl border border-[#1F2937] bg-[#0B0F19] p-5"
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
               >
-                <span className="font-mono text-xs font-bold text-[#818CF8]">
+                <span className="font-mono text-xs font-bold text-[#4F46E5]">
                   CHAPTER {chapter.number}
                 </span>
-                <h3 className="mt-1.5 text-base font-bold text-white">
+                <h3 className="mt-1.5 text-base font-bold text-slate-900">
                   {chapter.title}
                 </h3>
-                <ul className="mt-3 space-y-1.5 text-xs text-gray-400">
+                <ul className="mt-3 space-y-1.5 text-xs text-slate-600">
                   {chapter.topics.map((t) => (
                     <li key={t} className="flex items-start gap-2">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981]" />
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#059669]" />
                       <span>{t}</span>
                     </li>
                   ))}
@@ -120,8 +120,8 @@ export default function EbooksPage() {
       {/* FAQs */}
       <section className="mt-20">
         <div className="flex items-center gap-2">
-          <HelpCircle className="h-5 w-5 text-[#818CF8]" />
-          <h2 className="text-2xl font-bold text-white">
+          <HelpCircle className="h-5 w-5 text-[#4F46E5]" />
+          <h2 className="text-2xl font-bold text-slate-900">
             Frequently Asked Questions
           </h2>
         </div>
@@ -130,10 +130,10 @@ export default function EbooksPage() {
           {FAQS.map((faq) => (
             <div
               key={faq.q}
-              className="rounded-2xl border border-[#1F2937] bg-[#111827] p-6"
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
             >
-              <h3 className="font-semibold text-white">{faq.q}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-gray-400">
+              <h3 className="font-semibold text-slate-900">{faq.q}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 {faq.a}
               </p>
             </div>
@@ -143,4 +143,3 @@ export default function EbooksPage() {
     </div>
   );
 }
-

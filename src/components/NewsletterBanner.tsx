@@ -38,17 +38,17 @@ export function NewsletterBanner({ source = "blog-post" }: { source?: string }) 
   }
 
   return (
-    <div className="rounded-2xl border border-[#6366F1]/30 bg-gradient-to-br from-[#111827] via-[#111827] to-[#1E1B4B]/50 p-6 sm:p-8">
+    <div className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/80 via-white to-violet-50/80 p-6 sm:p-8 shadow-sm">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#818CF8]">
+          <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#4F46E5]">
             <Mail className="h-3.5 w-3.5" />
             Subscribe to Bug to Release
           </div>
-          <h3 className="text-lg font-bold text-white">
+          <h3 className="text-lg font-bold text-slate-900">
             Get Weekly SQA Playbooks & Release Checklists
           </h3>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-slate-600">
             Actionable DevTools, Postman, and test automation notes — zero
             fluff.
           </p>
@@ -64,7 +64,7 @@ export function NewsletterBanner({ source = "blog-post" }: { source?: string }) 
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="flex-1 rounded-lg border border-[#1F2937] bg-[#0B0F19] px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:border-[#6366F1] focus:outline-none"
+            className="flex-1 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-[#4F46E5] focus:outline-none"
           />
           <button
             type="submit"
@@ -83,7 +83,7 @@ export function NewsletterBanner({ source = "blog-post" }: { source?: string }) 
       {message && (
         <p
           className={`mt-3 flex items-center gap-1.5 text-xs ${
-            status === "success" ? "text-[#10B981]" : "text-rose-400"
+            status === "success" ? "text-[#059669]" : "text-rose-600"
           }`}
         >
           {status === "success" && <CheckCircle2 className="h-3.5 w-3.5" />}
@@ -93,4 +93,3 @@ export function NewsletterBanner({ source = "blog-post" }: { source?: string }) 
     </div>
   );
 }
-

@@ -47,7 +47,7 @@ export default function BlogPostPage({
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-gray-400">
+        <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-slate-500">
           Loading article...
         </div>
       }
@@ -77,7 +77,7 @@ async function CachedBlogPost({ slug }: { slug: string }) {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <Link
         href="/blog"
-        className="inline-flex items-center gap-1.5 font-mono text-xs text-gray-400 transition hover:text-white"
+        className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 transition hover:text-slate-900"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to all articles
@@ -86,30 +86,30 @@ async function CachedBlogPost({ slug }: { slug: string }) {
       {/* Header */}
       <header className="mt-6 max-w-3xl space-y-4">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-[#6366F1]/30 bg-[#6366F1]/10 px-3 py-1 font-mono text-xs font-medium text-[#A78BFA]">
+          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-xs font-medium text-[#4F46E5]">
             {post.category}
           </span>
-          <span className="inline-flex items-center gap-1 font-mono text-xs text-gray-400">
+          <span className="inline-flex items-center gap-1 font-mono text-xs text-slate-500">
             <Calendar className="h-3.5 w-3.5" />
             {post.date}
           </span>
-          <span className="inline-flex items-center gap-1 font-mono text-xs text-[#10B981]">
+          <span className="inline-flex items-center gap-1 font-mono text-xs text-[#059669]">
             <Clock className="h-3.5 w-3.5" />
             {post.readingTime}
           </span>
         </div>
 
-        <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.15]">
+        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl leading-[1.15]">
           {post.title}
         </h1>
-        <p className="text-base leading-relaxed text-gray-300 sm:text-lg">
+        <p className="text-base leading-relaxed text-slate-600 sm:text-lg">
           {post.description}
         </p>
 
-        <div className="flex items-center gap-2 pt-2 text-xs text-gray-400">
-          <User className="h-3.5 w-3.5 text-[#818CF8]" />
+        <div className="flex items-center gap-2 pt-2 text-xs text-slate-500">
+          <User className="h-3.5 w-3.5 text-[#4F46E5]" />
           <span>
-            Written by <strong className="text-gray-200">{post.author}</strong>
+            Written by <strong className="text-slate-900">{post.author}</strong>
           </span>
         </div>
       </header>
@@ -118,7 +118,7 @@ async function CachedBlogPost({ slug }: { slug: string }) {
       <div className="mt-12 grid gap-10 lg:grid-cols-12">
         {/* Main MDX Article */}
         <article className="lg:col-span-8 min-w-0">
-          <div className="mdx-content rounded-2xl border border-[#1F2937] bg-[#111827]/70 p-6 sm:p-10">
+          <div className="mdx-content rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
             <MDXRemote
               source={post.content}
               components={{
@@ -146,21 +146,21 @@ async function CachedBlogPost({ slug }: { slug: string }) {
             <NewsletterBanner source={`blog:${post.slug}`} />
 
             {book1 && (
-              <div className="rounded-2xl border border-[#10B981]/30 bg-[#111827] p-6 sm:p-8">
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 sm:p-8">
                 <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="space-y-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#10B981]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800">
                       <BookOpen className="h-3 w-3" />
                       Recommended Playbook
                     </span>
-                    <h3 className="text-xl font-bold text-white">
+                    <h3 className="text-xl font-bold text-slate-900">
                       {book1.title}
                     </h3>
-                    <p className="text-sm text-gray-400">{book1.subtitle}</p>
+                    <p className="text-sm text-slate-600">{book1.subtitle}</p>
                   </div>
                   <Link
                     href="/ebooks"
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6366F1] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#7C3AED]/20 transition hover:brightness-110"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#4F46E5]/20 transition hover:brightness-110"
                   >
                     Get the E-Book (৳{book1.priceBdt})
                     <ArrowRight className="h-4 w-4" />
@@ -175,9 +175,9 @@ async function CachedBlogPost({ slug }: { slug: string }) {
         <aside className="lg:col-span-4">
           <div className="sticky top-24 space-y-6">
             {post.headings.length > 0 && (
-              <div className="rounded-2xl border border-[#1F2937] bg-[#111827] p-6">
-                <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-gray-400">
-                  <List className="h-4 w-4 text-[#818CF8]" />
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <List className="h-4 w-4 text-[#4F46E5]" />
                   Table of Contents
                 </div>
                 <nav className="mt-4 space-y-2">
@@ -185,10 +185,10 @@ async function CachedBlogPost({ slug }: { slug: string }) {
                     <a
                       key={heading.id}
                       href={`#${heading.id}`}
-                      className={`block text-sm transition hover:text-white ${
+                      className={`block text-sm transition hover:text-[#4F46E5] ${
                         heading.level === 3
-                          ? "pl-4 text-xs text-gray-400"
-                          : "font-medium text-gray-300"
+                          ? "pl-4 text-xs text-slate-500"
+                          : "font-medium text-slate-700"
                       }`}
                     >
                       {heading.text}
@@ -199,15 +199,15 @@ async function CachedBlogPost({ slug }: { slug: string }) {
             )}
 
             {post.tags.length > 0 && (
-              <div className="rounded-2xl border border-[#1F2937] bg-[#111827] p-6">
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-gray-400">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
                   Topics
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-lg border border-[#1F2937] bg-[#0B0F19] px-2.5 py-1 font-mono text-xs text-gray-300"
+                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs text-slate-700"
                     >
                       #{tag}
                     </span>
@@ -221,4 +221,3 @@ async function CachedBlogPost({ slug }: { slug: string }) {
     </div>
   );
 }
-

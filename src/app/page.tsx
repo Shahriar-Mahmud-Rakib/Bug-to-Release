@@ -46,7 +46,7 @@ export default function HomePage() {
                 Practical SQA Playbooks, Chrome DevTools Forensics, Postman API
                 Testing Guides, and Engineering Insights by{" "}
                 <span className="font-semibold text-slate-900">
-                  {SITE_CONFIG.author.name}
+                  Bug to Release
                 </span>
                 . Built for QA Engineers and Business Analysts who ship
                 zero-surprise software.
@@ -302,7 +302,7 @@ export default function HomePage() {
               <div className="h-28 w-28 overflow-hidden rounded-2xl border-2 border-indigo-200 bg-slate-50 p-2 shadow-md">
                 <img
                   src="/logo.png"
-                  alt="Md. Rakibul Islam - Bug to Release"
+                  alt="Bug to Release"
                   className="h-full w-full object-contain rounded-xl"
                 />
               </div>
@@ -325,17 +325,16 @@ export default function HomePage() {
 
             <div className="space-y-4 lg:col-span-8">
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#059669]">
-                About the Author
+                About Bug to Release
               </span>
               <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
                 Bridging Business Analysis &amp; Real-World Software Quality
               </h2>
               <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-                I&apos;m <strong>Md. Rakibul Islam (Shahriar Mahmud)</strong>, a
-                Software Quality Assurance Engineer &amp; Business Analyst
-                passionate about turning ambiguous requirements into resilient,
-                bug-free software releases. Over my career, I&apos;ve
-                identified <strong>5,000+ defects</strong> and executed{" "}
+                <strong>Bug to Release</strong> is dedicated to turning
+                ambiguous requirements into resilient, bug-free software
+                releases. Built on real-world experience identifying{" "}
+                <strong>5,000+ defects</strong> and executing{" "}
                 <strong>1,200+ test cases</strong> across web, API, and
                 enterprise systems.
               </p>

@@ -2,7 +2,7 @@
 
 **From Finding Bugs to Confident Releases — Practical SQA Playbooks, Guides & Engineering Insights.**
 
-Personal brand, SQA blog, lead-magnet vault, and e-book store for **Md. Rakibul Islam (Shahriar Mahmud)**, Software Quality Assurance Engineer & Business Analyst.
+Personal brand, SQA blog, lead-magnet vault, and e-book store for **Bug to Release** — Software Quality Assurance & Business Analysis.
 
 ## Tech Stack
 
@@ -57,7 +57,7 @@ description: "Short SEO summary"
 date: "2026-12-23"
 category: "Manual QA" # Manual QA | API Testing | Automation | Security | Career
 tags: ["Chrome DevTools", "SQA"]
-author: "Md. Rakibul Islam (Shahriar Mahmud)"
+author: "Bug to Release"
 ---
 ```
 

@@ -6,7 +6,7 @@ import { getPaymentConfig, EBOOKS } from "@/lib/config";
 export const metadata: Metadata = {
   title: "SQA E-Books & Playbooks",
   description:
-    "Practical SQA E-Books by Md. Rakibul Islam (Shahriar Mahmud) — Manual QA, Chrome DevTools, Postman API Testing, Performance, Security & Playwright Automation.",
+    "Practical SQA E-Books by Bug to Release — Manual QA, Chrome DevTools, Postman API Testing, Performance, Security & Playwright Automation.",
 };
 
 const FAQS = [

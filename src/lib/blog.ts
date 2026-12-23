@@ -84,8 +84,7 @@ export function getAllPosts(): BlogPostMeta[] {
       category: (data.category as string) || "Manual QA",
       tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
       readingTime: stats.text,
-      author:
-        (data.author as string) || "Md. Rakibul Islam (Shahriar Mahmud)",
+      author: (data.author as string) || "Bug to Release",
       featured: Boolean(data.featured),
     } satisfies BlogPostMeta;
   });
@@ -118,7 +117,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
     category: (data.category as string) || "Manual QA",
     tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
     readingTime: stats.text,
-    author: (data.author as string) || "Md. Rakibul Islam (Shahriar Mahmud)",
+    author: (data.author as string) || "Bug to Release",
     featured: Boolean(data.featured),
     content,
     headings: extractHeadings(content),

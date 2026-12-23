@@ -35,8 +35,6 @@ export const metadata: Metadata = {
     "Chrome DevTools",
     "Playwright",
     "Bug to Release",
-    "Md. Rakibul Islam",
-    "Shahriar Mahmud",
   ],
   authors: [{ name: SITE_CONFIG.author.name }],
 };

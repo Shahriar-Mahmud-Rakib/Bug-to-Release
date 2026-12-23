@@ -31,9 +31,9 @@ export const SITE_CONFIG = {
   tagline:
     "From Finding Bugs to Confident Releases — Practical SQA Playbooks, Guides & Engineering Insights.",
   author: {
-    name: "Md. Rakibul Islam (Shahriar Mahmud)",
-    shortName: "Rakibul Islam",
-    role: "Software Quality Assurance Engineer & Business Analyst",
+    name: "Bug to Release",
+    shortName: "Bug to Release",
+    role: "Software Quality Assurance & Business Analysis",
     defectsIdentified: "5,000+",
     testCasesExecuted: "1,200+",
     newsletterSubscribers: "260+",
@@ -44,7 +44,7 @@ export const SITE_CONFIG = {
     portfolioUrl: "https://shahriar-mahmud-rakib.github.io/portfolio/",
     whatsappNumber: "+8801772173075",
     whatsappUrl: "https://wa.me/8801772173075",
-    email: "rakib.sqa@bugtorelease.dev",
+    email: "hello@bugtorelease.dev",
   },
   leadMagnet: {
     title: "50+ Real-World QA & Chrome DevTools Checklist (PDF)",

@@ -156,7 +156,7 @@ export default function AdminPage() {
             `[Bug to Release] Your E-Book Download Link — ${order.book_title}`
           );
           const body = encodeURIComponent(
-            `Hi ${order.name},\n\nThank you for purchasing "${order.book_title}" via ${order.payment_method} (TrxID: ${order.transaction_id}).\n\nYour payment is verified! You can download your copy here:\n${window.location.origin}/downloads/50-real-world-qa-devtools-checklist.pdf\n\nHappy testing!\nMd. Rakibul Islam (Shahriar Mahmud)\nBug to Release`
+            `Hi ${order.name},\n\nThank you for purchasing "${order.book_title}" via ${order.payment_method} (TrxID: ${order.transaction_id}).\n\nYour payment is verified! You can download your copy here:\n${window.location.origin}/downloads/50-real-world-qa-devtools-checklist.pdf\n\nHappy testing!\nBug to Release`
           );
           window.open(`mailto:${order.email}?subject=${subject}&body=${body}`);
         }

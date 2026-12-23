@@ -15,14 +15,14 @@ export default function BlogPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="max-w-3xl space-y-4">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-xs text-[#4F46E5]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-medium text-[#0369A1]">
           <Terminal className="h-3.5 w-3.5" />
           Bug to Release Engineering Blog
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl">
           Practical SQA Guides &amp; Teardowns
         </h1>
-        <p className="text-base leading-relaxed text-slate-600">
+        <p className="text-base leading-relaxed text-[#334155]">
           Field notes on finding elusive defects, automating API assertions, and
           building release confidence.
         </p>

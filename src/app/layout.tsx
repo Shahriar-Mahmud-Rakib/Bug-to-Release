@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-white text-slate-900 selection:bg-[#7C3AED]/15 selection:text-[#4F46E5]"
+        className="min-h-full flex flex-col bg-white text-[#334155] selection:bg-[#E0F2FE] selection:text-[#0369A1]"
       >
         <Navbar />
         <main className="flex-1">{children}</main>

@@ -26,16 +26,16 @@ export function Navbar() {
           className="flex items-center gap-2.5 group focus:outline-none"
           onClick={() => setOpen(false)}
         >
-          <div className="relative h-9 w-9 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-0.5 transition group-hover:border-[#6366F1]">
+          <div className="relative h-9 w-9 overflow-hidden rounded-lg border border-[#BAE6FD] bg-[#F0F9FF] p-0.5 transition group-hover:border-[#0284C7]">
             <img
               src="/logo.png"
               alt="Bug to Release Logo"
               className="h-full w-full object-contain rounded-md"
             />
           </div>
-          <span className="font-mono text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-            <span className="text-[#4F46E5]">&lt;</span> Bug to Release{" "}
-            <span className="text-[#059669]">/&gt;</span>
+          <span className="font-mono text-base font-bold tracking-tight text-[#0F172A] sm:text-lg">
+            <span className="text-[#0284C7]">&lt;</span> Bug to Release{" "}
+            <span className="text-[#15803D]">/&gt;</span>
           </span>
         </Link>
 
@@ -55,8 +55,8 @@ export function Navbar() {
                 href={link.href}
                 className={`rounded-lg px-3.5 py-2 text-sm font-medium transition ${
                   isActive
-                    ? "bg-slate-100 text-slate-900 border border-slate-200"
-                    : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900"
+                    ? "border border-[#BAE6FD] bg-[#E0F2FE] text-[#0369A1]"
+                    : "text-[#334155] hover:bg-[#F0F9FF] hover:text-[#0284C7]"
                 }`}
               >
                 {link.label}
@@ -70,14 +70,14 @@ export function Navbar() {
           <Link
             href="/admin"
             title="Admin Portal"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-mono text-slate-600 transition hover:border-[#6366F1]/50 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-xs font-mono font-medium text-[#334155] transition hover:border-[#38BDF8] hover:text-[#0369A1]"
           >
-            <ShieldCheck className="h-3.5 w-3.5 text-[#059669]" />
+            <ShieldCheck className="h-3.5 w-3.5 text-[#15803D]" />
             Admin
           </Link>
           <Link
             href="/ebooks"
-            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] px-4 py-2 text-sm font-semibold text-white shadow-md shadow-[#4F46E5]/20 transition hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#0284C7] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0369A1]"
           >
             <BookOpen className="h-4 w-4" />
             Get the QA Playbook
@@ -88,7 +88,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-2 text-slate-700 hover:text-slate-900 md:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-[#F8FAFC] p-2 text-[#334155] hover:text-[#0F172A] md:hidden"
           aria-label="Toggle navigation menu"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -104,7 +104,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#334155] hover:bg-[#F0F9FF] hover:text-[#0284C7]"
               >
                 {link.label}
               </Link>
@@ -112,14 +112,14 @@ export function Navbar() {
             <Link
               href="/admin"
               onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#64748B] hover:bg-[#F0F9FF] hover:text-[#0F172A]"
             >
               Admin Dashboard
             </Link>
             <Link
               href="/ebooks"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] px-4 py-2.5 text-sm font-semibold text-white"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0369A1]"
             >
               <BookOpen className="h-4 w-4" />
               Get the QA Playbook

@@ -21,51 +21,53 @@ export function TocModal({ book, onClose, onBuyClick }: TocModalProps) {
       onClick={onClose}
     >
       <div
-        className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8"
+        className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close Table of Contents"
-          className="absolute right-4 top-4 rounded-lg border border-slate-200 bg-slate-50 p-2 text-slate-500 transition hover:text-slate-900"
+          className="absolute right-4 top-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2 text-[#64748B] transition hover:text-[#0F172A]"
         >
           <X className="h-4 w-4" />
         </button>
 
         <div className="pr-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-xs text-[#4F46E5]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-medium text-[#0369A1]">
             <BookOpen className="h-3.5 w-3.5" />
             Table of Contents
           </span>
           <h3
             id="toc-modal-title"
-            className="mt-3 text-xl font-bold text-slate-900 sm:text-2xl"
+            className="mt-3 text-xl font-bold text-[#0F172A] sm:text-2xl"
           >
             {book.title}
           </h3>
-          <p className="mt-1 text-sm text-slate-600">{book.subtitle}</p>
+          <p className="mt-1 text-sm text-[#334155]">{book.subtitle}</p>
         </div>
 
         <div className="mt-6 space-y-4">
           {book.chapters.map((chapter) => (
             <div
               key={chapter.number}
-              className="rounded-xl border border-slate-200 bg-slate-50 p-4"
+              className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-indigo-100 font-mono text-xs font-bold text-[#4F46E5]">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#E0F2FE] font-mono text-xs font-bold text-[#0369A1]">
                   {chapter.number}
                 </span>
-                <h4 className="font-semibold text-slate-900">{chapter.title}</h4>
+                <h4 className="font-semibold text-[#0F172A]">
+                  {chapter.title}
+                </h4>
               </div>
               <ul className="mt-3 space-y-1.5 pl-10">
                 {chapter.topics.map((topic) => (
                   <li
                     key={topic}
-                    className="flex items-start gap-2 text-sm text-slate-700"
+                    className="flex items-start gap-2 text-sm text-[#334155]"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" />
                     <span>{topic}</span>
                   </li>
                 ))}
@@ -74,9 +76,10 @@ export function TocModal({ book, onClose, onBuyClick }: TocModalProps) {
           ))}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
-          <div className="text-sm text-slate-500">
-            Format: <span className="text-slate-900 font-medium">{book.format}</span>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-5">
+          <div className="text-sm text-[#64748B]">
+            Format:{" "}
+            <span className="font-medium text-[#0F172A]">{book.format}</span>
           </div>
           {onBuyClick && book.status !== "upcoming" && (
             <button
@@ -85,7 +88,7 @@ export function TocModal({ book, onClose, onBuyClick }: TocModalProps) {
                 onClose();
                 onBuyClick(book);
               }}
-              className="rounded-lg bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
+              className="rounded-lg bg-[#0284C7] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0369A1]"
             >
               Get This E-Book (৳{book.priceBdt})
             </button>

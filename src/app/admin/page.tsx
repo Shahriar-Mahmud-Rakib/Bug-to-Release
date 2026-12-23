@@ -205,7 +205,7 @@ export default function AdminPage() {
   if (checkingAuth) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-7 w-7 animate-spin text-[#4F46E5]" />
+        <Loader2 className="h-7 w-7 animate-spin text-[#0284C7]" />
       </div>
     );
   }
@@ -213,22 +213,24 @@ export default function AdminPage() {
   if (!authenticated) {
     return (
       <div className="mx-auto flex min-h-[70vh] max-w-md items-center px-4 py-16">
-        <div className="w-full rounded-2xl border border-slate-200 bg-white p-8 shadow-xl">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-indigo-200 bg-indigo-50">
-            <Lock className="h-6 w-6 text-[#4F46E5]" />
+        <div className="w-full rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-md">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#38BDF8] bg-[#E0F2FE]">
+            <Lock className="h-6 w-6 text-[#0369A1]" />
           </div>
-          <h1 className="mt-5 text-2xl font-bold text-slate-900">
+          <h1 className="mt-5 text-2xl font-bold text-[#0F172A]">
             Admin Dashboard
           </h1>
-          <p className="mt-1.5 text-sm text-slate-600">
+          <p className="mt-1.5 text-sm text-[#334155]">
             Enter your{" "}
-            <code className="font-mono text-slate-900">ADMIN_PASSWORD</code> to
-            manage e-book orders, bKash/Rocket TrxIDs, and subscriber leads.
+            <code className="font-mono font-semibold text-[#0F172A]">
+              ADMIN_PASSWORD
+            </code>{" "}
+            to manage e-book orders, bKash/Rocket TrxIDs, and subscriber leads.
           </p>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-700">
+              <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
                 Admin Password
               </label>
               <input
@@ -237,7 +239,7 @@ export default function AdminPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-[#4F46E5] focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none"
               />
             </div>
 
@@ -248,7 +250,7 @@ export default function AdminPage() {
             <button
               type="submit"
               disabled={loggingIn}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0369A1] disabled:opacity-60"
             >
               {loggingIn ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -270,18 +272,18 @@ export default function AdminPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-6 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-[#059669]" />
-            <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+            <ShieldCheck className="h-5 w-5 text-[#15803D]" />
+            <h1 className="text-2xl font-bold text-[#0F172A] sm:text-3xl">
               Bug to Release Admin
             </h1>
           </div>
-          <p className="mt-1 flex items-center gap-2 font-mono text-xs text-slate-500">
-            <Database className="h-3.5 w-3.5 text-[#4F46E5]" />
+          <p className="mt-1 flex items-center gap-2 font-mono text-xs text-[#64748B]">
+            <Database className="h-3.5 w-3.5 text-[#0284C7]" />
             Storage Mode:{" "}
-            <span className="text-slate-900 font-medium">
+            <span className="font-medium text-[#0F172A]">
               {storageMode === "supabase"
                 ? "Supabase PostgreSQL"
                 : "Local JSON Fallback (/data/*.json)"}
@@ -294,7 +296,7 @@ export default function AdminPage() {
             type="button"
             onClick={() => fetchAllData()}
             disabled={loadingData}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 transition hover:border-[#4F46E5]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] transition hover:border-[#0284C7]"
           >
             <RefreshCw
               className={`h-3.5 w-3.5 ${loadingData ? "animate-spin" : ""}`}
@@ -304,7 +306,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-rose-600 transition hover:border-rose-300 hover:bg-rose-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-rose-600 transition hover:border-rose-300 hover:bg-rose-50"
           >
             <LogOut className="h-3.5 w-3.5" />
             Logout
@@ -313,39 +315,41 @@ export default function AdminPage() {
       </div>
 
       {toast && (
-        <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#059669]" />
+        <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#86EFAC] bg-[#DCFCE7] px-4 py-3 text-sm font-medium text-[#15803D]">
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           {toast}
         </div>
       )}
 
       {/* Metrics */}
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <p className="font-mono text-xs text-slate-500">Total Orders</p>
-          <p className="mt-2 text-2xl font-bold text-slate-900">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
+          <p className="font-mono text-xs text-[#64748B]">Total Orders</p>
+          <p className="mt-2 text-2xl font-bold text-[#0F172A]">
             {orders.length}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <p className="font-mono text-xs text-slate-500">
+        <div className="rounded-2xl border border-[#FACC15] bg-[#FEFCE8] p-5 shadow-sm">
+          <p className="font-mono text-xs font-medium text-[#713F12]">
             Pending Verification
           </p>
-          <p className="mt-2 text-2xl font-bold text-amber-600">
+          <p className="mt-2 text-2xl font-bold text-[#0F172A]">
             {pendingCount}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <p className="font-mono text-xs text-slate-500">Verified Revenue</p>
-          <p className="mt-2 text-2xl font-bold text-[#059669]">
+        <div className="rounded-2xl border border-[#86EFAC] bg-[#DCFCE7] p-5 shadow-sm">
+          <p className="font-mono text-xs font-medium text-[#15803D]">
+            Verified Revenue
+          </p>
+          <p className="mt-2 text-2xl font-bold text-[#15803D]">
             ৳{verifiedRevenue}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <p className="font-mono text-xs text-slate-500">
+        <div className="rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-5 shadow-sm">
+          <p className="font-mono text-xs font-medium text-[#0369A1]">
             Subscribers &amp; Leads
           </p>
-          <p className="mt-2 text-2xl font-bold text-[#4F46E5]">
+          <p className="mt-2 text-2xl font-bold text-[#0284C7]">
             {subscribers.length + leads.length}
           </p>
         </div>
@@ -353,14 +357,14 @@ export default function AdminPage() {
 
       {/* Tabs */}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+        <div className="flex rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1">
           <button
             type="button"
             onClick={() => setActiveTab("orders")}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
               activeTab === "orders"
-                ? "bg-white text-slate-900 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-[#0284C7] text-white shadow-sm"
+                : "text-[#334155] hover:text-[#0F172A]"
             }`}
           >
             <ShoppingBag className="h-4 w-4" />
@@ -371,8 +375,8 @@ export default function AdminPage() {
             onClick={() => setActiveTab("audience")}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
               activeTab === "audience"
-                ? "bg-white text-slate-900 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-[#0284C7] text-white shadow-sm"
+                : "text-[#334155] hover:text-[#0F172A]"
             }`}
           >
             <Users className="h-4 w-4" />
@@ -384,7 +388,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={exportCsv}
-            className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#86EFAC] bg-[#DCFCE7] px-4 py-2 text-xs font-semibold text-[#15803D] transition hover:brightness-95"
           >
             <Download className="h-4 w-4" />
             Export CSV
@@ -394,10 +398,10 @@ export default function AdminPage() {
 
       {/* Orders Tab */}
       {activeTab === "orders" && (
-        <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <div className="mt-6 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 font-mono text-xs uppercase text-slate-500">
+              <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] font-mono text-xs uppercase text-[#64748B]">
                 <tr>
                   <th className="px-5 py-3.5">Customer</th>
                   <th className="px-5 py-3.5">Book</th>
@@ -407,33 +411,33 @@ export default function AdminPage() {
                   <th className="px-5 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {orders.length === 0 ? (
                   <tr>
                     <td
                       colSpan={6}
-                      className="px-5 py-10 text-center text-slate-500"
+                      className="px-5 py-10 text-center text-[#64748B]"
                     >
                       No orders yet.
                     </td>
                   </tr>
                 ) : (
                   orders.map((order) => (
-                    <tr key={order.id} className="hover:bg-slate-50/70">
+                    <tr key={order.id} className="hover:bg-[#F8FAFC]">
                       <td className="px-5 py-4">
-                        <p className="font-semibold text-slate-900">
+                        <p className="font-semibold text-[#0F172A]">
                           {order.name}
                         </p>
-                        <p className="text-xs text-slate-600">{order.email}</p>
-                        <p className="font-mono text-xs text-slate-500">
+                        <p className="text-xs text-[#334155]">{order.email}</p>
+                        <p className="font-mono text-xs text-[#64748B]">
                           {order.whatsapp}
                         </p>
                       </td>
                       <td className="px-5 py-4 max-w-xs">
-                        <p className="font-medium text-slate-800">
+                        <p className="font-medium text-[#0F172A]">
                           {order.book_title}
                         </p>
-                        <p className="font-mono text-xs text-slate-500">
+                        <p className="font-mono text-xs text-[#64748B]">
                           {new Date(order.created_at).toLocaleDateString()}
                         </p>
                       </td>
@@ -449,21 +453,21 @@ export default function AdminPage() {
                         >
                           {order.payment_method}
                         </span>
-                        <p className="mt-1 font-mono text-xs text-slate-900">
+                        <p className="mt-1 font-mono text-xs text-[#0F172A]">
                           ৳{order.amount_bdt}
                         </p>
                       </td>
-                      <td className="px-5 py-4 font-mono text-xs font-bold text-[#4F46E5]">
+                      <td className="px-5 py-4 font-mono text-xs font-bold text-[#0284C7]">
                         {order.transaction_id}
                       </td>
                       <td className="px-5 py-4">
                         <span
                           className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold ${
                             order.status === "verified"
-                              ? "bg-emerald-50 text-emerald-700"
+                              ? "bg-[#DCFCE7] text-[#15803D]"
                               : order.status === "rejected"
                               ? "bg-rose-50 text-rose-700"
-                              : "bg-amber-50 text-amber-700"
+                              : "bg-[#FEF9C3] text-[#713F12]"
                           }`}
                         >
                           {order.status}
@@ -478,7 +482,7 @@ export default function AdminPage() {
                               onClick={() =>
                                 handleStatusChange(order, "verified", true)
                               }
-                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#059669] px-3 py-1.5 text-xs font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0284C7] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0369A1] disabled:opacity-50"
                             >
                               <Send className="h-3.5 w-3.5" />
                               Verify &amp; Send Link
@@ -492,7 +496,7 @@ export default function AdminPage() {
                                 handleStatusChange(order, "rejected", false)
                               }
                               title="Reject Order"
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-rose-600 hover:border-rose-300 hover:bg-rose-50"
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs text-rose-600 hover:border-rose-300 hover:bg-rose-50"
                             >
                               <XCircle className="h-3.5 w-3.5" />
                             </button>
@@ -512,16 +516,16 @@ export default function AdminPage() {
       {activeTab === "audience" && (
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           {/* Newsletter Subscribers */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
             <div className="flex items-center gap-2">
-              <Mail className="h-4 w-4 text-[#4F46E5]" />
-              <h2 className="text-lg font-bold text-slate-900">
+              <Mail className="h-4 w-4 text-[#0284C7]" />
+              <h2 className="text-lg font-bold text-[#0F172A]">
                 Newsletter Subscribers ({subscribers.length})
               </h2>
             </div>
-            <div className="mt-4 divide-y divide-slate-100">
+            <div className="mt-4 divide-y divide-[#E2E8F0]">
               {subscribers.length === 0 ? (
-                <p className="py-6 text-sm text-slate-500">
+                <p className="py-6 text-sm text-[#64748B]">
                   No subscribers yet.
                 </p>
               ) : (
@@ -531,12 +535,12 @@ export default function AdminPage() {
                     className="flex items-center justify-between py-3 text-sm"
                   >
                     <div>
-                      <p className="font-medium text-slate-900">{sub.email}</p>
-                      <p className="font-mono text-xs text-slate-500">
+                      <p className="font-medium text-[#0F172A]">{sub.email}</p>
+                      <p className="font-mono text-xs text-[#64748B]">
                         Source: {sub.source}
                       </p>
                     </div>
-                    <span className="font-mono text-xs text-slate-500">
+                    <span className="font-mono text-xs text-[#64748B]">
                       {new Date(sub.created_at).toLocaleDateString()}
                     </span>
                   </div>
@@ -546,16 +550,16 @@ export default function AdminPage() {
           </div>
 
           {/* Lead Magnets & Waitlists */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
             <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-[#059669]" />
-              <h2 className="text-lg font-bold text-slate-900">
+              <Users className="h-4 w-4 text-[#15803D]" />
+              <h2 className="text-lg font-bold text-[#0F172A]">
                 Free Vault &amp; Waitlist Leads ({leads.length})
               </h2>
             </div>
-            <div className="mt-4 divide-y divide-slate-100">
+            <div className="mt-4 divide-y divide-[#E2E8F0]">
               {leads.length === 0 ? (
-                <p className="py-6 text-sm text-slate-500">No leads yet.</p>
+                <p className="py-6 text-sm text-[#64748B]">No leads yet.</p>
               ) : (
                 leads.map((lead) => (
                   <div
@@ -563,15 +567,15 @@ export default function AdminPage() {
                     className="flex items-start justify-between gap-3 py-3 text-sm"
                   >
                     <div>
-                      <p className="font-medium text-slate-900">
+                      <p className="font-medium text-[#0F172A]">
                         {lead.name ? `${lead.name} — ` : ""}
                         {lead.email}
                       </p>
-                      <p className="text-xs text-[#4F46E5]">
+                      <p className="text-xs font-medium text-[#0284C7]">
                         {lead.resource_name}
                       </p>
                     </div>
-                    <span className="shrink-0 font-mono text-xs text-slate-500">
+                    <span className="shrink-0 font-mono text-xs text-[#64748B]">
                       {new Date(lead.created_at).toLocaleDateString()}
                     </span>
                   </div>

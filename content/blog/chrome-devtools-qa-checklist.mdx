@@ -1,0 +1,83 @@
+---
+title: "12 Chrome DevTools QA Checks That Catch Production Bugs Before Release"
+description: "Stop guessing why a button failed in staging. Use these 12 practical Chrome DevTools Network, Console, and Storage checks to isolate root causes in seconds."
+date: "2026-12-20"
+category: "Manual QA"
+tags: ["Chrome DevTools", "Manual QA", "Debugging", "Network"]
+author: "Md. Rakibul Islam (Shahriar Mahmud)"
+featured: true
+---
+
+Great QA engineers don't just report *"Submit button doesn't work."* They open **Chrome DevTools**, inspect the failing HTTP payload, capture the console stack trace, and hand developers an actionable root cause.
+
+After identifying **5,000+ defects** across web and SaaS products, these are the exact Chrome DevTools checks I run before signing off on any release.
+
+## 1. Preserve Logs Across Redirects
+
+By default, Chrome clears the **Network** and **Console** tabs whenever a page reloads or redirects (like during OAuth login or payment gateway callbacks).
+
+1. Open **Network** -> check **Preserve log**.
+2. Open **Console** -> click the gear icon -> check **Preserve log upon navigation**.
+
+Without this, transient `401 Unauthorized` or `500` errors during login redirects vanish before you can screenshot them.
+
+## 2. Filter by Fetch/XHR and Status Codes
+
+When testing a complex dashboard with 80+ asset requests, noise hides bugs. Use Chrome DevTools' built-in filter bar:
+
+```text
+status-code:500
+status-code:400
+method:POST larger-than:50k
+```
+
+You can also click **Fetch/XHR** to isolate REST/GraphQL calls from images and fonts.
+
+## 3. Replay and Tamper with XHR Requests
+
+Found a validation bug on the backend? Right-click any request in the **Network** tab and select **Copy -> Copy as fetch (Node.js)** or **Copy as cURL**. Even faster, run a quick replay directly in the **Console**:
+
+```javascript
+// Replay a failed POST request with a boundary-value payload
+fetch("/api/orders", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    quantity: -1,
+    couponCode: "SAVE30"
+  })
+})
+  .then((res) => res.json())
+  .then((data) => console.table(data));
+```
+
+If the backend accepts `quantity: -1`, you just uncovered a critical server-side validation gap!
+
+## 4. Test Slow 3G & Offline States
+
+Users don't browse on gigabit fiber. In the **Network** tab, switch **No throttling** to **Slow 3G** or **Offline**, then click **Submit** twice rapidly.
+
+Watch for:
+- Missing loading spinners or disabled submit buttons (double-charge bugs!)
+- Unhandled promise rejections when `fetch` fails offline
+- Stale UI state after reconnecting
+
+## 5. Inspect Application Storage & JWT Expiry
+
+Open the **Application** tab to inspect `LocalStorage`, `SessionStorage`, and `Cookies`:
+
+- Are auth tokens stored with `HttpOnly` and `Secure` flags?
+- Does logging out actually clear all session keys?
+- What happens if you manually corrupt a token value in `LocalStorage` and refresh?
+
+## 6. Catch Silent Console Errors & Warnings
+
+Even when the UI looks fine, check the **Console** for:
+- React hydration mismatches
+- Uncaught `TypeError: Cannot read properties of undefined`
+- Mixed-content warnings (`http://` assets on an `https://` page)
+
+## 7. Export HAR Files for Developers
+
+When a bug is intermittent, right-click inside the Network waterfall and choose **Save all as HAR with content**. Attach that `.har` file to your Jira/Linear ticket so engineers can inspect every header, timing, and payload offline.
+

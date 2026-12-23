@@ -1,0 +1,56 @@
+---
+title: "How to Write Bug Reports That Never Get Marked 'Cannot Reproduce'"
+description: "A practical template and mindset shift for SQA engineers to write clear, high-signal bug reports that developers fix on the first pass."
+date: "2026-12-10"
+category: "Career"
+tags: ["Bug Reporting", "Manual QA", "Jira", "Communication"]
+author: "Md. Rakibul Islam (Shahriar Mahmud)"
+featured: false
+---
+
+Nothing slows down a release sprint faster than ping-ponging a ticket back and forth with *"Cannot reproduce on my machine."*
+
+When you bridge **SQA** and **Business Analysis**, your job isn't just finding a defect—it's making the defect effortless to understand, reproduce, and verify.
+
+## The Anatomy of a High-Signal Bug Report
+
+Every bug report should answer four questions in under 20 seconds:
+
+1. **Where** did it happen? (Environment, build/commit, browser, viewport)
+2. **What** did you do? (Minimal, numbered reproduction steps)
+3. **What** happened vs. **What** should happen? (Actual vs. Expected)
+4. **What proof** do you have? (Screenshot, console log, network response, or HAR)
+
+## A Reusable Markdown Template
+
+Copy this template into Jira, Linear, or GitHub Issues:
+
+```markdown
+### Summary
+[Checkout] Submitting a bKash order with leading spaces in TrxID fails silently
+
+### Environment
+- URL: https://staging.bugtorelease.dev/ebooks
+- Browser: Chrome 131 (macOS / 1440x900)
+- Account/Role: Guest user
+
+### Steps to Reproduce
+1. Open the E-Books page and click "Buy with bKash / Nagad".
+2. Fill in Name, Email, and WhatsApp.
+3. Enter `" BKH9X4M2P1"` (with a leading space) in Transaction ID.
+4. Click "Submit Order".
+
+### Expected Result
+Input should be trimmed automatically and the order should save with status `pending`.
+
+### Actual Result
+API returns `400 Bad Request` (`Invalid transaction_id format`) and modal shows no error banner.
+```
+
+## Severity vs. Priority: Speak the Business Language
+
+- **Severity** measures technical impact (e.g., *Critical: Checkout crashes for all mobile users*).
+- **Priority** measures business urgency (e.g., *P0: Must fix before tonight's campaign launch*).
+
+Always explain **user & business impact** in one sentence so Product Managers and Tech Leads can triage without extra meetings.
+

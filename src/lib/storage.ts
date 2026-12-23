@@ -1,0 +1,333 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import crypto from "node:crypto";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
+export type PaymentMethod = "bKash" | "Nagad";
+export type OrderStatus = "pending" | "verified" | "rejected";
+
+export interface EbookOrder {
+  id: string;
+  name: string;
+  email: string;
+  whatsapp: string;
+  book_id: string;
+  book_title: string;
+  amount_bdt: number;
+  payment_method: PaymentMethod;
+  transaction_id: string;
+  status: OrderStatus;
+  created_at: string;
+  verified_at?: string | null;
+}
+
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  source: string;
+  created_at: string;
+}
+
+export interface ResourceLead {
+  id: string;
+  name?: string | null;
+  email: string;
+  resource_name: string;
+  created_at: string;
+}
+
+const DATA_DIR = path.join(process.cwd(), "data");
+const ORDERS_FILE = path.join(DATA_DIR, "orders.json");
+const SUBSCRIBERS_FILE = path.join(DATA_DIR, "subscribers.json");
+const LEADS_FILE = path.join(DATA_DIR, "leads.json");
+
+function getSupabaseClient(): SupabaseClient | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+  if (!url || !key) return null;
+  return createClient(url, key);
+}
+
+export function getStorageMode(): "supabase" | "local-json" {
+  return getSupabaseClient() ? "supabase" : "local-json";
+}
+
+const SEED_ORDERS: EbookOrder[] = [
+  {
+    id: "ord-1001",
+    name: "Tanvir Ahmed",
+    email: "tanvir.qa@example.com",
+    whatsapp: "+8801711223344",
+    book_id: "book-1",
+    book_title: "Practical Manual QA, API & DevTools Handbook",
+    amount_bdt: 490,
+    payment_method: "bKash",
+    transaction_id: "BKH9X4M2P1",
+    status: "verified",
+    created_at: "2026-12-20T09:30:00.000Z",
+    verified_at: "2026-12-20T10:15:00.000Z",
+  },
+  {
+    id: "ord-1002",
+    name: "Nusrat Jahan",
+    email: "nusrat.sqa@example.com",
+    whatsapp: "+8801819887766",
+    book_id: "bundle",
+    book_title: "Complete Full-Stack SQA Bundle",
+    amount_bdt: 1240,
+    payment_method: "Nagad",
+    transaction_id: "NGD7K2L8Q9",
+    status: "pending",
+    created_at: "2026-12-22T14:10:00.000Z",
+    verified_at: null,
+  },
+];
+
+const SEED_SUBSCRIBERS: NewsletterSubscriber[] = [
+  {
+    id: "sub-1001",
+    email: "farhan.tester@example.com",
+    source: "footer",
+    created_at: "2026-12-18T11:00:00.000Z",
+  },
+  {
+    id: "sub-1002",
+    email: "mehedi.ba@example.com",
+    source: "blog-post",
+    created_at: "2026-12-21T16:45:00.000Z",
+  },
+];
+
+const SEED_LEADS: ResourceLead[] = [
+  {
+    id: "lead-1001",
+    name: "Sadia Rahman",
+    email: "sadia.qa@example.com",
+    resource_name: "50+ Real-World QA & Chrome DevTools Checklist (PDF)",
+    created_at: "2026-12-19T08:20:00.000Z",
+  },
+];
+
+async function ensureLocalFile<T>(filePath: string, seed: T[]): Promise<T[]> {
+  await fs.mkdir(DATA_DIR, { recursive: true });
+  try {
+    const raw = await fs.readFile(filePath, "utf-8");
+    return JSON.parse(raw) as T[];
+  } catch {
+    await fs.writeFile(filePath, JSON.stringify(seed, null, 2), "utf-8");
+    return seed;
+  }
+}
+
+async function writeLocalFile<T>(filePath: string, data: T[]): Promise<void> {
+  await fs.mkdir(DATA_DIR, { recursive: true });
+  await fs.writeFile(filePath, JSON.stringify(data, null, 2), "utf-8");
+}
+
+// ---------- ORDERS ----------
+
+export async function listOrders(): Promise<EbookOrder[]> {
+  const supabase = getSupabaseClient();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("ebook_orders")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return (data ?? []) as EbookOrder[];
+  }
+  const orders = await ensureLocalFile<EbookOrder>(ORDERS_FILE, SEED_ORDERS);
+  return orders.sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  );
+}
+
+export async function createOrder(
+  input: Omit<EbookOrder, "id" | "status" | "created_at" | "verified_at">
+): Promise<EbookOrder> {
+  const supabase = getSupabaseClient();
+  const newOrder: EbookOrder = {
+    id: crypto.randomUUID(),
+    ...input,
+    status: "pending",
+    created_at: new Date().toISOString(),
+    verified_at: null,
+  };
+
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("ebook_orders")
+      .insert({
+        name: newOrder.name,
+        email: newOrder.email,
+        whatsapp: newOrder.whatsapp,
+        book_id: newOrder.book_id,
+        book_title: newOrder.book_title,
+        amount_bdt: newOrder.amount_bdt,
+        payment_method: newOrder.payment_method,
+        transaction_id: newOrder.transaction_id,
+        status: "pending",
+      })
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    return data as EbookOrder;
+  }
+
+  const orders = await ensureLocalFile<EbookOrder>(ORDERS_FILE, SEED_ORDERS);
+  orders.unshift(newOrder);
+  await writeLocalFile(ORDERS_FILE, orders);
+  return newOrder;
+}
+
+export async function updateOrderStatus(
+  id: string,
+  status: OrderStatus
+): Promise<EbookOrder | null> {
+  const verified_at = status === "verified" ? new Date().toISOString() : null;
+  const supabase = getSupabaseClient();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("ebook_orders")
+      .update({ status, verified_at })
+      .eq("id", id)
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    return data as EbookOrder;
+  }
+
+  const orders = await ensureLocalFile<EbookOrder>(ORDERS_FILE, SEED_ORDERS);
+  const idx = orders.findIndex((o) => o.id === id);
+  if (idx === -1) return null;
+  orders[idx] = { ...orders[idx], status, verified_at };
+  await writeLocalFile(ORDERS_FILE, orders);
+  return orders[idx];
+}
+
+// ---------- SUBSCRIBERS ----------
+
+export async function listSubscribers(): Promise<NewsletterSubscriber[]> {
+  const supabase = getSupabaseClient();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("newsletter_subscribers")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return (data ?? []) as NewsletterSubscriber[];
+  }
+  const subs = await ensureLocalFile<NewsletterSubscriber>(
+    SUBSCRIBERS_FILE,
+    SEED_SUBSCRIBERS
+  );
+  return subs.sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  );
+}
+
+export async function addSubscriber(
+  email: string,
+  source = "footer"
+): Promise<{ subscriber: NewsletterSubscriber; alreadyExists: boolean }> {
+  const normalized = email.trim().toLowerCase();
+  const supabase = getSupabaseClient();
+
+  if (supabase) {
+    const { data: existing } = await supabase
+      .from("newsletter_subscribers")
+      .select("*")
+      .eq("email", normalized)
+      .maybeSingle();
+
+    if (existing) {
+      return {
+        subscriber: existing as NewsletterSubscriber,
+        alreadyExists: true,
+      };
+    }
+
+    const { data, error } = await supabase
+      .from("newsletter_subscribers")
+      .insert({ email: normalized, source })
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    return {
+      subscriber: data as NewsletterSubscriber,
+      alreadyExists: false,
+    };
+  }
+
+  const subs = await ensureLocalFile<NewsletterSubscriber>(
+    SUBSCRIBERS_FILE,
+    SEED_SUBSCRIBERS
+  );
+  const existing = subs.find((s) => s.email.toLowerCase() === normalized);
+  if (existing) {
+    return { subscriber: existing, alreadyExists: true };
+  }
+  const created: NewsletterSubscriber = {
+    id: crypto.randomUUID(),
+    email: normalized,
+    source,
+    created_at: new Date().toISOString(),
+  };
+  subs.unshift(created);
+  await writeLocalFile(SUBSCRIBERS_FILE, subs);
+  return { subscriber: created, alreadyExists: false };
+}
+
+// ---------- LEADS ----------
+
+export async function listLeads(): Promise<ResourceLead[]> {
+  const supabase = getSupabaseClient();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("resource_leads")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return (data ?? []) as ResourceLead[];
+  }
+  const leads = await ensureLocalFile<ResourceLead>(LEADS_FILE, SEED_LEADS);
+  return leads.sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  );
+}
+
+export async function addLead(input: {
+  name?: string;
+  email: string;
+  resource_name: string;
+}): Promise<ResourceLead> {
+  const normalizedEmail = input.email.trim().toLowerCase();
+  const supabase = getSupabaseClient();
+
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("resource_leads")
+      .insert({
+        name: input.name?.trim() || null,
+        email: normalizedEmail,
+        resource_name: input.resource_name,
+      })
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    return data as ResourceLead;
+  }
+
+  const leads = await ensureLocalFile<ResourceLead>(LEADS_FILE, SEED_LEADS);
+  const created: ResourceLead = {
+    id: crypto.randomUUID(),
+    name: input.name?.trim() || null,
+    email: normalizedEmail,
+    resource_name: input.resource_name,
+    created_at: new Date().toISOString(),
+  };
+  leads.unshift(created);
+  await writeLocalFile(LEADS_FILE, leads);
+  return created;
+}
+

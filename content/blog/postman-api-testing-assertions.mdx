@@ -1,0 +1,84 @@
+---
+title: "Writing Bulletproof Postman API Assertions for Automated Regression"
+description: "Go beyond checking HTTP 200 OK. Learn how to write deterministic Postman test scripts, validate JSON schemas, and chain auth tokens for CI-ready API suites."
+date: "2026-12-16"
+category: "API Testing"
+tags: ["Postman", "API Testing", "JavaScript", "Assertions"]
+author: "Md. Rakibul Islam (Shahriar Mahmud)"
+featured: true
+---
+
+Checking that an endpoint returns `200 OK` is only 10% of API testing. An endpoint can return `200 OK` with an empty array, a wrong data type, or a 4-second response time—and still break production.
+
+Here is how to structure **Postman test scripts** that catch real contract regressions.
+
+## 1. Assert Status Code, Latency & Content-Type
+
+Every request in your regression collection should verify the baseline HTTP contract:
+
+```javascript
+pm.test("Status code is 200 OK", () => {
+  pm.response.to.have.status(200);
+});
+
+pm.test("Response time is under 500ms", () => {
+  pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+pm.test("Content-Type is application/json", () => {
+  pm.response.to.have.header("Content-Type");
+  pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
+});
+```
+
+## 2. Validate Payload Structure & Types
+
+Never trust that a field's type won't change after a backend refactor. Validate both presence and type:
+
+```javascript
+const json = pm.response.json();
+
+pm.test("Order payload has required fields with valid types", () => {
+  pm.expect(json).to.be.an("object");
+  pm.expect(json.orderId).to.be.a("string").and.not.be.empty;
+  pm.expect(json.amountBdt).to.be.a("number").and.be.above(0);
+  pm.expect(json.status).to.be.oneOf(["pending", "verified", "rejected"]);
+});
+```
+
+## 3. Chain Auth Tokens Dynamically
+
+Avoid hardcoding Bearer tokens that expire every hour. In your `/auth/login` request's **Tests** tab, capture the token automatically into an environment variable:
+
+```javascript
+if (pm.response.code === 200) {
+  const { accessToken, user } = pm.response.json();
+  pm.environment.set("AUTH_TOKEN", accessToken);
+  pm.environment.set("USER_ID", user.id);
+}
+```
+
+Then in subsequent requests, set Authorization to **Bearer Token** with `{{AUTH_TOKEN}}`.
+
+## 4. Test Negative Paths Explicitly
+
+A high-signal API suite tests failure modes just as rigorously as happy paths:
+
+- Missing required fields -> expect `400 Bad Request` with a clear `error` message
+- Invalid or expired JWT -> expect `401 Unauthorized`
+- Accessing another user's resource ID (IDOR) -> expect `403 Forbidden` or `404 Not Found`
+- Duplicate transaction ID -> expect `409 Conflict`
+
+## 5. Run Your Suite in CI with Newman
+
+Once your assertions are solid, export the collection and run it automatically on every pull request using **Newman**:
+
+```bash
+npx newman run ./collections/bug-to-release-api.json \
+  -e ./environments/staging.json \
+  --reporters cli,junit \
+  --reporter-junit-export ./reports/api-results.xml
+```
+
+If a single assertion fails, Newman exits with a non-zero code and blocks the broken build from reaching production.
+

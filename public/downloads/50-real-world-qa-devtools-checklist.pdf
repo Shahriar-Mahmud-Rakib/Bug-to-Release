@@ -1,0 +1,42 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 1906 >> stream
+BT /F1 14 Tf 50 760 Td (Bug to Release - 50+ Real-World QA & Chrome DevTools Checklist) Tj ET
+BT /F1 10 Tf 50 736 Td (By Md. Rakibul Islam \(Shahriar Mahmud\)) Tj ET
+BT /F1 10 Tf 50 712 Td (----------------------------------------------------------------) Tj ET
+BT /F1 10 Tf 50 688 Td (1. NETWORK & API CHECKS \(Chrome DevTools\)) Tj ET
+BT /F1 10 Tf 50 664 Td ([ ] Enable Preserve Log in Network & Console before login/payment flows) Tj ET
+BT /F1 10 Tf 50 640 Td ([ ] Filter Fetch/XHR for status-code:400, 401, 403, 404, 500) Tj ET
+BT /F1 10 Tf 50 616 Td ([ ] Verify request & response payloads match API contract) Tj ET
+BT /F1 10 Tf 50 592 Td ([ ] Test Slow 3G & Offline states for double-submit & loading states) Tj ET
+BT /F1 10 Tf 50 568 Td ([ ] Export .har file for intermittent or race-condition defects) Tj ET
+BT /F1 10 Tf 50 544 Td () Tj ET
+BT /F1 10 Tf 50 520 Td (2. CONSOLE & STORAGE SECURITY) Tj ET
+BT /F1 10 Tf 50 496 Td ([ ] Zero uncaught TypeError, CORS, or React hydration warnings) Tj ET
+BT /F1 10 Tf 50 472 Td ([ ] Verify Auth tokens use HttpOnly/Secure flags where applicable) Tj ET
+BT /F1 10 Tf 50 448 Td ([ ] Confirm Logout clears LocalStorage, SessionStorage & Cookies) Tj ET
+BT /F1 10 Tf 50 424 Td ([ ] Test tampered/expired JWT handling \(401 -> clean redirect\)) Tj ET
+BT /F1 10 Tf 50 400 Td () Tj ET
+BT /F1 10 Tf 50 376 Td (3. FUNCTIONAL, BOUNDARY & UI REGRESSION) Tj ET
+BT /F1 10 Tf 50 352 Td ([ ] Test empty, whitespace-only, max-length & special chars \(XSS\)) Tj ET
+BT /F1 10 Tf 50 328 Td ([ ] Verify mobile-first responsiveness \(375px, 768px, 1440px\)) Tj ET
+BT /F1 10 Tf 50 304 Td ([ ] Check keyboard navigation, focus states & form validation) Tj ET
+BT /F1 10 Tf 50 280 Td ([ ] Confirm Go / No-Go release sign-off with clean smoke run) Tj ET
+BT /F1 10 Tf 50 256 Td () Tj ET
+BT /F1 10 Tf 50 232 Td (More playbooks at: https://shahriar-mahmud-rakib.github.io/portfolio/) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002199 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2269
+%%EOF

@@ -48,28 +48,25 @@ export function Footer() {
   }
 
   return (
-    <footer className="relative border-t border-[#BAE6FD] bg-gradient-to-br from-[#F0F9FF] via-white to-[#FEFCE8]">
-      {/* Top colorful accent line */}
-      <div className="h-1 w-full bg-gradient-to-r from-[#0284C7] via-[#38BDF8] to-[#FACC15]" />
-
+    <footer className="bg-gradient-to-br from-[#0369A1] via-[#0284C7] to-[#0EA5E9] text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Brand & Bio */}
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="h-10 w-10 overflow-hidden rounded-xl border border-[#38BDF8] bg-[#E0F2FE] p-0.5 shadow-xs">
+              <div className="h-10 w-10 overflow-hidden rounded-xl bg-white p-0.5 shadow-sm">
                 <img
                   src="/logo.png"
                   alt="Bug to Release"
                   className="h-full w-full object-contain rounded-lg"
                 />
               </div>
-              <span className="font-mono text-base font-bold text-[#0F172A]">
-                <span className="text-[#0284C7]">&lt;</span> Bug to Release{" "}
-                <span className="text-[#15803D]">/&gt;</span>
+              <span className="font-mono text-base font-bold text-white">
+                <span className="text-[#FEF08A]">&lt;</span> Bug to Release{" "}
+                <span className="text-[#A7F3D0]">/&gt;</span>
               </span>
             </Link>
-            <p className="text-sm leading-relaxed text-[#334155]">
+            <p className="text-sm leading-relaxed text-sky-50">
               {SITE_CONFIG.tagline}
             </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -77,18 +74,18 @@ export function Footer() {
                 href={SITE_CONFIG.author.linkedinNewsletterUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#38BDF8] bg-[#E0F2FE] px-3.5 py-2 text-xs font-semibold text-[#0369A1] shadow-xs transition hover:bg-[#BAE6FD]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/15 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white hover:text-[#0369A1]"
               >
-                <LinkedInIcon className="h-3.5 w-3.5 text-[#0284C7]" />
+                <LinkedInIcon className="h-3.5 w-3.5" />
                 LinkedIn Newsletter
               </a>
               <a
                 href={SITE_CONFIG.author.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#86EFAC] bg-[#DCFCE7] px-3.5 py-2 text-xs font-semibold text-[#15803D] shadow-xs transition hover:brightness-95"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/15 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#FEF08A] hover:text-[#0F172A] hover:border-[#FEF08A]"
               >
-                <MessageCircle className="h-3.5 w-3.5 text-[#15803D]" />
+                <MessageCircle className="h-3.5 w-3.5" />
                 WhatsApp
               </a>
             </div>
@@ -96,14 +93,14 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#0369A1]">
+            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#FEF08A]">
               Explore
             </h3>
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
                 <Link
                   href="/"
-                  className="text-[#334155] transition hover:text-[#0284C7]"
+                  className="text-sky-50 transition hover:text-[#FEF08A]"
                 >
                   Home
                 </Link>
@@ -111,7 +108,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/ebooks"
-                  className="text-[#334155] transition hover:text-[#0284C7]"
+                  className="text-sky-50 transition hover:text-[#FEF08A]"
                 >
                   SQA E-Book Series
                 </Link>
@@ -119,7 +116,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/blog"
-                  className="text-[#334155] transition hover:text-[#0284C7]"
+                  className="text-sky-50 transition hover:text-[#FEF08A]"
                 >
                   Engineering &amp; QA Blog
                 </Link>
@@ -127,7 +124,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#free-vault"
-                  className="text-[#334155] transition hover:text-[#0284C7]"
+                  className="text-sky-50 transition hover:text-[#FEF08A]"
                 >
                   Free QA Vault (PDF)
                 </Link>
@@ -137,7 +134,7 @@ export function Footer() {
                   href={SITE_CONFIG.author.portfolioUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#334155] transition hover:text-[#0284C7]"
+                  className="inline-flex items-center gap-1 text-sky-50 transition hover:text-[#FEF08A]"
                 >
                   Main QA Portfolio
                   <ExternalLink className="h-3 w-3" />
@@ -148,7 +145,7 @@ export function Footer() {
 
           {/* Newsletter Box */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-[#FACC15] bg-[#FEFCE8] p-6 shadow-sm">
+            <div className="rounded-2xl border border-[#FACC15] bg-[#FEFCE8] p-6 shadow-lg">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0369A1]">
                 <Sparkles className="h-3 w-3" />
                 Weekly QA Insights
@@ -178,7 +175,7 @@ export function Footer() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#0369A1] hover:to-[#0284C7] disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0284C7] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0369A1] disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -204,11 +201,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#BAE6FD] pt-8 text-xs text-[#64748B] sm:flex-row">
-          <p className="font-medium text-[#334155]">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/20 pt-8 text-xs text-sky-100 sm:flex-row">
+          <p className="font-medium text-white">
             © 2026 Bug to Release. All rights reserved.
           </p>
-          <p className="font-mono text-[#0369A1]">
+          <p className="font-mono text-[#FEF08A]">
             Built for SQA Engineers • Ship with Confidence
           </p>
         </div>

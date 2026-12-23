@@ -9,7 +9,7 @@ import {
   CheckCircle2,
   Loader2,
 } from "lucide-react";
-import { LinkedInIcon, GitHubIcon } from "@/components/SocialIcons";
+import { LinkedInIcon } from "@/components/SocialIcons";
 import { SITE_CONFIG } from "@/lib/config";
 
 export function Footer() {
@@ -70,22 +70,13 @@ export function Footer() {
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
-                href={SITE_CONFIG.author.linkedinProfileUrl}
+                href={SITE_CONFIG.author.linkedinNewsletterUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[#1F2937] bg-[#111827] px-3 py-1.5 text-xs text-gray-300 transition hover:border-[#6366F1] hover:text-white"
               >
                 <LinkedInIcon className="h-3.5 w-3.5 text-[#818CF8]" />
                 LinkedIn
-              </a>
-              <a
-                href={SITE_CONFIG.author.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#1F2937] bg-[#111827] px-3 py-1.5 text-xs text-gray-300 transition hover:border-[#6366F1] hover:text-white"
-              >
-                <GitHubIcon className="h-3.5 w-3.5 text-gray-300" />
-                GitHub
               </a>
               <a
                 href={SITE_CONFIG.author.whatsappUrl}
@@ -159,9 +150,8 @@ export function Footer() {
                 Subscribe to the Bug to Release Newsletter
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-gray-400">
-                Join {SITE_CONFIG.author.newsletterSubscribers} QA engineers &
-                BAs receiving weekly test design teardowns, Postman tips, and
-                release checklists.
+                Join QA engineers &amp; BAs receiving weekly test design
+                teardowns, Postman tips, and release checklists.
               </p>
 
               <form
@@ -208,9 +198,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#1F2937] pt-8 text-xs text-gray-500 sm:flex-row">
           <p>
-            © 2026 Bug to Release —{" "}
-            <span className="text-gray-300">{SITE_CONFIG.author.name}</span>.
-            All rights reserved.
+            © 2026 Bug to Release. All rights reserved.
           </p>
           <p className="font-mono text-gray-500">
             Built for SQA Engineers • Ship with Confidence

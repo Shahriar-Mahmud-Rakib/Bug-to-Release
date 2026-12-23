@@ -10,7 +10,6 @@ import {
   ShieldAlert,
   Sparkles,
   Terminal,
-  Users,
 } from "lucide-react";
 import { LinkedInIcon } from "@/components/SocialIcons";
 import { EbookSeriesSection } from "@/components/EbookSeriesSection";
@@ -31,12 +30,6 @@ export default function HomePage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="space-y-6 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3.5 py-1.5 font-mono text-xs font-medium text-[#10B981]">
-                <Users className="h-3.5 w-3.5" />
-                Trusted by {SITE_CONFIG.author.newsletterSubscribers} LinkedIn
-                Newsletter Subscribers
-              </div>
-
               <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.1]">
                 From Finding Bugs to{" "}
                 <span className="bg-gradient-to-r from-[#A78BFA] via-[#818CF8] to-[#10B981] bg-clip-text text-transparent">
@@ -118,7 +111,7 @@ export default function HomePage() {
                           BOOK 01 • AVAILABLE NOW
                         </span>
                         <span className="rounded bg-[#10B981]/20 px-2 py-0.5 font-mono text-[10px] font-bold text-[#10B981]">
-                          ৳490 / $9.99
+                          ৳199 / $9.99
                         </span>
                       </div>
                       <p className="mt-1.5 font-bold text-white">

@@ -204,10 +204,15 @@ export default function HomePage() {
           <div className="rounded-3xl border border-[#FACC15] bg-[#FEFCE8] p-8 sm:p-12 shadow-sm">
             <div className="grid items-center gap-10 lg:grid-cols-12">
               <div className="space-y-4 lg:col-span-6">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-semibold text-[#15803D]">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Free QA Vault
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-semibold text-[#15803D]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Free QA Vault
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-medium text-[#0369A1]">
+                    Mobile_App_Testing_Checklist.pdf
+                  </span>
+                </div>
                 <h2 className="text-2xl font-bold text-[#0F172A] sm:text-3xl">
                   {SITE_CONFIG.leadMagnet.title}
                 </h2>

@@ -8,6 +8,7 @@ import {
   ExternalLink,
   CheckCircle2,
   Loader2,
+  Sparkles,
 } from "lucide-react";
 import { LinkedInIcon } from "@/components/SocialIcons";
 import { SITE_CONFIG } from "@/lib/config";
@@ -47,17 +48,20 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t border-slate-200 bg-[#F8FAFC]">
+    <footer className="relative border-t border-[#BAE6FD] bg-gradient-to-br from-[#F0F9FF] via-white to-[#FEFCE8]">
+      {/* Top colorful accent line */}
+      <div className="h-1 w-full bg-gradient-to-r from-[#0284C7] via-[#38BDF8] to-[#FACC15]" />
+
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Brand & Bio */}
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="h-9 w-9 overflow-hidden rounded-lg border border-[#BAE6FD] bg-[#F0F9FF] p-0.5">
+              <div className="h-10 w-10 overflow-hidden rounded-xl border border-[#38BDF8] bg-[#E0F2FE] p-0.5 shadow-xs">
                 <img
                   src="/logo.png"
                   alt="Bug to Release"
-                  className="h-full w-full object-contain rounded-md"
+                  className="h-full w-full object-contain rounded-lg"
                 />
               </div>
               <span className="font-mono text-base font-bold text-[#0F172A]">
@@ -68,21 +72,21 @@ export function Footer() {
             <p className="text-sm leading-relaxed text-[#334155]">
               {SITE_CONFIG.tagline}
             </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <a
                 href={SITE_CONFIG.author.linkedinNewsletterUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#334155] shadow-sm transition hover:border-[#0284C7] hover:text-[#0284C7]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#38BDF8] bg-[#E0F2FE] px-3.5 py-2 text-xs font-semibold text-[#0369A1] shadow-xs transition hover:bg-[#BAE6FD]"
               >
                 <LinkedInIcon className="h-3.5 w-3.5 text-[#0284C7]" />
-                LinkedIn
+                LinkedIn Newsletter
               </a>
               <a
                 href={SITE_CONFIG.author.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#334155] shadow-sm transition hover:border-[#15803D] hover:text-[#15803D]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#86EFAC] bg-[#DCFCE7] px-3.5 py-2 text-xs font-semibold text-[#15803D] shadow-xs transition hover:brightness-95"
               >
                 <MessageCircle className="h-3.5 w-3.5 text-[#15803D]" />
                 WhatsApp
@@ -92,10 +96,10 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#64748B]">
-              Navigation
+            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#0369A1]">
+              Explore
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2.5 text-sm font-medium">
               <li>
                 <Link
                   href="/"
@@ -135,7 +139,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-[#334155] transition hover:text-[#0284C7]"
                 >
-                  Author Portfolio
+                  Main QA Portfolio
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </li>
@@ -144,14 +148,18 @@ export function Footer() {
 
           {/* Newsletter Box */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-[#BAE6FD] bg-white p-6 shadow-sm">
-              <div className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
-                <Mail className="h-4 w-4 text-[#0284C7]" />
-                Subscribe to the Bug to Release Newsletter
+            <div className="rounded-2xl border border-[#FACC15] bg-[#FEFCE8] p-6 shadow-sm">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0369A1]">
+                <Sparkles className="h-3 w-3" />
+                Weekly QA Insights
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#334155]">
-                Join QA engineers &amp; BAs receiving weekly test design
-                teardowns, Postman tips, and release checklists.
+              <div className="mt-2.5 flex items-center gap-2 text-base font-bold text-[#0F172A]">
+                <Mail className="h-4 w-4 text-[#0284C7]" />
+                Subscribe to Bug to Release
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-[#713F12]">
+                Receive practical test design teardowns, Postman tips, and
+                mobile QA checklists straight to your inbox.
               </p>
 
               <form
@@ -165,12 +173,12 @@ export function Footer() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
                   aria-label="Email address"
-                  className="flex-1 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none"
+                  className="flex-1 rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0369A1] disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#0369A1] hover:to-[#0284C7] disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -196,9 +204,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 text-xs text-[#64748B] sm:flex-row">
-          <p>© 2026 Bug to Release. All rights reserved.</p>
-          <p className="font-mono text-[#64748B]">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#BAE6FD] pt-8 text-xs text-[#64748B] sm:flex-row">
+          <p className="font-medium text-[#334155]">
+            © 2026 Bug to Release. All rights reserved.
+          </p>
+          <p className="font-mono text-[#0369A1]">
             Built for SQA Engineers • Ship with Confidence
           </p>
         </div>

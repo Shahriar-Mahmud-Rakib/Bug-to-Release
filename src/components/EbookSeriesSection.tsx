@@ -16,6 +16,7 @@ import { TocModal } from "@/components/TocModal";
 import { CheckoutModal } from "@/components/CheckoutModal";
 
 interface EbookSeriesSectionProps {
+  ebooks?: EbookItem[];
   bkashNumber: string;
   rocketNumber: string;
   gumroadBook1Url: string;
@@ -24,6 +25,7 @@ interface EbookSeriesSectionProps {
 }
 
 export function EbookSeriesSection({
+  ebooks = EBOOKS,
   bkashNumber,
   rocketNumber,
   gumroadBook1Url,
@@ -36,10 +38,11 @@ export function EbookSeriesSection({
     mode: "checkout" | "waitlist";
   }>({ book: null, mode: "checkout" });
 
-  const individualBooks = EBOOKS.filter((b) => b.status !== "bundle");
-  const bundleBook = EBOOKS.find((b) => b.status === "bundle");
+  const individualBooks = ebooks.filter((b) => b.status !== "bundle");
+  const bundleBook = ebooks.find((b) => b.status === "bundle");
 
   function getGumroadUrl(book: EbookItem): string {
+    if (book.gumroadUrl) return book.gumroadUrl;
     if (book.id === "bundle") return gumroadBundleUrl;
     return gumroadBook1Url;
   }
@@ -293,6 +296,7 @@ export function EbookSeriesSection({
       <CheckoutModal
         key={`${modalState.book?.id || "none"}-${modalState.mode}`}
         book={modalState.book}
+        books={ebooks}
         mode={modalState.mode}
         bkashNumber={bkashNumber}
         rocketNumber={rocketNumber}

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { BookOpen, HelpCircle, ShieldCheck, Smartphone, Globe } from "lucide-react";
 import { EbookSeriesSection } from "@/components/EbookSeriesSection";
-import { getPaymentConfig, EBOOKS } from "@/lib/config";
+import { getAllEbooksAsync } from "@/lib/catalog";
+import { getPaymentConfig } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "SQA E-Books & Playbooks",
@@ -30,7 +33,6 @@ const FAQS = [
 
 export default function EbooksPage() {
   const payment = getPaymentConfig();
-  const book1 = EBOOKS[0];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -65,18 +67,76 @@ export default function EbooksPage() {
         </div>
       </div>
 
-      {/* E-Book Series & Bundle */}
-      <div className="mt-12">
-        <EbookSeriesSection
+      {/* Dynamic E-Book Series & Bundle */}
+      <Suspense
+        fallback={
+          <div className="mt-12 h-96 animate-pulse rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]" />
+        }
+      >
+        <DynamicEbooksCatalog
           bkashNumber={payment.bkashNumber}
           rocketNumber={payment.rocketNumber}
           gumroadBook1Url={payment.gumroadBook1Url}
           gumroadBundleUrl={payment.gumroadBundleUrl}
         />
+      </Suspense>
+
+      {/* FAQs */}
+      <section className="mt-20">
+        <div className="flex items-center gap-2">
+          <HelpCircle className="h-5 w-5 text-[#0284C7]" />
+          <h2 className="text-2xl font-bold text-[#0F172A]">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {FAQS.map((faq) => (
+            <div
+              key={faq.q}
+              className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm"
+            >
+              <h3 className="font-semibold text-[#0F172A]">{faq.q}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                {faq.a}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+async function DynamicEbooksCatalog({
+  bkashNumber,
+  rocketNumber,
+  gumroadBook1Url,
+  gumroadBundleUrl,
+}: {
+  bkashNumber: string;
+  rocketNumber: string;
+  gumroadBook1Url: string;
+  gumroadBundleUrl: string;
+}) {
+  await connection();
+  const ebooks = await getAllEbooksAsync();
+  const book1 = ebooks[0];
+
+  return (
+    <>
+      <div className="mt-12">
+        <EbookSeriesSection
+          ebooks={ebooks}
+          bkashNumber={bkashNumber}
+          rocketNumber={rocketNumber}
+          gumroadBook1Url={gumroadBook1Url}
+          gumroadBundleUrl={gumroadBundleUrl}
+        />
       </div>
 
       {/* Book 1 Chapter Preview */}
-      {book1 && (
+      {book1 && book1.chapters && book1.chapters.length > 0 && (
         <section className="mt-20 rounded-3xl border border-[#E2E8F0] bg-[#F8FAFC] p-8 sm:p-10">
           <div className="max-w-2xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#15803D]">
@@ -116,30 +176,6 @@ export default function EbooksPage() {
           </div>
         </section>
       )}
-
-      {/* FAQs */}
-      <section className="mt-20">
-        <div className="flex items-center gap-2">
-          <HelpCircle className="h-5 w-5 text-[#0284C7]" />
-          <h2 className="text-2xl font-bold text-[#0F172A]">
-            Frequently Asked Questions
-          </h2>
-        </div>
-
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {FAQS.map((faq) => (
-            <div
-              key={faq.q}
-              className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm"
-            >
-              <h3 className="font-semibold text-[#0F172A]">{faq.q}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#334155]">
-                {faq.a}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-    </div>
+    </>
   );
 }

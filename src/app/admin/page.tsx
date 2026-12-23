@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
+  BookOpen,
   CheckCircle2,
   Database,
   Download,
@@ -15,6 +16,7 @@ import {
   Send,
   ShieldCheck,
   ShoppingBag,
+  Sparkles,
   Users,
   XCircle,
 } from "lucide-react";
@@ -25,7 +27,13 @@ import type {
   ResourceLead,
 } from "@/lib/storage";
 import type { BlogPostMeta } from "@/lib/blog";
+import type { EbookItem } from "@/lib/config";
+import type { FreeResourceItem } from "@/lib/catalog";
 import { AdminBlogManager } from "@/components/AdminBlogManager";
+import {
+  AdminEbooksManager,
+  AdminFreeResourcesManager,
+} from "@/components/AdminCatalogManager";
 
 export default function AdminPage() {
   const [checkingAuth, setCheckingAuth] = useState(true);
@@ -37,10 +45,14 @@ export default function AdminPage() {
   const [loginError, setLoginError] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<"orders" | "blog" | "audience">(
-    "orders"
-  );
+  const [activeTab, setActiveTab] = useState<
+    "orders" | "ebooks" | "free-pdfs" | "blog" | "audience"
+  >("orders");
   const [orders, setOrders] = useState<EbookOrder[]>([]);
+  const [ebooks, setEbooks] = useState<Array<EbookItem & { pdfName?: string }>>(
+    []
+  );
+  const [freeResources, setFreeResources] = useState<FreeResourceItem[]>([]);
   const [blogPosts, setBlogPosts] = useState<BlogPostMeta[]>([]);
   const [subscribers, setSubscribers] = useState<NewsletterSubscriber[]>([]);
   const [leads, setLeads] = useState<ResourceLead[]>([]);
@@ -51,15 +63,28 @@ export default function AdminPage() {
   const fetchAllData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [ordRes, blogRes, subRes, leadRes] = await Promise.all([
-        fetch("/api/orders"),
-        fetch("/api/blog"),
-        fetch("/api/subscribers"),
-        fetch("/api/leads"),
-      ]);
+      const [ordRes, ebRes, freeRes, blogRes, subRes, leadRes] =
+        await Promise.all([
+          fetch("/api/orders"),
+          fetch("/api/ebooks"),
+          fetch("/api/free-resources"),
+          fetch("/api/blog"),
+          fetch("/api/subscribers"),
+          fetch("/api/leads"),
+        ]);
       if (ordRes.ok) {
         const d = (await ordRes.json()) as { orders: EbookOrder[] };
         setOrders(d.orders || []);
+      }
+      if (ebRes.ok) {
+        const d = (await ebRes.json()) as {
+          ebooks: Array<EbookItem & { pdfName?: string }>;
+        };
+        setEbooks(d.ebooks || []);
+      }
+      if (freeRes.ok) {
+        const d = (await freeRes.json()) as { resources: FreeResourceItem[] };
+        setFreeResources(d.resources || []);
       }
       if (blogRes.ok) {
         const d = (await blogRes.json()) as { posts: BlogPostMeta[] };
@@ -164,11 +189,15 @@ export default function AdminPage() {
         setTimeout(() => setToast(""), 4000);
 
         if (openMailto && status === "verified") {
+          const matchedBook = ebooks.find((b) => b.id === order.book_id);
+          const linkPath =
+            matchedBook?.downloadUrl ||
+            "/downloads/mobile-app-testing-checklist.pdf";
           const subject = encodeURIComponent(
             `[Bug to Release] Your E-Book Download Link — ${order.book_title}`
           );
           const body = encodeURIComponent(
-            `Hi ${order.name},\n\nThank you for purchasing "${order.book_title}" via ${order.payment_method} (TrxID: ${order.transaction_id}).\n\nYour payment is verified! You can download your copy here:\n${window.location.origin}/downloads/50-real-world-qa-devtools-checklist.pdf\n\nHappy testing!\nBug to Release`
+            `Hi ${order.name},\n\nThank you for purchasing "${order.book_title}" via ${order.payment_method} (TrxID: ${order.transaction_id}).\n\nYour payment is verified! You can download your copy here:\n${window.location.origin}${linkPath}\n\nHappy testing!\nBug to Release`
           );
           window.open(`mailto:${order.email}?subject=${subject}&body=${body}`);
         }
@@ -417,6 +446,30 @@ export default function AdminPage() {
           </button>
           <button
             type="button"
+            onClick={() => setActiveTab("ebooks")}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
+              activeTab === "ebooks"
+                ? "bg-[#0284C7] text-white shadow-sm"
+                : "text-[#334155] hover:text-[#0F172A]"
+            }`}
+          >
+            <BookOpen className="h-4 w-4" />
+            E-Books ({ebooks.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("free-pdfs")}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
+              activeTab === "free-pdfs"
+                ? "bg-[#0284C7] text-white shadow-sm"
+                : "text-[#334155] hover:text-[#0F172A]"
+            }`}
+          >
+            <Sparkles className="h-4 w-4" />
+            Free PDFs ({freeResources.length})
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveTab("blog")}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
               activeTab === "blog"
@@ -567,6 +620,30 @@ export default function AdminPage() {
             </table>
           </div>
         </div>
+      )}
+
+      {/* E-Books Tab */}
+      {activeTab === "ebooks" && (
+        <AdminEbooksManager
+          ebooks={ebooks}
+          onRefresh={fetchAllData}
+          onToast={(msg) => {
+            setToast(msg);
+            setTimeout(() => setToast(""), 4000);
+          }}
+        />
+      )}
+
+      {/* Free PDFs Tab */}
+      {activeTab === "free-pdfs" && (
+        <AdminFreeResourcesManager
+          resources={freeResources}
+          onRefresh={fetchAllData}
+          onToast={(msg) => {
+            setToast(msg);
+            setTimeout(() => setToast(""), 4000);
+          }}
+        />
       )}
 
       {/* Blog Posts Tab */}

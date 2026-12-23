@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { addLead, listLeads } from "@/lib/storage";
-import { SITE_CONFIG } from "@/lib/config";
+import { getActiveFreeResourceAsync } from "@/lib/catalog";
 
 export async function GET() {
   const authed = await isAdminAuthenticated();
@@ -28,8 +28,9 @@ export async function POST(request: Request) {
     };
     const email = body.email?.trim() || "";
     const name = body.name?.trim() || "";
+    const activeResource = await getActiveFreeResourceAsync();
     const resourceName =
-      body.resourceName?.trim() || SITE_CONFIG.leadMagnet.title;
+      body.resourceName?.trim() || activeResource.title;
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
@@ -47,8 +48,8 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         lead,
-        downloadUrl: SITE_CONFIG.leadMagnet.downloadPath,
-        message: "Unlocked! Your QA & Chrome DevTools Checklist is ready.",
+        downloadUrl: activeResource.downloadUrl,
+        message: "Unlocked! Your checklist PDF is ready.",
       },
       { status: 201 }
     );

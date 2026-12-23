@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { EBOOKS } from "@/lib/config";
+import { getAllEbooksAsync } from "@/lib/catalog";
 import { createOrder, listOrders, type PaymentMethod } from "@/lib/storage";
 
 export async function GET() {
@@ -62,7 +62,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const book = EBOOKS.find((b) => b.id === bookId);
+    const allBooks = await getAllEbooksAsync();
+    const book = allBooks.find((b) => b.id === bookId);
     if (!book) {
       return NextResponse.json(
         { error: "Selected e-book was not found." },

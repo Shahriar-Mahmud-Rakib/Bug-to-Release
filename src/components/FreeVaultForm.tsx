@@ -4,7 +4,17 @@ import { useState, type FormEvent } from "react";
 import { Download, CheckCircle2, Loader2, Sparkles } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
 
-export function FreeVaultForm() {
+interface FreeVaultFormProps {
+  resourceTitle?: string;
+  downloadPath?: string;
+  fileName?: string;
+}
+
+export function FreeVaultForm({
+  resourceTitle = SITE_CONFIG.leadMagnet.title,
+  downloadPath = SITE_CONFIG.leadMagnet.downloadPath,
+  fileName = "mobile-app-testing-checklist.pdf",
+}: FreeVaultFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
@@ -25,7 +35,7 @@ export function FreeVaultForm() {
         body: JSON.stringify({
           name,
           email,
-          resourceName: SITE_CONFIG.leadMagnet.title,
+          resourceName: resourceTitle,
         }),
       });
       const data = (await res.json()) as {
@@ -38,9 +48,7 @@ export function FreeVaultForm() {
         return;
       }
       setStatus("success");
-      setDownloadUrl(
-        data.downloadUrl || SITE_CONFIG.leadMagnet.downloadPath
-      );
+      setDownloadUrl(data.downloadUrl || downloadPath);
     } catch {
       setStatus("error");
       setError("Network error. Please try again.");
@@ -63,7 +71,7 @@ export function FreeVaultForm() {
         </div>
         <a
           href={downloadUrl}
-          download="mobile-app-testing-checklist.pdf"
+          download={fileName}
           className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#15803D] px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110"
         >
           <Download className="h-4 w-4" />

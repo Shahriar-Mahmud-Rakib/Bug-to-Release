@@ -15,6 +15,7 @@ import type { PaymentMethod } from "@/lib/storage";
 
 interface CheckoutModalProps {
   book: EbookItem | null;
+  books?: EbookItem[];
   mode: "checkout" | "waitlist";
   bkashNumber: string;
   rocketNumber: string;
@@ -23,12 +24,13 @@ interface CheckoutModalProps {
 
 export function CheckoutModal({
   book,
+  books = EBOOKS,
   mode,
   bkashNumber,
   rocketNumber,
   onClose,
 }: CheckoutModalProps) {
-  const purchasableBooks = EBOOKS.filter((b) => b.status !== "upcoming");
+  const purchasableBooks = books.filter((b) => b.status !== "upcoming");
 
   const [selectedBookId, setSelectedBookId] = useState<string>(
     book?.id || purchasableBooks[0]?.id || "book-1"
@@ -46,7 +48,7 @@ export function CheckoutModal({
 
   if (!book) return null;
 
-  const activeBook = EBOOKS.find((b) => b.id === selectedBookId) ?? book;
+  const activeBook = books.find((b) => b.id === selectedBookId) ?? book;
   const activeNumber = paymentMethod === "bKash" ? bkashNumber : rocketNumber;
 
   async function copyNumber() {

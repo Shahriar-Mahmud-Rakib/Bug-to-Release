@@ -17,6 +17,10 @@ import { LinkedInIcon } from "@/components/SocialIcons";
 import { EbookSeriesSection } from "@/components/EbookSeriesSection";
 import { FreeVaultForm } from "@/components/FreeVaultForm";
 import { getAllPostsAsync } from "@/lib/blog";
+import {
+  getActiveFreeResourceAsync,
+  getAllEbooksAsync,
+} from "@/lib/catalog";
 import { getPaymentConfig, SITE_CONFIG } from "@/lib/config";
 
 export default function HomePage() {
@@ -187,13 +191,18 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <EbookSeriesSection
-          bkashNumber={payment.bkashNumber}
-          rocketNumber={payment.rocketNumber}
-          gumroadBook1Url={payment.gumroadBook1Url}
-          gumroadBundleUrl={payment.gumroadBundleUrl}
-          compact
-        />
+        <Suspense
+          fallback={
+            <div className="h-96 animate-pulse rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]" />
+          }
+        >
+          <DynamicEbooksSection
+            bkashNumber={payment.bkashNumber}
+            rocketNumber={payment.rocketNumber}
+            gumroadBook1Url={payment.gumroadBook1Url}
+            gumroadBundleUrl={payment.gumroadBundleUrl}
+          />
+        </Suspense>
       </section>
 
       {/* FREE QA VAULT (LEAD MAGNET SECTION — Soft Yellow Highlight) */}
@@ -202,43 +211,13 @@ export default function HomePage() {
         className="scroll-mt-20 border-y border-[#E2E8F0] bg-[#F0F9FF]"
       >
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-[#FACC15] bg-[#FEFCE8] p-8 sm:p-12 shadow-sm">
-            <div className="grid items-center gap-10 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-6">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-semibold text-[#15803D]">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    Free QA Vault
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-medium text-[#0369A1]">
-                    Mobile_App_Testing_Checklist.pdf
-                  </span>
-                </div>
-                <h2 className="text-2xl font-bold text-[#0F172A] sm:text-3xl">
-                  {SITE_CONFIG.leadMagnet.title}
-                </h2>
-                <p className="text-sm leading-relaxed text-[#334155] sm:text-base">
-                  {SITE_CONFIG.leadMagnet.subtitle}
-                </p>
-                <div className="flex flex-wrap gap-4 pt-2 text-xs font-medium text-[#713F12]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Terminal className="h-4 w-4 text-[#0284C7]" />
-                    Android &amp; iOS Edge Cases
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <FileCheck2 className="h-4 w-4 text-[#15803D]" />
-                    Offline, Interrupts &amp; Store Readiness
-                  </span>
-                </div>
-              </div>
-
-              <div className="lg:col-span-6">
-                <div className="rounded-2xl border border-[#FDE047] bg-white p-6 shadow-sm">
-                  <FreeVaultForm />
-                </div>
-              </div>
-            </div>
-          </div>
+          <Suspense
+            fallback={
+              <div className="h-64 animate-pulse rounded-3xl border border-[#FACC15] bg-[#FEFCE8]" />
+            }
+          >
+            <DynamicFreeVaultCard />
+          </Suspense>
         </div>
       </section>
 
@@ -356,6 +335,81 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+    </div>
+  );
+}
+
+async function DynamicEbooksSection({
+  bkashNumber,
+  rocketNumber,
+  gumroadBook1Url,
+  gumroadBundleUrl,
+}: {
+  bkashNumber: string;
+  rocketNumber: string;
+  gumroadBook1Url: string;
+  gumroadBundleUrl: string;
+}) {
+  await connection();
+  const ebooks = await getAllEbooksAsync();
+
+  return (
+    <EbookSeriesSection
+      ebooks={ebooks}
+      bkashNumber={bkashNumber}
+      rocketNumber={rocketNumber}
+      gumroadBook1Url={gumroadBook1Url}
+      gumroadBundleUrl={gumroadBundleUrl}
+      compact
+    />
+  );
+}
+
+async function DynamicFreeVaultCard() {
+  await connection();
+  const resource = await getActiveFreeResourceAsync();
+
+  return (
+    <div className="rounded-3xl border border-[#FACC15] bg-[#FEFCE8] p-8 sm:p-12 shadow-sm">
+      <div className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="space-y-4 lg:col-span-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-semibold text-[#15803D]">
+              <Sparkles className="h-3.5 w-3.5" />
+              Free QA Vault
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-medium text-[#0369A1]">
+              {resource.fileName}
+            </span>
+          </div>
+          <h2 className="text-2xl font-bold text-[#0F172A] sm:text-3xl">
+            {resource.title}
+          </h2>
+          <p className="text-sm leading-relaxed text-[#334155] sm:text-base">
+            {resource.subtitle}
+          </p>
+          <div className="flex flex-wrap gap-4 pt-2 text-xs font-medium text-[#713F12]">
+            <span className="inline-flex items-center gap-1.5">
+              <Terminal className="h-4 w-4 text-[#0284C7]" />
+              Android &amp; iOS Edge Cases
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <FileCheck2 className="h-4 w-4 text-[#15803D]" />
+              Offline, Interrupts &amp; Store Readiness
+            </span>
+          </div>
+        </div>
+
+        <div className="lg:col-span-6">
+          <div className="rounded-2xl border border-[#FDE047] bg-white p-6 shadow-sm">
+            <FreeVaultForm
+              resourceTitle={resource.title}
+              downloadPath={resource.downloadUrl}
+              fileName={resource.fileName}
+            />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

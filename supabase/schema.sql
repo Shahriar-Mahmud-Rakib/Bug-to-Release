@@ -74,3 +74,65 @@ create policy "Allow public read on blog_posts"
 create policy "Allow public write on blog_posts"
   on public.blog_posts for all using (true) with check (true);
 
+create table if not exists public.ebooks (
+  id text primary key,
+  slug text not null,
+  series_label text not null,
+  title text not null,
+  subtitle text not null,
+  description text not null,
+  status text not null default 'available',
+  badge text not null default 'Available Now',
+  price_bdt integer not null default 199,
+  original_price_bdt integer,
+  price_usd numeric not null default 9.99,
+  original_price_usd numeric,
+  pages text,
+  format text not null default 'PDF',
+  highlights jsonb not null default '[]'::jsonb,
+  chapters jsonb not null default '[]'::jsonb,
+  gumroad_url text,
+  download_url text,
+  pdf_name text,
+  sort_order integer not null default 0,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.free_resources (
+  id text primary key,
+  title text not null,
+  subtitle text not null,
+  download_url text not null,
+  file_name text not null,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.uploaded_files (
+  id text primary key,
+  file_name text not null,
+  mime_type text not null default 'application/pdf',
+  size_bytes integer not null,
+  data_base64 text not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.ebooks enable row level security;
+alter table public.free_resources enable row level security;
+alter table public.uploaded_files enable row level security;
+
+create policy "Allow public read on ebooks"
+  on public.ebooks for select using (true);
+create policy "Allow public write on ebooks"
+  on public.ebooks for all using (true) with check (true);
+
+create policy "Allow public read on free_resources"
+  on public.free_resources for select using (true);
+create policy "Allow public write on free_resources"
+  on public.free_resources for all using (true) with check (true);
+
+create policy "Allow public read on uploaded_files"
+  on public.uploaded_files for select using (true);
+create policy "Allow public write on uploaded_files"
+  on public.uploaded_files for all using (true) with check (true);
+

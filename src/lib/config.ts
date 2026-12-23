@@ -42,8 +42,8 @@ export const SITE_CONFIG = {
     linkedinProfileUrl: "https://www.linkedin.com/in/shahriar-mahmud-rakib/",
     githubUrl: "https://github.com/shahriar-mahmud-rakib",
     portfolioUrl: "https://shahriar-mahmud-rakib.github.io/portfolio/",
-    whatsappNumber: "+8801712345678",
-    whatsappUrl: "https://wa.me/8801712345678",
+    whatsappNumber: "+8801772173075",
+    whatsappUrl: "https://wa.me/8801772173075",
     email: "rakib.sqa@bugtorelease.dev",
   },
   leadMagnet: {

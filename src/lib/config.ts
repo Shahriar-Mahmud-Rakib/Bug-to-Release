@@ -56,8 +56,11 @@ export const SITE_CONFIG = {
 
 export function getPaymentConfig() {
   return {
-    bkashNumber: process.env.BKASH_NUMBER || "01712-345678",
-    nagadNumber: process.env.NAGAD_NUMBER || "01812-345678",
+    bkashNumber: process.env.BKASH_NUMBER || "8801772173075",
+    rocketNumber:
+      process.env.ROCKET_NUMBER ||
+      process.env.NAGAD_NUMBER ||
+      "8801772173075",
     gumroadBook1Url:
       process.env.GUMROAD_BOOK1_URL ||
       "https://gumroad.com/l/practical-manual-qa-handbook",

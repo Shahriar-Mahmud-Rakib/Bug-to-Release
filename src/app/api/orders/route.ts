@@ -51,9 +51,13 @@ export async function POST(request: Request) {
       );
     }
 
-    if (paymentMethod !== "bKash" && paymentMethod !== "Nagad") {
+    if (
+      paymentMethod !== "bKash" &&
+      paymentMethod !== "Rocket" &&
+      paymentMethod !== "Nagad"
+    ) {
       return NextResponse.json(
-        { error: "Payment method must be bKash or Nagad." },
+        { error: "Payment method must be bKash or Rocket." },
         { status: 400 }
       );
     }

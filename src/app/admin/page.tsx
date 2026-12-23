@@ -222,7 +222,7 @@ export default function AdminPage() {
           </h1>
           <p className="mt-1.5 text-sm text-gray-400">
             Enter your <code className="font-mono text-gray-200">ADMIN_PASSWORD</code>{" "}
-            to manage e-book orders, bKash/Nagad TrxIDs, and subscriber leads.
+            to manage e-book orders, bKash/Rocket TrxIDs, and subscriber leads.
           </p>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
@@ -437,6 +437,8 @@ export default function AdminPage() {
                           className={`inline-block rounded px-2 py-0.5 font-mono text-xs font-semibold ${
                             order.payment_method === "bKash"
                               ? "bg-pink-500/15 text-pink-300"
+                              : order.payment_method === "Rocket"
+                              ? "bg-purple-500/15 text-purple-300"
                               : "bg-orange-500/15 text-orange-300"
                           }`}
                         >

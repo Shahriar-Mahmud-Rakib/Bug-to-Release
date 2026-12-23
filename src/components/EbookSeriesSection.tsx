@@ -17,7 +17,7 @@ import { CheckoutModal } from "@/components/CheckoutModal";
 
 interface EbookSeriesSectionProps {
   bkashNumber: string;
-  nagadNumber: string;
+  rocketNumber: string;
   gumroadBook1Url: string;
   gumroadBundleUrl: string;
   compact?: boolean;
@@ -25,7 +25,7 @@ interface EbookSeriesSectionProps {
 
 export function EbookSeriesSection({
   bkashNumber,
-  nagadNumber,
+  rocketNumber,
   gumroadBook1Url,
   gumroadBundleUrl,
   compact = false,
@@ -141,7 +141,7 @@ export function EbookSeriesSection({
                       className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#7C3AED] to-[#6366F1] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#7C3AED]/20 transition hover:brightness-110"
                     >
                       <Smartphone className="h-4 w-4" />
-                      Buy with bKash / Nagad
+                      Buy with bKash / Rocket
                     </button>
                     <div className="grid grid-cols-2 gap-2">
                       <a
@@ -253,7 +253,7 @@ export function EbookSeriesSection({
                   className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#7C3AED] to-[#6366F1] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-[#7C3AED]/25 transition hover:brightness-110"
                 >
                   <Smartphone className="h-4 w-4" />
-                  Get Bundle (bKash / Nagad)
+                  Get Bundle (bKash / Rocket)
                 </button>
                 <a
                   href={gumroadBundleUrl}
@@ -281,7 +281,7 @@ export function EbookSeriesSection({
         book={modalState.book}
         mode={modalState.mode}
         bkashNumber={bkashNumber}
-        nagadNumber={nagadNumber}
+        rocketNumber={rocketNumber}
         onClose={() => setModalState({ book: null, mode: "checkout" })}
       />
     </>

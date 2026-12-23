@@ -3,7 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-export type PaymentMethod = "bKash" | "Nagad";
+export type PaymentMethod = "bKash" | "Rocket" | "Nagad";
 export type OrderStatus = "pending" | "verified" | "rejected";
 
 export interface EbookOrder {

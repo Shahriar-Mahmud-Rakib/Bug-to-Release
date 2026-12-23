@@ -177,7 +177,7 @@ export default function HomePage() {
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-gray-400 sm:text-base">
               Practical, field-tested guides designed for Bangladesh & global QA
-              engineers. Pay locally via bKash/Nagad or internationally via
+              engineers. Pay locally via bKash/Rocket or internationally via
               Gumroad.
             </p>
           </div>
@@ -192,7 +192,7 @@ export default function HomePage() {
 
         <EbookSeriesSection
           bkashNumber={payment.bkashNumber}
-          nagadNumber={payment.nagadNumber}
+          rocketNumber={payment.rocketNumber}
           gumroadBook1Url={payment.gumroadBook1Url}
           gumroadBundleUrl={payment.gumroadBundleUrl}
           compact

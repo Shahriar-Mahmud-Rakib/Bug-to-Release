@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const FAQS = [
   {
-    q: "How do I receive my e-book after paying with bKash or Nagad?",
+    q: "How do I receive my e-book after paying with bKash or Rocket?",
     a: "After submitting your Transaction ID in the checkout modal, our team verifies it (usually within 15–60 minutes) and sends the PDF download link + bonus templates directly to your Email and WhatsApp.",
   },
   {
@@ -52,7 +52,7 @@ export default function EbooksPage() {
         <div className="flex flex-wrap gap-4 pt-2 text-xs text-gray-400">
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#1F2937] bg-[#111827] px-3 py-1.5">
             <Smartphone className="h-3.5 w-3.5 text-[#10B981]" />
-            bKash &amp; Nagad (BDT)
+            bKash &amp; Rocket (BDT)
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#1F2937] bg-[#111827] px-3 py-1.5">
             <Globe className="h-3.5 w-3.5 text-[#818CF8]" />
@@ -69,7 +69,7 @@ export default function EbooksPage() {
       <div className="mt-12">
         <EbookSeriesSection
           bkashNumber={payment.bkashNumber}
-          nagadNumber={payment.nagadNumber}
+          rocketNumber={payment.rocketNumber}
           gumroadBook1Url={payment.gumroadBook1Url}
           gumroadBundleUrl={payment.gumroadBundleUrl}
         />

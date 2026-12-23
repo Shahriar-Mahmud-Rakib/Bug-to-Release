@@ -17,7 +17,7 @@ interface CheckoutModalProps {
   book: EbookItem | null;
   mode: "checkout" | "waitlist";
   bkashNumber: string;
-  nagadNumber: string;
+  rocketNumber: string;
   onClose: () => void;
 }
 
@@ -25,7 +25,7 @@ export function CheckoutModal({
   book,
   mode,
   bkashNumber,
-  nagadNumber,
+  rocketNumber,
   onClose,
 }: CheckoutModalProps) {
   const purchasableBooks = EBOOKS.filter((b) => b.status !== "upcoming");
@@ -48,7 +48,7 @@ export function CheckoutModal({
 
   const activeBook =
     EBOOKS.find((b) => b.id === selectedBookId) ?? book;
-  const activeNumber = paymentMethod === "bKash" ? bkashNumber : nagadNumber;
+  const activeNumber = paymentMethod === "bKash" ? bkashNumber : rocketNumber;
 
   async function copyNumber() {
     try {
@@ -244,7 +244,7 @@ export function CheckoutModal({
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-1 font-mono text-xs text-[#10B981]">
               <Smartphone className="h-3.5 w-3.5" />
-              bKash / Nagad Manual Checkout
+              bKash / Rocket Manual Checkout
             </span>
             <h3 className="mt-3 text-xl font-bold text-white">
               Complete Your E-Book Order
@@ -257,7 +257,7 @@ export function CheckoutModal({
                   Step 1: Send Money (Personal)
                 </span>
                 <div className="flex rounded-lg border border-[#1F2937] bg-[#111827] p-0.5">
-                  {(["bKash", "Nagad"] as const).map((method) => (
+                  {(["bKash", "Rocket"] as const).map((method) => (
                     <button
                       key={method}
                       type="button"
@@ -266,7 +266,7 @@ export function CheckoutModal({
                         paymentMethod === method
                           ? method === "bKash"
                             ? "bg-pink-600 text-white"
-                            : "bg-orange-600 text-white"
+                            : "bg-purple-600 text-white"
                           : "text-gray-400 hover:text-white"
                       }`}
                     >

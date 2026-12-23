@@ -9,7 +9,7 @@ create table if not exists public.ebook_orders (
   book_id text not null,
   book_title text not null,
   amount_bdt integer not null,
-  payment_method text not null check (payment_method in ('bKash', 'Nagad')),
+  payment_method text not null check (payment_method in ('bKash', 'Rocket', 'Nagad')),
   transaction_id text not null,
   status text not null default 'pending' check (status in ('pending', 'verified', 'rejected')),
   created_at timestamptz not null default now(),

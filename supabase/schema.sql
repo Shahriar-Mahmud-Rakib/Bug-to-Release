@@ -53,3 +53,24 @@ create policy "Allow public insert on resource_leads"
 create policy "Allow public read on resource_leads"
   on public.resource_leads for select using (true);
 
+create table if not exists public.blog_posts (
+  slug text primary key,
+  title text not null,
+  description text not null,
+  content text not null,
+  category text not null default 'Manual QA',
+  tags jsonb not null default '[]'::jsonb,
+  cover_image text,
+  date text not null,
+  author text not null default 'Bug to Release',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.blog_posts enable row level security;
+
+create policy "Allow public read on blog_posts"
+  on public.blog_posts for select using (true);
+create policy "Allow public write on blog_posts"
+  on public.blog_posts for all using (true) with check (true);
+

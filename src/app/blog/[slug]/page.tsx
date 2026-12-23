@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeSlug from "rehype-slug";
 import rehypePrettyCode from "rehype-pretty-code";
@@ -14,7 +15,7 @@ import {
   List,
   User,
 } from "lucide-react";
-import { getAllPosts, getPostBySlug } from "@/lib/blog";
+import { getAllPosts, getPostBySlugAsync } from "@/lib/blog";
 import { EBOOKS } from "@/lib/config";
 import { CodeBlock } from "@/components/CodeBlock";
 import { NewsletterBanner } from "@/components/NewsletterBanner";
@@ -29,7 +30,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlugAsync(slug);
   if (!post) return { title: "Post Not Found" };
 
   return {
@@ -62,13 +63,9 @@ async function BlogPostContent({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  await connection();
   const { slug } = await params;
-  return <CachedBlogPost slug={slug} />;
-}
-
-async function CachedBlogPost({ slug }: { slug: string }) {
-  "use cache";
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlugAsync(slug);
   if (!post) notFound();
 
   const book1 = EBOOKS[0];
@@ -118,6 +115,16 @@ async function CachedBlogPost({ slug }: { slug: string }) {
       <div className="mt-12 grid gap-10 lg:grid-cols-12">
         {/* Main MDX Article */}
         <article className="lg:col-span-8 min-w-0">
+          {post.coverImage && (
+            <div className="mb-6 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-sm">
+              <img
+                src={post.coverImage}
+                alt={post.title}
+                className="max-h-[420px] w-full object-cover"
+              />
+            </div>
+          )}
+
           <div className="mdx-content prose-slate rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-10">
             <MDXRemote
               source={post.content}

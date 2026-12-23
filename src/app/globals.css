@@ -133,3 +133,13 @@ body {
   margin: 1.5rem 0;
   color: #713f12;
 }
+
+.mdx-content img {
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  margin: 1.5rem 0;
+  max-height: 520px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}

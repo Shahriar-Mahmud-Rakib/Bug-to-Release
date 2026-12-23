@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { Terminal } from "lucide-react";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPostsAsync } from "@/lib/blog";
 import { BlogListClient } from "@/components/BlogListClient";
 
 export const metadata: Metadata = {
@@ -10,8 +12,6 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const posts = getAllPosts();
-
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="max-w-3xl space-y-4">
@@ -29,8 +29,27 @@ export default function BlogPage() {
       </div>
 
       <div className="mt-10">
-        <BlogListClient posts={posts} />
+        <Suspense
+          fallback={
+            <div className="grid gap-6 md:grid-cols-3">
+              {[1, 2, 3].map((i) => (
+                <div
+                  key={i}
+                  className="h-64 animate-pulse rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]"
+                />
+              ))}
+            </div>
+          }
+        >
+          <DynamicBlogList />
+        </Suspense>
       </div>
     </div>
   );
+}
+
+async function DynamicBlogList() {
+  await connection();
+  const posts = await getAllPostsAsync();
+  return <BlogListClient posts={posts} />;
 }

@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Database,
   Download,
+  FileText,
   Loader2,
   Lock,
   LogOut,
@@ -22,6 +23,8 @@ import type {
   OrderStatus,
   ResourceLead,
 } from "@/lib/storage";
+import type { BlogPostMeta } from "@/lib/blog";
+import { AdminBlogManager } from "@/components/AdminBlogManager";
 
 export default function AdminPage() {
   const [checkingAuth, setCheckingAuth] = useState(true);
@@ -33,8 +36,11 @@ export default function AdminPage() {
   const [loginError, setLoginError] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<"orders" | "audience">("orders");
+  const [activeTab, setActiveTab] = useState<"orders" | "blog" | "audience">(
+    "orders"
+  );
   const [orders, setOrders] = useState<EbookOrder[]>([]);
+  const [blogPosts, setBlogPosts] = useState<BlogPostMeta[]>([]);
   const [subscribers, setSubscribers] = useState<NewsletterSubscriber[]>([]);
   const [leads, setLeads] = useState<ResourceLead[]>([]);
   const [loadingData, setLoadingData] = useState(false);
@@ -44,14 +50,19 @@ export default function AdminPage() {
   const fetchAllData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [ordRes, subRes, leadRes] = await Promise.all([
+      const [ordRes, blogRes, subRes, leadRes] = await Promise.all([
         fetch("/api/orders"),
+        fetch("/api/blog"),
         fetch("/api/subscribers"),
         fetch("/api/leads"),
       ]);
       if (ordRes.ok) {
         const d = (await ordRes.json()) as { orders: EbookOrder[] };
         setOrders(d.orders || []);
+      }
+      if (blogRes.ok) {
+        const d = (await blogRes.json()) as { posts: BlogPostMeta[] };
+        setBlogPosts(d.posts || []);
       }
       if (subRes.ok) {
         const d = (await subRes.json()) as {
@@ -372,6 +383,18 @@ export default function AdminPage() {
           </button>
           <button
             type="button"
+            onClick={() => setActiveTab("blog")}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
+              activeTab === "blog"
+                ? "bg-[#0284C7] text-white shadow-sm"
+                : "text-[#334155] hover:text-[#0F172A]"
+            }`}
+          >
+            <FileText className="h-4 w-4" />
+            Blog Posts ({blogPosts.length})
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveTab("audience")}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
               activeTab === "audience"
@@ -510,6 +533,18 @@ export default function AdminPage() {
             </table>
           </div>
         </div>
+      )}
+
+      {/* Blog Posts Tab */}
+      {activeTab === "blog" && (
+        <AdminBlogManager
+          posts={blogPosts}
+          onRefresh={fetchAllData}
+          onToast={(msg) => {
+            setToast(msg);
+            setTimeout(() => setToast(""), 4000);
+          }}
+        />
       )}
 
       {/* Subscribers & Leads Tab */}

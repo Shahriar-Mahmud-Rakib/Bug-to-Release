@@ -63,11 +63,11 @@ export function FreeVaultForm() {
         </div>
         <a
           href={downloadUrl}
-          download="50-real-world-qa-devtools-checklist.pdf"
+          download="mobile-app-testing-checklist.pdf"
           className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#15803D] px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110"
         >
           <Download className="h-4 w-4" />
-          Download Checklist (PDF)
+          Download Mobile QA Checklist (PDF)
         </a>
       </div>
     );
@@ -107,7 +107,7 @@ export function FreeVaultForm() {
         ) : (
           <>
             <Sparkles className="h-4 w-4" />
-            Send Me the Free QA Checklist (PDF)
+            Send Me the Free Mobile QA Checklist (PDF)
           </>
         )}
       </button>

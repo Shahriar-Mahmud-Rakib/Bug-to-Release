@@ -47,10 +47,10 @@ export const SITE_CONFIG = {
     email: "hello@bugtorelease.dev",
   },
   leadMagnet: {
-    title: "50+ Real-World QA & Chrome DevTools Checklist (PDF)",
+    title: "50+ Real-World Mobile App Testing Checklist (PDF)",
     subtitle:
-      "The exact pre-release verification checklist used across 1,200+ test executions — covering Network inspection, Console assertions, Edge cases, API status codes, and UI regressions.",
-    downloadPath: "/downloads/50-real-world-qa-devtools-checklist.pdf",
+      "The exact pre-release mobile QA checklist for Android & iOS — covering UI/UX, Network & Offline states, Interruptions (calls/notifications), Permissions, Performance, and Store Readiness.",
+    downloadPath: "/downloads/mobile-app-testing-checklist.pdf",
   },
 };
 

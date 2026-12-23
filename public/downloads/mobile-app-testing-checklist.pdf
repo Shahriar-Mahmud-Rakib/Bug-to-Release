@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 2238 >> stream
+BT /F1 13 Tf 45 760 Td (Bug to Release - 50+ Real-World Mobile App Testing Checklist) Tj ET
+BT /F1 9.5 Tf 45 736 Td (Android & iOS Pre-Release QA Verification Guide) Tj ET
+BT /F1 9.5 Tf 45 712 Td (----------------------------------------------------------------) Tj ET
+BT /F1 9.5 Tf 45 688 Td (1. INSTALLATION, UPGRADE & DEVICE COMPATIBILITY) Tj ET
+BT /F1 9.5 Tf 45 664 Td ([ ] Fresh install, app upgrade \(preserving local data\), and clean uninstall) Tj ET
+BT /F1 9.5 Tf 45 640 Td ([ ] Test across screen sizes, notches, foldables, and OS versions) Tj ET
+BT /F1 9.5 Tf 45 616 Td ([ ] Portrait & Landscape orientation changes without layout/state loss) Tj ET
+BT /F1 9.5 Tf 45 592 Td () Tj ET
+BT /F1 9.5 Tf 45 568 Td (2. NETWORK, OFFLINE & API RESILIENCE) Tj ET
+BT /F1 9.5 Tf 45 544 Td ([ ] Switch Wi-Fi <-> 4G/3G <-> Airplane Mode mid-action) Tj ET
+BT /F1 9.5 Tf 45 520 Td ([ ] Slow network throttling: loading spinners & double-tap prevention) Tj ET
+BT /F1 9.5 Tf 45 496 Td ([ ] Graceful retry / error banners on 4xx/5xx & timeout responses) Tj ET
+BT /F1 9.5 Tf 45 472 Td () Tj ET
+BT /F1 9.5 Tf 45 448 Td (3. INTERRUPTIONS & APP LIFECYCLE) Tj ET
+BT /F1 9.5 Tf 45 424 Td ([ ] Incoming phone call, SMS, push notification & alarm during checkout) Tj ET
+BT /F1 9.5 Tf 45 400 Td ([ ] Background -> Foreground resume preserves form inputs & auth session) Tj ET
+BT /F1 9.5 Tf 45 376 Td ([ ] Force kill & relaunch from push notification / deep link) Tj ET
+BT /F1 9.5 Tf 45 352 Td () Tj ET
+BT /F1 9.5 Tf 45 328 Td (4. PERMISSIONS, SECURITY & STORAGE) Tj ET
+BT /F1 9.5 Tf 45 304 Td ([ ] Camera, Location, Storage, Contacts: Allow, Deny & Dont Ask Again) Tj ET
+BT /F1 9.5 Tf 45 280 Td ([ ] Biometric \(FaceID/Fingerprint\) fallback to PIN/password) Tj ET
+BT /F1 9.5 Tf 45 256 Td ([ ] No sensitive tokens/PII logged in Logcat / Xcode console) Tj ET
+BT /F1 9.5 Tf 45 232 Td () Tj ET
+BT /F1 9.5 Tf 45 208 Td (5. PERFORMANCE, BATTERY & STORE READINESS) Tj ET
+BT /F1 9.5 Tf 45 184 Td ([ ] Cold start time, scroll jank \(60fps\), memory leaks & battery drain) Tj ET
+BT /F1 9.5 Tf 45 160 Td ([ ] Keyboard overlap on input fields & safe-area insets) Tj ET
+BT /F1 9.5 Tf 45 136 Td ([ ] App icon, splash screen, privacy policy & release build signing) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002531 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2601
+%%EOF

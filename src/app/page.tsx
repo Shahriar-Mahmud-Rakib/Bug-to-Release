@@ -64,7 +64,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-semibold text-[#0F172A] shadow-sm transition hover:border-[#0284C7] hover:text-[#0284C7]"
                 >
                   <Download className="h-4 w-4 text-[#15803D]" />
-                  Download Free QA Checklist
+                  Free Mobile QA Checklist
                 </Link>
               </div>
 
@@ -217,11 +217,11 @@ export default function HomePage() {
                 <div className="flex flex-wrap gap-4 pt-2 text-xs font-medium text-[#713F12]">
                   <span className="inline-flex items-center gap-1.5">
                     <Terminal className="h-4 w-4 text-[#0284C7]" />
-                    Network &amp; Console Forensics
+                    Android &amp; iOS Edge Cases
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <FileCheck2 className="h-4 w-4 text-[#15803D]" />
-                    Go / No-Go Sign-Off Matrix
+                    Offline, Interrupts &amp; Store Readiness
                   </span>
                 </div>
               </div>

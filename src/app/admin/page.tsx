@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Database,
   Download,
+  ExternalLink,
   FileText,
   Loader2,
   Lock,
@@ -223,53 +224,76 @@ export default function AdminPage() {
 
   if (!authenticated) {
     return (
-      <div className="mx-auto flex min-h-[70vh] max-w-md items-center px-4 py-16">
-        <div className="w-full rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-md">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#38BDF8] bg-[#E0F2FE]">
-            <Lock className="h-6 w-6 text-[#0369A1]" />
-          </div>
-          <h1 className="mt-5 text-2xl font-bold text-[#0F172A]">
-            Admin Dashboard
-          </h1>
-          <p className="mt-1.5 text-sm text-[#334155]">
-            Enter your{" "}
-            <code className="font-mono font-semibold text-[#0F172A]">
-              ADMIN_PASSWORD
-            </code>{" "}
-            to manage e-book orders, bKash/Rocket TrxIDs, and subscriber leads.
-          </p>
-
-          <form onSubmit={handleLogin} className="mt-6 space-y-4">
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
-                Admin Password
-              </label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••••••"
-                className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none"
-              />
+      <div className="min-h-screen bg-[#F8FAFC]">
+        <header className="border-b border-[#E2E8F0] bg-white">
+          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-2 font-mono text-base font-bold text-[#0F172A]">
+              <span className="text-[#0284C7]">&lt;</span> Bug to Release{" "}
+              <span className="text-[#15803D]">/&gt;</span>
+              <span className="ml-1 rounded-md bg-[#E0F2FE] px-2 py-0.5 text-xs font-semibold text-[#0369A1]">
+                Admin
+              </span>
             </div>
-
-            {loginError && (
-              <p className="text-xs text-rose-600">{loginError}</p>
-            )}
-
-            <button
-              type="submit"
-              disabled={loggingIn}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0369A1] disabled:opacity-60"
+            <a
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition hover:border-[#0284C7] hover:text-[#0284C7]"
             >
-              {loggingIn ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                "Unlock Dashboard"
+              View Live Site
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </header>
+
+        <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-4 py-16">
+          <div className="w-full rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-md">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#38BDF8] bg-[#E0F2FE]">
+              <Lock className="h-6 w-6 text-[#0369A1]" />
+            </div>
+            <h1 className="mt-5 text-2xl font-bold text-[#0F172A]">
+              Admin Dashboard
+            </h1>
+            <p className="mt-1.5 text-sm text-[#334155]">
+              Enter your{" "}
+              <code className="font-mono font-semibold text-[#0F172A]">
+                ADMIN_PASSWORD
+              </code>{" "}
+              to manage e-book orders, blog posts, and subscriber leads.
+            </p>
+
+            <form onSubmit={handleLogin} className="mt-6 space-y-4">
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+                  Admin Password
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••••••"
+                  className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none"
+                />
+              </div>
+
+              {loginError && (
+                <p className="text-xs text-rose-600">{loginError}</p>
               )}
-            </button>
-          </form>
+
+              <button
+                type="submit"
+                disabled={loggingIn}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0369A1] disabled:opacity-60"
+              >
+                {loggingIn ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  "Unlock Dashboard"
+                )}
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     );
@@ -281,49 +305,59 @@ export default function AdminPage() {
     .reduce((acc, o) => acc + o.amount_bdt, 0);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-6 sm:flex-row sm:items-center">
-        <div>
-          <div className="flex items-center gap-2">
+    <div className="min-h-screen bg-[#F8FAFC]">
+      {/* Dedicated Standalone Admin Header */}
+      <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white shadow-xs">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
             <ShieldCheck className="h-5 w-5 text-[#15803D]" />
-            <h1 className="text-2xl font-bold text-[#0F172A] sm:text-3xl">
-              Bug to Release Admin
-            </h1>
-          </div>
-          <p className="mt-1 flex items-center gap-2 font-mono text-xs text-[#64748B]">
-            <Database className="h-3.5 w-3.5 text-[#0284C7]" />
-            Storage Mode:{" "}
-            <span className="font-medium text-[#0F172A]">
-              {storageMode === "supabase"
-                ? "Supabase PostgreSQL"
-                : "Local JSON Fallback (/data/*.json)"}
+            <div className="flex items-center gap-2 font-mono text-base font-bold text-[#0F172A] sm:text-lg">
+              <span className="text-[#0284C7]">&lt;</span> Bug to Release{" "}
+              <span className="text-[#15803D]">/&gt;</span>
+              <span className="rounded-md bg-[#E0F2FE] px-2 py-0.5 text-xs font-semibold text-[#0369A1]">
+                Admin
+              </span>
+            </div>
+            <span className="hidden items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 font-mono text-[11px] text-[#64748B] md:inline-flex">
+              <Database className="h-3 w-3 text-[#0284C7]" />
+              {storageMode === "supabase" ? "Supabase" : "Local JSON"}
             </span>
-          </p>
-        </div>
+          </div>
 
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => fetchAllData()}
-            disabled={loadingData}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] transition hover:border-[#0284C7]"
-          >
-            <RefreshCw
-              className={`h-3.5 w-3.5 ${loadingData ? "animate-spin" : ""}`}
-            />
-            Refresh
-          </button>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-rose-600 transition hover:border-rose-300 hover:bg-rose-50"
-          >
-            <LogOut className="h-3.5 w-3.5" />
-            Logout
-          </button>
+          <div className="flex items-center gap-2">
+            <a
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#38BDF8] bg-[#E0F2FE] px-3 py-1.5 text-xs font-semibold text-[#0369A1] transition hover:bg-[#BAE6FD]"
+            >
+              View Live Site
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <button
+              type="button"
+              onClick={() => fetchAllData()}
+              disabled={loadingData}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] transition hover:border-[#0284C7]"
+            >
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${loadingData ? "animate-spin" : ""}`}
+              />
+              <span className="hidden sm:inline">Refresh</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-600 transition hover:bg-rose-100"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Logout</span>
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
+
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
 
       {toast && (
         <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#86EFAC] bg-[#DCFCE7] px-4 py-3 text-sm font-medium text-[#15803D]">
@@ -620,6 +654,7 @@ export default function AdminPage() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

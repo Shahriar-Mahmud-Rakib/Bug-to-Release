@@ -48,8 +48,7 @@ import {
   AdminEbooksManager,
   AdminFreeResourcesManager,
 } from "@/components/AdminCatalogManager";
-import { AdminCouponsManager } from "@/components/AdminCouponsManager";
-import { AdminSaleEventManager } from "@/components/AdminSaleEventManager";
+import { AdminEventsAndCouponsManager } from "@/components/AdminEventsAndCouponsManager";
 
 type AdminSection =
   | "overview"
@@ -784,86 +783,85 @@ Bug to Release`;
             </div>
           )}
 
-          {/* Top Summary KPI Cards (Always Visible, Real-Time) */}
-          <div className="mb-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#64748B]">
-                  Verified Revenue (BDT)
-                </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#DCFCE7] text-[#15803D]">
-                  <DollarSign className="h-4 w-4" />
-                </span>
-              </div>
-              <p className="mt-2 font-mono text-2xl font-extrabold text-[#15803D]">
-                ৳{verifiedRevenue}
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setOrderStatusFilter("pending");
-                setActiveSection("orders");
-              }}
-              className="rounded-2xl border border-[#FDE047] bg-[#FEFCE8] p-5 text-left shadow-xs transition hover:shadow-sm"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#713F12]">
-                  Pending Verifications
-                </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[#B45309]">
-                  <Clock className="h-4 w-4" />
-                </span>
-              </div>
-              <p className="mt-2 font-mono text-2xl font-extrabold text-[#0F172A]">
-                {pendingCount}
-              </p>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setOrderStatusFilter("all");
-                setActiveSection("orders");
-              }}
-              className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#64748B]">
-                  Total Orders
-                </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0284C7]">
-                  <ShoppingBag className="h-4 w-4" />
-                </span>
-              </div>
-              <p className="mt-2 font-mono text-2xl font-extrabold text-[#0F172A]">
-                {orders.length}
-              </p>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveSection("audience")}
-              className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#64748B]">
-                  Free Vault &amp; Newsletter Subscribers
-                </span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0369A1]">
-                  <Users className="h-4 w-4" />
-                </span>
-              </div>
-              <p className="mt-2 font-mono text-2xl font-extrabold text-[#0F172A]">
-                {audienceTotal}
-              </p>
-            </button>
-          </div>
-
           {/* OVERVIEW SECTION */}
           {activeSection === "overview" && (
             <div className="space-y-8">
+              {/* Top Summary KPI Cards (Overview Only) */}
+              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#64748B]">
+                      Verified Revenue (BDT)
+                    </span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#DCFCE7] text-[#15803D]">
+                      <DollarSign className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <p className="mt-2 font-mono text-2xl font-extrabold text-[#15803D]">
+                    ৳{verifiedRevenue}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOrderStatusFilter("pending");
+                    setActiveSection("orders");
+                  }}
+                  className="rounded-2xl border border-[#FDE047] bg-[#FEFCE8] p-5 text-left shadow-xs transition hover:shadow-sm"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#713F12]">
+                      Pending Verifications
+                    </span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[#B45309]">
+                      <Clock className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <p className="mt-2 font-mono text-2xl font-extrabold text-[#0F172A]">
+                    {pendingCount}
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOrderStatusFilter("all");
+                    setActiveSection("orders");
+                  }}
+                  className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#64748B]">
+                      Total Orders
+                    </span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0284C7]">
+                      <ShoppingBag className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <p className="mt-2 font-mono text-2xl font-extrabold text-[#0F172A]">
+                    {orders.length}
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSection("audience")}
+                  className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#64748B]">
+                      Free Vault &amp; Newsletter Subscribers
+                    </span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0369A1]">
+                      <Users className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <p className="mt-2 font-mono text-2xl font-extrabold text-[#0F172A]">
+                    {audienceTotal}
+                  </p>
+                </button>
+              </div>
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
                   <div className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#15803D]">
@@ -1324,26 +1322,15 @@ Bug to Release`;
 
           {/* EVENTS & COUPONS SECTION */}
           {activeSection === "coupons" && (
-            <div className="space-y-6">
-              {saleEvent && (
-                <AdminSaleEventManager
-                  saleEvent={saleEvent}
-                  onRefresh={fetchAllData}
-                  onToast={(msg) => {
-                    setToast(msg);
-                    setTimeout(() => setToast(""), 4000);
-                  }}
-                />
-              )}
-              <AdminCouponsManager
-                coupons={coupons}
-                onRefresh={fetchAllData}
-                onToast={(msg) => {
-                  setToast(msg);
-                  setTimeout(() => setToast(""), 4000);
-                }}
-              />
-            </div>
+            <AdminEventsAndCouponsManager
+              saleEvent={saleEvent}
+              coupons={coupons}
+              onRefresh={fetchAllData}
+              onToast={(msg) => {
+                setToast(msg);
+                setTimeout(() => setToast(""), 4000);
+              }}
+            />
           )}
 
           {/* FREE PDFs SECTION */}

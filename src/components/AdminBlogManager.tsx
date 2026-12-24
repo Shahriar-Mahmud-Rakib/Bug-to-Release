@@ -276,11 +276,16 @@ export function AdminBlogManager({
         </button>
       </div>
 
-      {/* Editor Form */}
+      {/* Editor Modal */}
       {showForm && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          onClick={() => setShowForm(false)}
+        >
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF]/60 p-6 shadow-sm space-y-4"
+          onClick={(e) => e.stopPropagation()}
+          className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-2xl space-y-4"
         >
           <div className="flex items-center justify-between border-b border-[#BAE6FD] pb-3">
             <h3 className="text-base font-bold text-[#0F172A]">
@@ -508,6 +513,7 @@ export function AdminBlogManager({
             </button>
           </div>
         </form>
+        </div>
       )}
 
       {/* Existing Posts List */}

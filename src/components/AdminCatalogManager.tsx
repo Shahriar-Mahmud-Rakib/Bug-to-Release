@@ -278,9 +278,14 @@ export function AdminEbooksManager({
       </div>
 
       {showForm && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          onClick={() => setShowForm(false)}
+        >
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF]/60 p-6 shadow-sm space-y-4"
+          onClick={(e) => e.stopPropagation()}
+          className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-2xl space-y-4"
         >
           <h3 className="border-b border-[#BAE6FD] pb-3 text-base font-bold text-[#0F172A]">
             {editingId ? `Editing E-Book: ${title}` : "Add New E-Book"}
@@ -561,6 +566,7 @@ export function AdminEbooksManager({
             </button>
           </div>
         </form>
+        </div>
       )}
 
       <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
@@ -800,9 +806,14 @@ export function AdminFreeResourcesManager({
       </div>
 
       {showForm && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          onClick={() => setShowForm(false)}
+        >
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-[#FACC15] bg-[#FEFCE8] p-6 shadow-sm space-y-4"
+          onClick={(e) => e.stopPropagation()}
+          className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-2xl space-y-4"
         >
           <h3 className="border-b border-[#FDE047] pb-3 text-base font-bold text-[#0F172A]">
             {editingId ? `Editing: ${title}` : "Add / Upload Free Vault PDF"}
@@ -933,6 +944,7 @@ export function AdminFreeResourcesManager({
             </button>
           </div>
         </form>
+        </div>
       )}
 
       <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">

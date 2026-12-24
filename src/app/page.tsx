@@ -69,40 +69,40 @@ export default function HomePage() {
 
   return (
     <div className="relative overflow-hidden bg-white">
-      {/* HERO SECTION */}
-      <section className="relative border-b border-[#E2E8F0] bg-qa-grid">
-        {/* Soft Sky Blue & Yellow decorative aura */}
-        <div className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#BAE6FD]/45 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 right-0 h-96 w-96 rounded-full bg-[#FEF08A]/55 blur-3xl" />
+      {/* HERO SECTION (Deep Navy / Slate Gradient + Electric Cyan & Amber Gold Accents) */}
+      <section className="relative overflow-hidden border-b border-[#1E293B] bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A]">
+        {/* Electric Cyan & Amber Gold decorative aura */}
+        <div className="pointer-events-none absolute -top-28 -left-24 h-96 w-96 rounded-full bg-[#06B6D4]/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 right-0 h-96 w-96 rounded-full bg-[#F59E0B]/15 blur-3xl" />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="space-y-6 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-4 py-1.5 font-mono text-xs font-semibold text-[#0369A1] shadow-2xs">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-[#0284C7]" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#06B6D4]/40 bg-[#06B6D4]/15 px-4 py-1.5 font-mono text-xs font-semibold text-[#22D3EE] backdrop-blur-xs">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#10B981]" />
                 Practical SQA Playbooks &amp; Engineering Insights
               </div>
 
-              <h1 className="text-4xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl lg:text-6xl leading-[1.08]">
+              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08]">
                 From Finding Bugs to{" "}
-                <span className="bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#15803D] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#22D3EE] via-[#38BDF8] to-[#10B981] bg-clip-text text-transparent">
                   Confident Releases
                 </span>
               </h1>
 
-              <p className="max-w-2xl text-base leading-relaxed text-[#334155] sm:text-lg">
+              <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
                 Practical SQA Playbooks, Chrome DevTools Forensics, Postman API
                 Testing Guides, and Engineering Insights by{" "}
-                <span className="font-bold text-[#0F172A]">Bug to Release</span>
-                . Built for QA Engineers and Business Analysts who ship
+                <span className="font-bold text-white">Bug to Release</span>.
+                Built for QA Engineers and Business Analysts who ship
                 zero-surprise software.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
                   href="/ebooks"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0284C7]/25 transition hover:-translate-y-0.5 hover:from-[#0369A1] hover:to-[#0284C7]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-6 py-3.5 text-sm font-extrabold text-[#0F172A] shadow-lg shadow-amber-500/25 transition-all hover:-translate-y-0.5 hover:brightness-105"
                 >
                   <BookOpen className="h-4 w-4" />
                   Explore E-Books
@@ -110,36 +110,36 @@ export default function HomePage() {
                 </Link>
                 <Link
                   href="/#free-vault"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#FACC15] bg-[#FEFCE8] px-6 py-3.5 text-sm font-bold text-[#713F12] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#FEF9C3]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-[#22D3EE] hover:bg-white/15"
                 >
-                  <Download className="h-4 w-4 text-[#15803D]" />
+                  <Download className="h-4 w-4 text-[#22D3EE]" />
                   Free QA &amp; DevTools Checklist
                 </Link>
               </div>
 
               {/* Quick Proof Strip */}
-              <div className="grid grid-cols-3 gap-4 border-t border-[#E2E8F0] pt-6 sm:max-w-lg">
-                <div className="rounded-xl border border-[#E2E8F0] bg-white/80 p-3 shadow-2xs">
-                  <p className="font-mono text-xl font-extrabold text-[#0F172A] sm:text-2xl">
+              <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-6 sm:max-w-lg">
+                <div className="rounded-xl border border-white/10 bg-white/5 p-3 backdrop-blur-xs transition-all hover:-translate-y-0.5">
+                  <p className="font-mono text-xl font-extrabold text-white sm:text-2xl">
                     {SITE_CONFIG.author.defectsIdentified}
                   </p>
-                  <p className="text-[11px] font-medium text-[#64748B]">
+                  <p className="text-[11px] font-medium text-slate-300">
                     Defects Identified
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#E2E8F0] bg-white/80 p-3 shadow-2xs">
-                  <p className="font-mono text-xl font-extrabold text-[#0F172A] sm:text-2xl">
+                <div className="rounded-xl border border-white/10 bg-white/5 p-3 backdrop-blur-xs transition-all hover:-translate-y-0.5">
+                  <p className="font-mono text-xl font-extrabold text-white sm:text-2xl">
                     {SITE_CONFIG.author.testCasesExecuted}
                   </p>
-                  <p className="text-[11px] font-medium text-[#64748B]">
+                  <p className="text-[11px] font-medium text-slate-300">
                     Test Cases Executed
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#86EFAC] bg-[#DCFCE7]/60 p-3 shadow-2xs">
-                  <p className="font-mono text-xl font-extrabold text-[#15803D] sm:text-2xl">
+                <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 p-3 backdrop-blur-xs transition-all hover:-translate-y-0.5">
+                  <p className="font-mono text-xl font-extrabold text-[#34D399] sm:text-2xl">
                     3-Book
                   </p>
-                  <p className="text-[11px] font-medium text-[#15803D]">
+                  <p className="text-[11px] font-medium text-emerald-200">
                     Full-Stack SQA Series
                   </p>
                 </div>
@@ -153,7 +153,7 @@ export default function HomePage() {
           </div>
 
           {/* 4 SQA Pillars Strip */}
-          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SQA_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               const badgeClass =
@@ -165,7 +165,7 @@ export default function HomePage() {
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-2xl border border-[#E2E8F0] bg-white/90 p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#38BDF8] hover:shadow-md"
+                  className="rounded-2xl border border-white/15 bg-white p-5 shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div
                     className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${badgeClass}`}

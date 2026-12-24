@@ -123,54 +123,68 @@ export function BookCoverArt({
   editionIndex: number;
 }) {
   const gradients = [
-    "from-[#0284C7] via-[#0369A1] to-[#0EA5E9]",
-    "from-[#0369A1] via-[#1E40AF] to-[#0284C7]",
-    "from-[#0F766E] via-[#0284C7] to-[#0369A1]",
+    "from-[#0F172A] via-[#0369A1] to-[#06B6D4]",
+    "from-[#0F172A] via-[#1E293B] to-[#0284C7]",
+    "from-[#0F172A] via-[#0F766E] to-[#06B6D4]",
   ];
   const gradient = gradients[editionIndex % gradients.length];
 
   return (
-    <div className="relative flex items-center justify-center overflow-hidden border-b border-[#E2E8F0] bg-gradient-to-br from-[#F0F9FF] via-white to-[#FEFCE8] px-6 py-7">
-      {/* Subtle geometric background rings */}
-      <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full border border-[#BAE6FD]/70" />
-      <div className="pointer-events-none absolute -left-6 -bottom-6 h-24 w-24 rounded-full bg-[#FEF08A]/50 blur-xl" />
+    <div className="relative flex items-center justify-center overflow-hidden border-b border-[#E2E8F0] bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] px-6 py-8">
+      {/* Electric Cyan & Amber ambient glow */}
+      <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[#06B6D4]/25 blur-2xl" />
+      <div className="pointer-events-none absolute -left-8 -bottom-8 h-28 w-28 rounded-full bg-[#F59E0B]/20 blur-2xl" />
 
-      {/* 3D Book Mockup */}
-      <div className="relative flex transition-transform duration-300 group-hover:scale-[1.03] group-hover:-rotate-1">
-        {/* Book Spine */}
-        <div className="w-3 rounded-l-md bg-[#0F172A]/90 shadow-inner" />
+      {/* Realistic 3D Book Mockup */}
+      <div className="relative flex [transform:perspective(900px)_rotateY(-11deg)] transition-all duration-300 group-hover:[transform:perspective(900px)_rotateY(-3deg)_translateY(-4px)]">
+        {/* Spine Shadow & Rib */}
+        <div className="w-4 rounded-l-md bg-gradient-to-r from-slate-950 via-slate-800 to-slate-900 shadow-inner border-r border-white/15" />
+
         {/* Book Front Cover */}
         <div
-          className={`relative flex h-44 w-36 flex-col justify-between rounded-r-xl bg-gradient-to-br ${gradient} p-3.5 text-white shadow-xl shadow-sky-900/20`}
+          className={`relative flex h-48 w-38 flex-col justify-between bg-gradient-to-br ${gradient} p-4 text-white shadow-[12px_18px_32px_-8px_rgba(0,0,0,0.65)] ring-1 ring-white/15`}
         >
-          <div className="flex items-center justify-between">
-            <span className="rounded bg-[#FEF08A] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#0F172A]">
+          {/* Glossy cover sheen */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/15" />
+
+          <div className="relative z-10 flex items-center justify-between">
+            <span className="rounded bg-[#F59E0B] px-1.5 py-0.5 font-mono text-[9px] font-extrabold text-[#0F172A] shadow-xs">
               ED. 0{editionIndex + 1}
             </span>
             {isAvailable ? (
-              <span className="h-2 w-2 rounded-full bg-[#4ADE80] ring-2 ring-[#4ADE80]/30" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#10B981]/20 px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#34D399] ring-1 ring-[#10B981]/40">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                LIVE
+              </span>
             ) : (
-              <Lock className="h-3 w-3 text-sky-200" />
+              <Lock className="h-3.5 w-3.5 text-cyan-200/80" />
             )}
           </div>
 
-          <div className="space-y-1">
-            <p className="font-mono text-[8px] uppercase tracking-wider text-sky-200">
+          <div className="relative z-10 space-y-1.5">
+            <p className="font-mono text-[8px] font-semibold uppercase tracking-wider text-[#22D3EE]">
               {seriesLabel}
             </p>
-            <p className="line-clamp-4 text-xs font-extrabold leading-tight text-white">
+            <p className="line-clamp-4 text-xs font-extrabold leading-snug text-white drop-shadow-xs">
               {title}
             </p>
           </div>
 
-          <div className="flex items-center justify-between border-t border-white/20 pt-2">
-            <span className="font-mono text-[9px] font-semibold text-[#FEF08A]">
+          <div className="relative z-10 flex items-center justify-between border-t border-white/20 pt-2">
+            <span className="font-mono text-[9px] font-bold text-[#FDE047]">
               &lt; Bug to Release /&gt;
             </span>
           </div>
         </div>
-        {/* Page edges */}
-        <div className="my-1 w-1.5 rounded-r-sm border-y border-r border-slate-300 bg-slate-100" />
+
+        {/* Realistic Stacked Page Thickness Edge */}
+        <div
+          className="my-1 w-2.5 rounded-r-sm border-y border-r border-slate-300 shadow-md"
+          style={{
+            background:
+              "repeating-linear-gradient(90deg, #f8fafc 0px, #f8fafc 1px, #cbd5e1 1px, #cbd5e1 2px)",
+          }}
+        />
       </div>
     </div>
   );
@@ -184,41 +198,72 @@ export function ChecklistTabletMockup({
   title: string;
 }) {
   return (
-    <div className="relative mx-auto max-w-sm">
-      <div className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#FEF08A]/80 via-[#BAE6FD]/60 to-[#DCFCE7]/70 blur-xl" />
-      <div className="relative rounded-2xl border border-[#FACC15] bg-white p-5 shadow-lg">
+    <div className="relative mx-auto max-w-md py-4">
+      <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#06B6D4]/25 via-[#F59E0B]/20 to-[#10B981]/25 blur-2xl" />
+
+      {/* Fanned Back Page 2 (Right Tilt) */}
+      <div className="pointer-events-none absolute right-2 top-3 h-full w-[88%] rotate-6 rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-4 shadow-md opacity-90">
+        <div className="flex items-center justify-between border-b border-[#BAE6FD] pb-2">
+          <span className="font-mono text-[9px] font-bold text-[#0369A1]">
+            PAGE 03 • RELEASE SIGN-OFF
+          </span>
+          <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+        </div>
+        <div className="mt-3 space-y-2">
+          <div className="h-2.5 w-3/4 rounded bg-[#BAE6FD]/70" />
+          <div className="h-2.5 w-5/6 rounded bg-[#BAE6FD]/50" />
+          <div className="h-2.5 w-2/3 rounded bg-[#BAE6FD]/60" />
+        </div>
+      </div>
+
+      {/* Fanned Back Page 1 (Left Tilt) */}
+      <div className="pointer-events-none absolute left-2 top-2 h-full w-[88%] -rotate-4 rounded-2xl border border-[#FDE047] bg-[#FEFCE8] p-4 shadow-md opacity-95">
+        <div className="flex items-center justify-between border-b border-[#FDE047] pb-2">
+          <span className="font-mono text-[9px] font-bold text-[#713F12]">
+            PAGE 02 • API &amp; PAYLOADS
+          </span>
+          <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
+        </div>
+        <div className="mt-3 space-y-2">
+          <div className="h-2.5 w-4/5 rounded bg-[#FDE047]/60" />
+          <div className="h-2.5 w-2/3 rounded bg-[#FDE047]/40" />
+        </div>
+      </div>
+
+      {/* Front Main Checklist Page */}
+      <div className="relative rounded-2xl border-2 border-[#0F172A]/10 bg-white p-5 shadow-2xl">
         <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E0F2FE]">
-              <Smartphone className="h-4 w-4 text-[#0284C7]" />
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F172A] text-[#22D3EE] shadow-xs">
+              <Smartphone className="h-4 w-4" />
             </div>
             <div>
-              <p className="font-mono text-[10px] font-bold text-[#0369A1]">
+              <p className="font-mono text-[10px] font-bold text-[#0284C7]">
                 {fileName}
               </p>
-              <p className="text-xs font-bold text-[#0F172A] line-clamp-1">
+              <p className="text-xs font-extrabold text-[#0F172A] line-clamp-1">
                 {title}
               </p>
             </div>
           </div>
-          <span className="rounded-full bg-[#DCFCE7] px-2 py-0.5 font-mono text-[10px] font-bold text-[#15803D]">
+          <span className="rounded-full bg-[#10B981] px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-white shadow-xs">
             FREE PDF
           </span>
         </div>
 
         <div className="mt-3.5 space-y-2 text-xs">
           {[
-            "Wi-Fi ↔ 4G ↔ Airplane Mode Recovery",
-            "Incoming Call & Push Interrupt Resume",
-            "Permissions (Allow / Deny / Don't Ask)",
-            "Memory Leak, Cold Start & Store Sign-Off",
+            "DevTools Network: 4xx/5xx & Slow XHR Checks",
+            "Postman: Schema, Auth & Boundary Assertions",
+            "Mobile: Offline, Interrupts & Permission States",
+            "Production: Console Zero-Error & Store Sign-Off",
           ].map((item) => (
             <div
               key={item}
-              className="flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-[#334155]"
+              className="flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-[#0F172A]"
             >
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15803D]" />
-              <span className="truncate font-medium">{item}</span>
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />
+              <span className="truncate font-semibold">{item}</span>
             </div>
           ))}
         </div>

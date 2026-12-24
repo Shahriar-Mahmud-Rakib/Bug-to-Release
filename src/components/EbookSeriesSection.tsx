@@ -59,12 +59,26 @@ export function EbookSeriesSection({
           return (
             <div
               key={book.id}
-              className={`group relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-300 hover:-translate-y-1.5 ${
+              className={`group relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-300 hover:-translate-y-1 ${
                 isAvailable
-                  ? "border-[#FACC15] bg-[#FEFCE8] shadow-lg shadow-amber-500/10 hover:shadow-xl"
-                  : "border-[#E2E8F0] bg-white shadow-sm hover:border-[#38BDF8] hover:shadow-lg"
+                  ? "border-[#F59E0B]/60 bg-white shadow-xl shadow-slate-900/10 hover:shadow-2xl"
+                  : "border-[#E2E8F0] bg-white shadow-sm hover:border-[#06B6D4] hover:shadow-lg"
               }`}
             >
+              {/* High-Contrast Corner Discount Ribbon for Available Books */}
+              {isAvailable && book.originalPriceBdt && book.originalPriceBdt > book.priceBdt && (
+                <div className="pointer-events-none absolute right-0 top-0 z-20 overflow-hidden h-24 w-24">
+                  <div className="absolute right-[-28px] top-[18px] w-32 rotate-45 bg-gradient-to-r from-[#F59E0B] to-[#F97316] py-1 text-center font-mono text-[10px] font-extrabold tracking-wider text-white shadow-md">
+                    {Math.round(
+                      ((book.originalPriceBdt - book.priceBdt) /
+                        book.originalPriceBdt) *
+                        100
+                    )}
+                    % OFF
+                  </div>
+                </div>
+              )}
+
               {/* 3D Book Cover Visual */}
               <BookCoverArt
                 title={book.title}
@@ -166,8 +180,8 @@ export function EbookSeriesSection({
                   ) : (
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-[#0369A1]">
-                        <Clock className="h-3 w-3 text-[#0284C7]" />
-                        Upcoming Release
+                        <Clock className="h-3 w-3 text-[#06B6D4]" />
+                        Coming Soon
                       </span>
                       <span className="font-mono text-[11px] font-medium text-[#64748B]">
                         Waitlist Open
@@ -183,35 +197,35 @@ export function EbookSeriesSection({
                 <div className="mt-5 space-y-2.5">
                   {isAvailable ? (
                     <>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setModalState({ book, mode: "checkout" })
-                        }
-                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] px-4 py-3 text-sm font-semibold text-white shadow-md shadow-[#0284C7]/20 transition hover:from-[#0369A1] hover:to-[#0284C7]"
-                      >
-                        <Smartphone className="h-4 w-4" />
-                        Buy with bKash / Rocket
-                      </button>
-                      <div className="grid grid-cols-2 gap-2">
-                        <a
-                          href={getGumroadUrl(book)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] transition hover:border-[#0284C7] hover:text-[#0284C7]"
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setModalState({ book, mode: "checkout" })
+                          }
+                          className="flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-3 py-3 text-xs font-extrabold text-[#0F172A] shadow-md shadow-amber-500/20 transition hover:brightness-105 sm:text-sm"
                         >
-                          <Globe className="h-3.5 w-3.5 text-[#0284C7]" />
-                          Card / PayPal
-                        </a>
+                          <Smartphone className="h-4 w-4 shrink-0" />
+                          Buy Now — ৳{book.priceBdt}
+                        </button>
                         <button
                           type="button"
                           onClick={() => setTocBook(book)}
-                          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] transition hover:border-[#15803D] hover:text-[#15803D]"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-3 text-xs font-bold text-[#0F172A] transition hover:border-[#06B6D4] hover:bg-[#E0F2FE]/50 hover:text-[#0369A1] sm:text-sm"
                         >
-                          <ListChecks className="h-3.5 w-3.5 text-[#15803D]" />
+                          <ListChecks className="h-4 w-4 text-[#0284C7]" />
                           Preview TOC
                         </button>
                       </div>
+                      <a
+                        href={getGumroadUrl(book)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#334155] transition hover:border-[#0284C7] hover:text-[#0284C7]"
+                      >
+                        <Globe className="h-3.5 w-3.5 text-[#0284C7]" />
+                        Buy Internationally (Card / PayPal • ${book.priceUsd})
+                      </a>
                     </>
                   ) : (
                     <div className="grid grid-cols-2 gap-2">
@@ -242,47 +256,50 @@ export function EbookSeriesSection({
         })}
       </div>
 
-      {/* Complete Full-Stack SQA Bundle Card (Soft Yellow Highlight) */}
+      {/* Complete Full-Stack SQA Bundle Card (Deep Navy + Electric Cyan + Amber Gold) */}
       {bundleBook && (
-        <div className="mt-10 overflow-hidden rounded-3xl border border-[#FACC15] bg-gradient-to-br from-[#FEFCE8] via-white to-[#F0F9FF] p-6 sm:p-9 shadow-lg shadow-amber-500/10">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative mt-10 overflow-hidden rounded-3xl border border-[#06B6D4]/40 bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] p-6 sm:p-10 shadow-2xl">
+          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#06B6D4]/20 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-[#F59E0B]/15 blur-3xl" />
+
+          <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-3.5 lg:max-w-2xl">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] border border-[#86EFAC] px-3 py-1 font-mono text-xs font-bold text-[#15803D]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/20 border border-[#10B981]/40 px-3 py-1 font-mono text-xs font-bold text-[#34D399]">
                   <Sparkles className="h-3.5 w-3.5" />
                   {bundleBook.badge}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-semibold text-[#0369A1]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#06B6D4]/40 bg-[#06B6D4]/15 px-3 py-1 font-mono text-xs font-semibold text-[#22D3EE]">
                   <Layers className="h-3.5 w-3.5" />
                   {bundleBook.seriesLabel}
                 </span>
               </div>
-              <h3 className="text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+              <h3 className="text-2xl font-extrabold text-white sm:text-3xl">
                 {bundleBook.title}
               </h3>
-              <p className="text-sm leading-relaxed text-[#334155]">
+              <p className="text-sm leading-relaxed text-slate-300">
                 {bundleBook.description}
               </p>
               <div className="grid gap-2.5 pt-2 sm:grid-cols-2">
                 {bundleBook.highlights.map((h) => (
                   <div
                     key={h}
-                    className="flex items-start gap-2 rounded-xl border border-[#FDE047]/60 bg-white/80 px-3 py-2 text-xs font-medium text-[#0F172A]"
+                    className="flex items-start gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-slate-100 backdrop-blur-xs"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
                     <span>{h}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="flex shrink-0 flex-col rounded-2xl border border-[#FDE047] bg-white p-6 shadow-md lg:w-80">
+            <div className="flex shrink-0 flex-col rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-2xl lg:w-80">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0369A1]">
                   <Clock className="h-3 w-3 text-[#0284C7]" />
                   Early-Bird Waitlist
                 </span>
-                <span className="font-mono text-xs font-bold text-[#15803D]">
+                <span className="rounded-full bg-[#FEF3C7] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#B45309]">
                   Save 30%
                 </span>
               </div>
@@ -311,7 +328,7 @@ export function EbookSeriesSection({
                   onClick={() =>
                     setModalState({ book: bundleBook, mode: "waitlist" })
                   }
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] px-4 py-3 text-sm font-semibold text-white shadow-md shadow-[#0284C7]/20 transition hover:from-[#0369A1] hover:to-[#0284C7]"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-3 text-sm font-extrabold text-[#0F172A] shadow-lg shadow-amber-500/25 transition hover:brightness-105"
                 >
                   <Bell className="h-4 w-4" />
                   Join Early-Bird Waitlist
@@ -319,7 +336,7 @@ export function EbookSeriesSection({
                 <button
                   type="button"
                   onClick={() => setTocBook(bundleBook)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-xs font-semibold text-[#0F172A] transition hover:border-[#0284C7] hover:text-[#0284C7]"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-xs font-bold text-[#0F172A] transition hover:border-[#0284C7] hover:text-[#0284C7]"
                 >
                   <BookOpen className="h-3.5 w-3.5 text-[#0284C7]" />
                   View Bundle Syllabus

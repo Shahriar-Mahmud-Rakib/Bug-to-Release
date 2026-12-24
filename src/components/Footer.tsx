@@ -51,7 +51,7 @@ export function Footer() {
 
   return (
     <footer className="bg-gradient-to-br from-[#0369A1] via-[#0284C7] to-[#0EA5E9] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-6 pb-3.5 sm:px-6 lg:px-8">
         <div className="grid items-start gap-6 lg:grid-cols-12">
           {/* Brand & Bio */}
           <div className="lg:col-span-4 space-y-2.5">
@@ -194,7 +194,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-white/20 pt-4 text-xs text-sky-100 sm:flex-row">
+        <div className="mt-4 flex flex-col items-center justify-between gap-2 border-t border-white/20 pt-2.5 text-xs text-sky-100 sm:flex-row">
           <p className="font-medium text-white">
             © 2026 Bug to Release. All rights reserved.
           </p>

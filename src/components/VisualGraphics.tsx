@@ -216,11 +216,11 @@ export function ChecklistTabletMockup({
   title: string;
 }) {
   return (
-    <div className="relative mx-auto max-w-md py-4">
-      <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#06B6D4]/25 via-[#F59E0B]/20 to-[#10B981]/25 blur-2xl" />
+    <div className="relative mx-auto max-w-md pt-3 pb-7">
+      <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-[#06B6D4]/25 via-[#F59E0B]/20 to-[#10B981]/25 blur-2xl" />
 
       {/* Fanned Back Page 2 (Right Tilt) */}
-      <div className="pointer-events-none absolute right-2 top-3 h-full w-[88%] rotate-6 rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-4 shadow-md opacity-90">
+      <div className="pointer-events-none absolute right-2 top-3 h-[84%] w-[88%] rotate-4 rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-4 shadow-md opacity-90">
         <div className="flex items-center justify-between border-b border-[#BAE6FD] pb-2">
           <span className="font-mono text-[9px] font-bold text-[#0369A1]">
             PAGE 03 • RELEASE SIGN-OFF
@@ -235,7 +235,7 @@ export function ChecklistTabletMockup({
       </div>
 
       {/* Fanned Back Page 1 (Left Tilt) */}
-      <div className="pointer-events-none absolute left-2 top-2 h-full w-[88%] -rotate-4 rounded-2xl border border-[#FDE047] bg-[#FEFCE8] p-4 shadow-md opacity-95">
+      <div className="pointer-events-none absolute left-2 top-2 h-[84%] w-[88%] -rotate-3 rounded-2xl border border-[#FDE047] bg-[#FEFCE8] p-4 shadow-md opacity-95">
         <div className="flex items-center justify-between border-b border-[#FDE047] pb-2">
           <span className="font-mono text-[9px] font-bold text-[#713F12]">
             PAGE 02 • API &amp; PAYLOADS

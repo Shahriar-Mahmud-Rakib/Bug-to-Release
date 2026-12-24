@@ -81,7 +81,7 @@ export function TocModal({ book, onClose, onBuyClick }: TocModalProps) {
             Format:{" "}
             <span className="font-medium text-[#0F172A]">{book.format}</span>
           </div>
-          {onBuyClick && book.status !== "upcoming" && (
+          {onBuyClick && book.status === "available" && (
             <button
               type="button"
               onClick={() => {

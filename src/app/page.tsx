@@ -615,7 +615,7 @@ async function DynamicFreeVaultCard() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 space-y-5">
+        <div className="lg:col-span-6 space-y-8">
           <ChecklistTabletMockup
             fileName={resource.fileName}
             title={resource.title}

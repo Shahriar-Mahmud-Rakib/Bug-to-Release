@@ -219,6 +219,21 @@ export async function updateOrderStatus(
   return orders[idx];
 }
 
+export async function deleteOrder(id: string): Promise<boolean> {
+  const supabase = getSupabaseClient(true);
+  if (supabase) {
+    const { error } = await supabase.from("ebook_orders").delete().eq("id", id);
+    if (error) throw new Error(error.message);
+    return true;
+  }
+
+  const orders = await ensureLocalFile<EbookOrder>(ORDERS_FILE, SEED_ORDERS);
+  const next = orders.filter((o) => o.id !== id);
+  if (next.length === orders.length) return false;
+  await writeLocalFile(ORDERS_FILE, next);
+  return true;
+}
+
 // ---------- SUBSCRIBERS ----------
 
 export async function listSubscribers(): Promise<NewsletterSubscriber[]> {
@@ -290,6 +305,27 @@ export async function addSubscriber(
   subs.unshift(created);
   await writeLocalFile(SUBSCRIBERS_FILE, subs);
   return { subscriber: created, alreadyExists: false };
+}
+
+export async function deleteSubscriber(id: string): Promise<boolean> {
+  const supabase = getSupabaseClient(true);
+  if (supabase) {
+    const { error } = await supabase
+      .from("newsletter_subscribers")
+      .delete()
+      .eq("id", id);
+    if (error) throw new Error(error.message);
+    return true;
+  }
+
+  const subs = await ensureLocalFile<NewsletterSubscriber>(
+    SUBSCRIBERS_FILE,
+    SEED_SUBSCRIBERS
+  );
+  const next = subs.filter((s) => s.id !== id);
+  if (next.length === subs.length) return false;
+  await writeLocalFile(SUBSCRIBERS_FILE, next);
+  return true;
 }
 
 // ---------- LEADS ----------

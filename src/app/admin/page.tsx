@@ -5,7 +5,10 @@ import Image from "next/image";
 import {
   BookOpen,
   CheckCircle2,
+  Clock,
+  Copy,
   Database,
+  DollarSign,
   Download,
   ExternalLink,
   Eye,
@@ -24,6 +27,7 @@ import {
   ShoppingBag,
   Sparkles,
   Tag,
+  Trash2,
   Users,
   X,
   XCircle,
@@ -69,6 +73,9 @@ export default function AdminPage() {
   const [activeSection, setActiveSection] = useState<AdminSection>("overview");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [orderStatusFilter, setOrderStatusFilter] = useState<
+    "all" | OrderStatus
+  >("all");
 
   const [orders, setOrders] = useState<EbookOrder[]>([]);
   const [ebooks, setEbooks] = useState<Array<EbookItem & { pdfName?: string }>>(
@@ -198,6 +205,74 @@ export default function AdminPage() {
     setOrders([]);
     setSubscribers([]);
     setLeads([]);
+  }
+
+  async function handleCopyDeliveryEmail(order: EbookOrder) {
+    const matchedBook = ebooks.find((b) => b.id === order.book_id);
+    const rawLink =
+      matchedBook?.downloadUrl || "/downloads/mobile-app-testing-checklist.pdf";
+    const fullLink = rawLink.startsWith("http")
+      ? rawLink
+      : `${window.location.origin}${rawLink}`;
+    const emailBody = `Hi ${order.name},
+
+Thank you for your order with Bug to Release!
+
+Your payment (${order.payment_method} • TrxID: ${order.transaction_id}) has been verified.
+
+Book: ${order.book_title}
+Download Link: ${fullLink}
+
+If you have any questions or need help accessing your PDF, just reply to this email.
+
+Happy Testing,
+Bug to Release`;
+
+    try {
+      await navigator.clipboard.writeText(emailBody);
+      setToast("Copied!");
+      setTimeout(() => setToast(""), 3000);
+    } catch {
+      setToast("Could not copy to clipboard.");
+      setTimeout(() => setToast(""), 3000);
+    }
+  }
+
+  async function handleDeleteOrder(order: EbookOrder) {
+    if (!window.confirm("Are you sure you want to delete this test record?")) {
+      return;
+    }
+    setUpdatingId(order.id);
+    try {
+      const res = await fetch(`/api/orders/${order.id}`, { method: "DELETE" });
+      if (res.ok) {
+        setOrders((prev) => prev.filter((o) => o.id !== order.id));
+        setToast(`Deleted order ${order.transaction_id}.`);
+        setTimeout(() => setToast(""), 3000);
+      }
+    } finally {
+      setUpdatingId(null);
+    }
+  }
+
+  async function handleDeleteSubscriber(sub: NewsletterSubscriber) {
+    if (!window.confirm("Are you sure you want to delete this test record?")) {
+      return;
+    }
+    setUpdatingId(sub.id);
+    try {
+      const res = await fetch(
+        `/api/subscribers?id=${encodeURIComponent(sub.id)}`,
+        { method: "DELETE" }
+      );
+      if (res.ok) {
+        setSubscribers((prev) => prev.filter((s) => s.id !== sub.id));
+        setToast(`Deleted subscriber ${sub.email}.`);
+        setTimeout(() => setToast(""), 3000);
+      }
+    } finally {
+      setUpdatingId(null);
+    }
   }
 
   async function handleStatusChange(
@@ -411,15 +486,17 @@ export default function AdminPage() {
   const audienceTotal = subscribers.length + leads.length;
 
   const q = searchQuery.trim().toLowerCase();
-  const filteredOrders = q
-    ? orders.filter(
-        (o) =>
-          o.name.toLowerCase().includes(q) ||
-          o.email.toLowerCase().includes(q) ||
-          o.transaction_id.toLowerCase().includes(q) ||
-          o.book_title.toLowerCase().includes(q)
-      )
-    : orders;
+  const filteredOrders = orders.filter((o) => {
+    const matchesStatus =
+      orderStatusFilter === "all" || o.status === orderStatusFilter;
+    const matchesSearch =
+      !q ||
+      o.name.toLowerCase().includes(q) ||
+      o.email.toLowerCase().includes(q) ||
+      o.transaction_id.toLowerCase().includes(q) ||
+      o.book_title.toLowerCase().includes(q);
+    return matchesStatus && matchesSearch;
+  });
   const filteredEbooks = q
     ? ebooks.filter(
         (b) =>
@@ -699,6 +776,83 @@ export default function AdminPage() {
             </div>
           )}
 
+          {/* Top Summary KPI Cards (Always Visible, Real-Time) */}
+          <div className="mb-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#64748B]">
+                  Verified Revenue (BDT)
+                </span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#DCFCE7] text-[#15803D]">
+                  <DollarSign className="h-4 w-4" />
+                </span>
+              </div>
+              <p className="mt-2 font-mono text-2xl font-extrabold text-[#15803D]">
+                ৳{verifiedRevenue}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setOrderStatusFilter("pending");
+                setActiveSection("orders");
+              }}
+              className="rounded-2xl border border-[#FDE047] bg-[#FEFCE8] p-5 text-left shadow-xs transition hover:shadow-sm"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#713F12]">
+                  Pending Verifications
+                </span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[#B45309]">
+                  <Clock className="h-4 w-4" />
+                </span>
+              </div>
+              <p className="mt-2 font-mono text-2xl font-extrabold text-[#0F172A]">
+                {pendingCount}
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setOrderStatusFilter("all");
+                setActiveSection("orders");
+              }}
+              className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#64748B]">
+                  Total Orders
+                </span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0284C7]">
+                  <ShoppingBag className="h-4 w-4" />
+                </span>
+              </div>
+              <p className="mt-2 font-mono text-2xl font-extrabold text-[#0F172A]">
+                {orders.length}
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveSection("audience")}
+              className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#64748B]">
+                  Free Vault &amp; Newsletter Subscribers
+                </span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0369A1]">
+                  <Users className="h-4 w-4" />
+                </span>
+              </div>
+              <p className="mt-2 font-mono text-2xl font-extrabold text-[#0F172A]">
+                {audienceTotal}
+              </p>
+            </button>
+          </div>
+
           {/* OVERVIEW SECTION */}
           {activeSection === "overview" && (
             <div className="space-y-8">
@@ -974,14 +1128,46 @@ export default function AdminPage() {
           {/* E-BOOK ORDERS SECTION */}
           {activeSection === "orders" && (
             <div className="space-y-4">
-              <div>
-                <h1 className="text-xl font-bold text-[#0F172A]">
-                  E-Book Orders ({filteredOrders.length})
-                </h1>
-                <p className="text-xs text-[#64748B]">
-                  Verify bKash/Rocket Transaction IDs and send download links in
-                  one click.
-                </p>
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <h1 className="text-xl font-bold text-[#0F172A]">
+                    E-Book Orders ({filteredOrders.length})
+                  </h1>
+                  <p className="text-xs text-[#64748B]">
+                    Verify bKash/Rocket Transaction IDs, copy delivery emails,
+                    or clean up test records.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {(["all", "pending", "verified", "rejected"] as const).map(
+                    (st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        onClick={() => setOrderStatusFilter(st)}
+                        className={`rounded-xl px-3 py-1.5 font-mono text-xs font-semibold capitalize transition ${
+                          orderStatusFilter === st
+                            ? "bg-[#0284C7] text-white shadow-xs"
+                            : "border border-[#E2E8F0] bg-white text-[#475569] hover:border-[#38BDF8]"
+                        }`}
+                      >
+                        {st}
+                      </button>
+                    )
+                  )}
+                </div>
+              </div>
+
+              <div className="relative max-w-md">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Filter by customer email, name, or TrxID..."
+                  className="w-full rounded-xl border border-[#CBD5E1] bg-white py-2 pl-9 pr-3 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none"
+                />
               </div>
               <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xs">
                 <div className="overflow-x-auto">
@@ -1043,6 +1229,12 @@ export default function AdminPage() {
                               <p className="mt-1 font-mono text-xs text-[#0F172A]">
                                 ৳{order.amount_bdt}
                               </p>
+                              {order.coupon_code && (
+                                <span className="mt-1 inline-block rounded bg-[#E0F2FE] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#0369A1]">
+                                  {order.coupon_code} (-৳
+                                  {order.discount_amount ?? 0})
+                                </span>
+                              )}
                             </td>
                             <td className="px-5 py-4 font-mono text-xs font-bold text-[#0284C7]">
                               {order.transaction_id}
@@ -1061,33 +1253,43 @@ export default function AdminPage() {
                               </span>
                             </td>
                             <td className="px-5 py-4 text-right">
-                              <div className="inline-flex items-center gap-2">
-                                {order.status !== "verified" && (
-                                  <button
-                                    type="button"
-                                    disabled={updatingId === order.id}
-                                    onClick={() =>
-                                      handleStatusChange(order, "verified", true)
-                                    }
-                                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0284C7] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0369A1] disabled:opacity-50"
-                                  >
-                                    <Send className="h-3.5 w-3.5" />
-                                    Verify &amp; Send Link
-                                  </button>
-                                )}
-                                {order.status === "pending" && (
-                                  <button
-                                    type="button"
-                                    disabled={updatingId === order.id}
-                                    onClick={() =>
-                                      handleStatusChange(order, "rejected", false)
-                                    }
-                                    title="Reject Order"
-                                    className="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs text-rose-600 hover:border-rose-300 hover:bg-rose-50"
-                                  >
-                                    <XCircle className="h-3.5 w-3.5" />
-                                  </button>
-                                )}
+                              <div className="inline-flex flex-wrap items-center justify-end gap-2">
+                                <select
+                                  aria-label={`Change status for ${order.transaction_id}`}
+                                  value={order.status}
+                                  disabled={updatingId === order.id}
+                                  onChange={(e) =>
+                                    handleStatusChange(
+                                      order,
+                                      e.target.value as OrderStatus,
+                                      false
+                                    )
+                                  }
+                                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
+                                >
+                                  <option value="pending">Pending</option>
+                                  <option value="verified">Verified</option>
+                                  <option value="rejected">Rejected</option>
+                                </select>
+
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopyDeliveryEmail(order)}
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#BAE6FD] bg-[#F0F9FF] px-3 py-1.5 text-xs font-semibold text-[#0369A1] transition hover:bg-[#E0F2FE]"
+                                >
+                                  <Copy className="h-3.5 w-3.5" />
+                                  Copy Delivery Email
+                                </button>
+
+                                <button
+                                  type="button"
+                                  disabled={updatingId === order.id}
+                                  onClick={() => handleDeleteOrder(order)}
+                                  title="Delete Order"
+                                  className="inline-flex items-center justify-center rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600 transition hover:bg-rose-100 disabled:opacity-50"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </button>
                               </div>
                             </td>
                           </tr>
@@ -1198,9 +1400,20 @@ export default function AdminPage() {
                               Source: {sub.source}
                             </p>
                           </div>
-                          <span className="font-mono text-xs text-[#64748B]">
-                            {new Date(sub.created_at).toLocaleDateString()}
-                          </span>
+                          <div className="flex items-center gap-2.5">
+                            <span className="font-mono text-xs text-[#64748B]">
+                              {new Date(sub.created_at).toLocaleDateString()}
+                            </span>
+                            <button
+                              type="button"
+                              disabled={updatingId === sub.id}
+                              onClick={() => handleDeleteSubscriber(sub)}
+                              title="Delete Subscriber"
+                              className="inline-flex items-center justify-center rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600 transition hover:bg-rose-100 disabled:opacity-50"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
                         </div>
                       ))
                     )}

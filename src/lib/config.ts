@@ -42,9 +42,9 @@ export const SITE_CONFIG = {
     email: "hello@bugtorelease.dev",
   },
   leadMagnet: {
-    title: "Mobile App Testing Checklist (PDF)",
+    title: "50 Real-World QA & DevTools Checklist (PDF)",
     subtitle:
-      "The exact pre-release mobile QA checklist for Android & iOS — covering UI/UX, Network & Offline states, Interruptions (calls/notifications), Permissions, Performance, and Store Readiness.",
+      "The exact pre-release QA & Chrome DevTools checklist covering UI/UX, Network & API forensics, Mobile edge cases, Permissions, Performance, and Release Readiness.",
     downloadPath: "/downloads/mobile-app-testing-checklist.pdf",
   },
 };
@@ -242,11 +242,11 @@ export const EBOOKS: EbookItem[] = [
     seriesLabel: "All-Access Series Bundle",
     title: "Complete Full-Stack SQA Bundle",
     subtitle:
-      "Get Book 1 immediately + Early Access & Lifetime Updates to Books 2 & 3 at 30% Off.",
+      "Early-Bird Waitlist — Lock in 30% off all 3 books + bonus QA templates at launch.",
     description:
-      "Lock in the entire 3-book Bug to Release SQA library. Download the Practical Manual QA, API & DevTools Handbook today, and receive Books 2 and 3 automatically upon release along with all bonus templates, Postman collections, and checklists.",
+      "Join the Early-Bird Waitlist for the complete 3-book Bug to Release SQA library. Reserve your 30% launch discount on all 3 playbooks, Postman collections, k6 starter kits, and Notion QA trackers.",
     status: "bundle",
-    badge: "Save 30%",
+    badge: "Early-Bird Waitlist • Save 30%",
     priceBdt: 419,
     originalPriceBdt: 597,
     priceUsd: 26.5,

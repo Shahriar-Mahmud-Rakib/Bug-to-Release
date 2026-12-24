@@ -113,7 +113,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-2 rounded-xl border border-[#FACC15] bg-[#FEFCE8] px-6 py-3.5 text-sm font-bold text-[#713F12] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#FEF9C3]"
                 >
                   <Download className="h-4 w-4 text-[#15803D]" />
-                  Free Mobile QA Checklist
+                  Free QA &amp; DevTools Checklist
                 </Link>
               </div>
 
@@ -189,7 +189,7 @@ export default function HomePage() {
       <BeforeAfterProof />
 
       {/* FEATURED 3-BOOK SQA SERIES SECTION */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
@@ -230,7 +230,7 @@ export default function HomePage() {
 
       {/* WHO IS THIS FOR? — TARGET AUDIENCE CARDS */}
       <section className="border-t border-[#E2E8F0] bg-[#F8FAFC]">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
               <Users className="h-3.5 w-3.5" />
@@ -295,7 +295,7 @@ export default function HomePage() {
         id="free-vault"
         className="scroll-mt-20 border-y border-[#E2E8F0] bg-gradient-to-b from-[#F0F9FF] to-white"
       >
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <Suspense
             fallback={
               <div className="h-64 animate-pulse rounded-3xl border border-[#FACC15] bg-[#FEFCE8]" />
@@ -307,7 +307,7 @@ export default function HomePage() {
       </section>
 
       {/* LATEST FROM THE BLOG */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
@@ -344,7 +344,7 @@ export default function HomePage() {
 
       {/* READER TESTIMONIALS */}
       <section className="border-t border-[#E2E8F0] bg-gradient-to-b from-[#F0F9FF]/60 to-white">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#15803D]">
               <CheckCircle2 className="h-3.5 w-3.5" />
@@ -403,10 +403,10 @@ export default function HomePage() {
               </div>
               <div className="mt-6 border-t border-[#E2E8F0] pt-4">
                 <p className="text-sm font-bold text-[#0F172A]">
-                  Business Analyst &amp; QA
+                  Business Analyst &amp; QA Lead
                 </p>
                 <p className="font-mono text-xs text-[#64748B]">
-                  Enterprise Software
+                  Enterprise Software • SaaS
                 </p>
               </div>
             </div>
@@ -419,7 +419,7 @@ export default function HomePage() {
         id="about"
         className="scroll-mt-20 border-t border-[#E2E8F0] bg-[#F8FAFC]"
       >
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <div className="grid items-center gap-10 rounded-3xl border border-[#BAE6FD] bg-gradient-to-br from-white via-[#F0F9FF]/40 to-[#FEFCE8]/40 p-8 sm:p-12 shadow-md lg:grid-cols-12">
             <div className="lg:col-span-4 flex flex-col items-center text-center lg:items-start lg:text-left">
               <div className="h-28 w-28 overflow-hidden rounded-3xl border-2 border-[#38BDF8] bg-white p-2 shadow-md">
@@ -501,8 +501,9 @@ export default function HomePage() {
                 Ready to Upgrade Your SQA Workflow?
               </h2>
               <p className="text-sm leading-relaxed text-[#E0F2FE] sm:text-base">
-                Start with the free Mobile App Testing Checklist or reserve your
-                spot for the complete 3-book Bug to Release SQA series.
+                Start with the free 50 Real-World QA &amp; DevTools Checklist
+                (PDF) or reserve your spot for the complete 3-book Bug to
+                Release SQA series.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -518,7 +519,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
               >
                 <Download className="h-4 w-4" />
-                Free QA Checklist
+                Free QA &amp; DevTools Checklist
               </a>
             </div>
           </div>
@@ -584,19 +585,19 @@ async function DynamicFreeVaultCard() {
           <div className="grid gap-2 rounded-2xl border border-[#FDE047] bg-white/90 p-4 text-xs font-medium text-[#0F172A] sm:grid-cols-2">
             <span className="inline-flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15803D]" />
-              Android &amp; iOS Edge Cases
+              Chrome DevTools Network Forensics
             </span>
             <span className="inline-flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15803D]" />
-              Offline &amp; Network Switching
+              API &amp; Payload Edge Cases
             </span>
             <span className="inline-flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0284C7]" />
-              Call / Notification Interrupts
+              Mobile &amp; Offline Interrupts
             </span>
             <span className="inline-flex items-center gap-2">
               <FileCheck2 className="h-4 w-4 shrink-0 text-[#0284C7]" />
-              Play Store &amp; App Store Sign-Off
+              Production Release Sign-Off
             </span>
           </div>
         </div>

@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   Mail,
-  MessageCircle,
   CheckCircle2,
   Loader2,
 } from "lucide-react";
@@ -83,15 +82,6 @@ export function Footer() {
                 <Mail className="h-3.5 w-3.5" />
                 Subscribe Newsletter
               </Link>
-              <a
-                href={SITE_CONFIG.author.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-white/15 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#FEF08A] hover:text-[#0F172A] hover:border-[#FEF08A]"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                WhatsApp
-              </a>
             </div>
           </div>
 

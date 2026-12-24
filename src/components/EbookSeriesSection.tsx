@@ -133,36 +133,48 @@ export function EbookSeriesSection({
                   ))}
                 </ul>
 
-                {/* Pricing */}
+                {/* Pricing / Release Status */}
                 <div
                   className={`mt-6 rounded-2xl border p-4 ${
                     isAvailable
                       ? "border-[#FDE047] bg-white shadow-2xs"
-                      : "border-[#E2E8F0] bg-[#F8FAFC]"
+                      : "border-[#BAE6FD] bg-[#F0F9FF]/60"
                   }`}
                 >
-                  <div className="flex items-baseline justify-between">
-                    <div>
-                      <span className="text-2xl font-extrabold text-[#0F172A]">
-                        ৳{book.priceBdt}
-                      </span>
-                      {book.originalPriceBdt && (
-                        <span className="ml-2 text-xs text-[#64748B] line-through">
-                          ৳{book.originalPriceBdt}
+                  {isAvailable ? (
+                    <div className="flex items-baseline justify-between">
+                      <div>
+                        <span className="text-2xl font-extrabold text-[#0F172A]">
+                          ৳{book.priceBdt}
                         </span>
-                      )}
-                      <span className="ml-1.5 font-mono text-xs text-[#64748B]">
-                        BDT
+                        {book.originalPriceBdt && (
+                          <span className="ml-2 text-xs text-[#64748B] line-through">
+                            ৳{book.originalPriceBdt}
+                          </span>
+                        )}
+                        <span className="ml-1.5 font-mono text-xs text-[#64748B]">
+                          BDT
+                        </span>
+                      </div>
+                      <div className="text-right font-mono text-xs text-[#64748B]">
+                        <span className="font-bold text-[#0F172A]">
+                          ${book.priceUsd}
+                        </span>{" "}
+                        USD
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-[#0369A1]">
+                        <Clock className="h-3 w-3 text-[#0284C7]" />
+                        Upcoming Release
+                      </span>
+                      <span className="font-mono text-[11px] font-medium text-[#64748B]">
+                        Waitlist Open
                       </span>
                     </div>
-                    <div className="text-right font-mono text-xs text-[#64748B]">
-                      <span className="font-bold text-[#0F172A]">
-                        ${book.priceUsd}
-                      </span>{" "}
-                      USD
-                    </div>
-                  </div>
-                  <p className="mt-1 font-mono text-[11px] text-[#64748B]">
+                  )}
+                  <p className="mt-1.5 font-mono text-[11px] text-[#64748B]">
                     {book.pages} • {book.format}
                   </p>
                 </div>
@@ -265,7 +277,16 @@ export function EbookSeriesSection({
             </div>
 
             <div className="flex shrink-0 flex-col rounded-2xl border border-[#FDE047] bg-white p-6 shadow-md lg:w-80">
-              <div className="flex items-baseline justify-between">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0369A1]">
+                  <Clock className="h-3 w-3 text-[#0284C7]" />
+                  Early-Bird Waitlist
+                </span>
+                <span className="font-mono text-xs font-bold text-[#15803D]">
+                  Save 30%
+                </span>
+              </div>
+              <div className="mt-3 flex items-baseline justify-between">
                 <div>
                   <span className="text-3xl font-extrabold text-[#0F172A]">
                     ৳{bundleBook.priceBdt}
@@ -280,8 +301,8 @@ export function EbookSeriesSection({
                   ${bundleBook.priceUsd} USD
                 </span>
               </div>
-              <p className="mt-1 font-mono text-xs font-semibold text-[#15803D]">
-                Save 30% on all 3 books + templates
+              <p className="mt-1 font-mono text-xs font-medium text-[#64748B]">
+                Launch pricing for all 3 books + templates
               </p>
 
               <div className="mt-5 space-y-2.5">
@@ -293,7 +314,7 @@ export function EbookSeriesSection({
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] px-4 py-3 text-sm font-semibold text-white shadow-md shadow-[#0284C7]/20 transition hover:from-[#0369A1] hover:to-[#0284C7]"
                 >
                   <Bell className="h-4 w-4" />
-                  Notify Me When Bundle Launches
+                  Join Early-Bird Waitlist
                 </button>
                 <button
                   type="button"

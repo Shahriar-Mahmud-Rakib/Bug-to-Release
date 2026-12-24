@@ -13,7 +13,7 @@ interface FreeVaultFormProps {
 export function FreeVaultForm({
   resourceTitle = SITE_CONFIG.leadMagnet.title,
   downloadPath = SITE_CONFIG.leadMagnet.downloadPath,
-  fileName = "mobile-app-testing-checklist.pdf",
+  fileName = "50_Real_World_QA_DevTools_Checklist.pdf",
 }: FreeVaultFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -77,7 +77,7 @@ export function FreeVaultForm({
           className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#15803D] px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110"
         >
           <Download className="h-4 w-4" />
-          Download Mobile QA Checklist (PDF)
+          Download 50 Real-World QA &amp; DevTools Checklist (PDF)
         </a>
       </div>
     );
@@ -127,7 +127,7 @@ export function FreeVaultForm({
         ) : (
           <>
             <Sparkles className="h-4 w-4" />
-            Send Me the Free Mobile QA Checklist (PDF)
+            Send Me the 50 Real-World QA &amp; DevTools Checklist (PDF)
           </>
         )}
       </button>

@@ -3,7 +3,7 @@ import { CheckCircle2, XCircle, Sparkles } from "lucide-react";
 export function BeforeAfterProof() {
   return (
     <section className="border-y border-[#E2E8F0] bg-[#F8FAFC]">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-semibold text-[#0369A1]">
             <Sparkles className="h-3.5 w-3.5" />

@@ -15,15 +15,15 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "How do I receive my e-book after paying with bKash or Rocket?",
-    a: "After submitting your Transaction ID in the checkout modal, our team verifies it (usually within 15–60 minutes) and sends the PDF download link + bonus templates directly to your Email and WhatsApp.",
+    a: "After submitting your Transaction ID in the checkout modal, our team verifies it (usually within 15–60 minutes) and sends the PDF download link + bonus templates directly to your Email.",
   },
   {
     q: "Can I pay from outside Bangladesh?",
     a: "Yes! Click 'Card / PayPal' on any available book or the Complete Bundle to purchase internationally via Gumroad with instant automated delivery.",
   },
   {
-    q: "What happens if I buy the Complete Full-Stack SQA Bundle?",
-    a: "You get Book 1 (Practical Manual QA, API & DevTools Handbook) immediately upon verification, and Books 2 and 3 will be delivered automatically to your email as soon as they launch — at a 30% discount.",
+    q: "What happens if I join the Complete Full-Stack SQA Bundle waitlist?",
+    a: "Joining the Early-Bird Waitlist reserves your 30% bundle discount. You'll be notified by email as soon as the complete 3-book series bundle opens for checkout.",
   },
   {
     q: "Are code snippets, Postman collections, and templates included?",

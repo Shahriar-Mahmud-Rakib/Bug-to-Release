@@ -17,6 +17,7 @@ export function FreeVaultForm({
 }: FreeVaultFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
@@ -36,6 +37,7 @@ export function FreeVaultForm({
           name,
           email,
           resourceName: resourceTitle,
+          website,
         }),
       });
       const data = (await res.json()) as {
@@ -83,6 +85,16 @@ export function FreeVaultForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3.5">
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        value={website}
+        onChange={(e) => setWebsite(e.target.value)}
+        className="hidden"
+      />
       <div className="grid gap-3 sm:grid-cols-2">
         <input
           type="text"

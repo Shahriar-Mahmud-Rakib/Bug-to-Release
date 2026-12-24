@@ -27,14 +27,17 @@ export interface StoredFileMeta {
   url: string;
 }
 
-function getSupabaseClient(): SupabaseClient | null {
+function getSupabaseClient(admin = false): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const key = (
+    (admin ? process.env.SUPABASE_SERVICE_ROLE_KEY : undefined) ||
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   )?.trim();
   if (!url || !key) return null;
-  return createClient(url, key);
+  return createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
 }
 
 const DEFAULT_FREE_RESOURCES: FreeResourceItem[] = [
@@ -138,7 +141,7 @@ export async function saveEbookAsync(
   input: EbookItem & { pdfName?: string },
   sortOrder = 99
 ): Promise<EbookItem & { pdfName?: string }> {
-  const supabase = getSupabaseClient();
+  const supabase = getSupabaseClient(true);
   if (supabase) {
     const { data, error } = await supabase
       .from("ebooks")
@@ -189,7 +192,7 @@ export async function saveEbookAsync(
 }
 
 export async function deleteEbookAsync(id: string): Promise<boolean> {
-  const supabase = getSupabaseClient();
+  const supabase = getSupabaseClient(true);
   if (supabase) {
     const { error } = await supabase.from("ebooks").delete().eq("id", id);
     if (error) throw new Error(error.message);
@@ -263,7 +266,7 @@ export async function saveFreeResourceAsync(
     createdAt: input.createdAt || new Date().toISOString(),
   };
 
-  const supabase = getSupabaseClient();
+  const supabase = getSupabaseClient(true);
   if (supabase) {
     if (record.isActive) {
       await supabase
@@ -309,7 +312,7 @@ export async function saveFreeResourceAsync(
 }
 
 export async function deleteFreeResourceAsync(id: string): Promise<boolean> {
-  const supabase = getSupabaseClient();
+  const supabase = getSupabaseClient(true);
   if (supabase) {
     const { error } = await supabase
       .from("free_resources")
@@ -335,7 +338,7 @@ export async function saveUploadedPdfAsync(
 ): Promise<StoredFileMeta> {
   const id = crypto.randomUUID();
   const safeName = fileName.replace(/[^a-zA-Z0-9._-]/g, "_") || "document.pdf";
-  const supabase = getSupabaseClient();
+  const supabase = getSupabaseClient(true);
 
   if (supabase) {
     const { error } = await supabase.from("uploaded_files").insert({

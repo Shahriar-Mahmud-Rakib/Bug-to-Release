@@ -48,14 +48,17 @@ export interface StoredBlogPost {
   updated_at: string;
 }
 
-function getSupabaseClient(): SupabaseClient | null {
+function getSupabaseClient(admin = false): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const key = (
+    (admin ? process.env.SUPABASE_SERVICE_ROLE_KEY : undefined) ||
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   )?.trim();
   if (!url || !key) return null;
-  return createClient(url, key);
+  return createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
 }
 
 function slugifyHeading(text: string): string {
@@ -235,7 +238,7 @@ export async function saveDynamicPost(input: {
     updated_at: now,
   };
 
-  const supabase = getSupabaseClient();
+  const supabase = getSupabaseClient(true);
   if (supabase) {
     const { data, error } = await supabase
       .from("blog_posts")
@@ -260,7 +263,7 @@ export async function saveDynamicPost(input: {
 
 export async function deleteBlogPost(slug: string): Promise<boolean> {
   let deleted = false;
-  const supabase = getSupabaseClient();
+  const supabase = getSupabaseClient(true);
   if (supabase) {
     const { error } = await supabase
       .from("blog_posts")

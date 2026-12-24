@@ -5,6 +5,7 @@ import {
   getAdminPassword,
   isAdminAuthenticated,
 } from "@/lib/admin-auth";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { getStorageMode } from "@/lib/storage";
 
 export async function GET() {
@@ -16,6 +17,15 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`admin-login:${ip}`, 10, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many login attempts. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = (await request.json()) as { password?: string };
     const password = body.password || "";
@@ -33,7 +43,8 @@ export async function POST(request: Request) {
     });
     response.cookies.set(ADMIN_COOKIE_NAME, createSessionValue(), {
       httpOnly: true,
-      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
       path: "/",
       maxAge: 60 * 60 * 24 * 7, // 7 days
     });
@@ -48,7 +59,12 @@ export async function POST(request: Request) {
 
 export async function DELETE() {
   const response = NextResponse.json({ authenticated: false });
-  response.cookies.delete(ADMIN_COOKIE_NAME);
+  response.cookies.set(ADMIN_COOKIE_NAME, "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    path: "/",
+    maxAge: 0,
+  });
   return response;
 }
-

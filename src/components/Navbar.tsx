@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, BookOpen } from "lucide-react";
 
@@ -37,9 +38,12 @@ export function Navbar() {
           onClick={() => setOpen(false)}
         >
           <div className="relative h-9 w-9 overflow-hidden rounded-xl bg-white p-0.5 shadow-sm transition group-hover:scale-105">
-            <img
+            <Image
               src="/logo.png"
               alt="Bug to Release Logo"
+              width={36}
+              height={36}
+              priority
               className="h-full w-full object-contain rounded-lg"
             />
           </div>

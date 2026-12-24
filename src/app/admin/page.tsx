@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import Image from "next/image";
 import {
   BookOpen,
   CheckCircle2,
@@ -445,9 +446,11 @@ export default function AdminPage() {
         {/* Brand Header */}
         <div className="flex items-center gap-3 border-b border-[#E2E8F0] px-5 py-4">
           <div className="h-9 w-9 overflow-hidden rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] p-0.5">
-            <img
+            <Image
               src="/logo.png"
               alt="Bug to Release"
+              width={36}
+              height={36}
               className="h-full w-full object-contain rounded-lg"
             />
           </div>

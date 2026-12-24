@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { connection } from "next/server";
+import { cacheLife } from "next/cache";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeSlug from "rehype-slug";
 import rehypePrettyCode from "rehype-pretty-code";
@@ -30,6 +31,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  return getCachedMetadata(slug);
+}
+
+async function getCachedMetadata(slug: string): Promise<Metadata> {
+  "use cache";
+  cacheLife("minutes");
   const post = await getPostBySlugAsync(slug);
   if (!post) return { title: "Post Not Found" };
 
@@ -63,8 +70,13 @@ async function BlogPostContent({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  await connection();
   const { slug } = await params;
+  return <CachedBlogPost slug={slug} />;
+}
+
+async function CachedBlogPost({ slug }: { slug: string }) {
+  "use cache";
+  cacheLife("minutes");
   const post = await getPostBySlugAsync(slug);
   if (!post) notFound();
 
@@ -117,9 +129,12 @@ async function BlogPostContent({
         <article className="lg:col-span-8 min-w-0">
           {post.coverImage && (
             <div className="mb-6 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-sm">
-              <img
+              <Image
                 src={post.coverImage}
                 alt={post.title}
+                width={960}
+                height={540}
+                unoptimized
                 className="max-h-[420px] w-full object-cover"
               />
             </div>

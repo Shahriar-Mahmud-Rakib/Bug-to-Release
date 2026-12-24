@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import Image from "next/image";
 import {
   Edit3,
   ExternalLink,
@@ -428,10 +429,13 @@ export function AdminBlogManager({
             </div>
             {coverImage && (
               <div className="mt-3">
-                <img
+                <Image
                   src={coverImage}
                   alt="Cover preview"
-                  className="max-h-44 rounded-lg border border-[#E2E8F0] object-contain"
+                  width={480}
+                  height={270}
+                  unoptimized
+                  className="max-h-44 w-auto rounded-lg border border-[#E2E8F0] object-contain"
                 />
               </div>
             )}
@@ -522,9 +526,12 @@ export function AdminBlogManager({
               >
                 <div className="flex items-start gap-4">
                   {post.coverImage ? (
-                    <img
+                    <Image
                       src={post.coverImage}
                       alt={post.title}
+                      width={80}
+                      height={56}
+                      unoptimized
                       className="h-14 w-20 shrink-0 rounded-lg border border-[#E2E8F0] object-cover"
                     />
                   ) : (

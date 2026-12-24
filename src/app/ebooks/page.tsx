@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { connection } from "next/server";
+import { cacheLife } from "next/cache";
 import { BookOpen, HelpCircle, ShieldCheck, Smartphone, Globe } from "lucide-react";
 import { EbookSeriesSection } from "@/components/EbookSeriesSection";
 import { getAllEbooksAsync } from "@/lib/catalog";
@@ -119,7 +119,8 @@ async function DynamicEbooksCatalog({
   gumroadBook1Url: string;
   gumroadBundleUrl: string;
 }) {
-  await connection();
+  "use cache";
+  cacheLife("minutes");
   const ebooks = await getAllEbooksAsync();
   const book1 = ebooks[0];
 

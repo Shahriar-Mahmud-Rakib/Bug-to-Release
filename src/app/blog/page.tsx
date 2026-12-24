@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { connection } from "next/server";
+import { cacheLife } from "next/cache";
 import { Terminal } from "lucide-react";
 import { getAllPostsAsync } from "@/lib/blog";
 import { BlogListClient } from "@/components/BlogListClient";
@@ -49,7 +49,8 @@ export default function BlogPage() {
 }
 
 async function DynamicBlogList() {
-  await connection();
+  "use cache";
+  cacheLife("minutes");
   const posts = await getAllPostsAsync();
   return <BlogListClient posts={posts} />;
 }

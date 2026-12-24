@@ -5,6 +5,7 @@ import { Mail, CheckCircle2, Loader2 } from "lucide-react";
 
 export function NewsletterBanner({ source = "blog-post" }: { source?: string }) {
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
@@ -17,10 +18,10 @@ export function NewsletterBanner({ source = "blog-post" }: { source?: string }) 
     setMessage("");
 
     try {
-      const res = await fetch("/api/subscribers", {
+      const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source }),
+        body: JSON.stringify({ email: email.trim(), source, website }),
       });
       const data = (await res.json()) as { message?: string; error?: string };
       if (!res.ok) {
@@ -58,6 +59,16 @@ export function NewsletterBanner({ source = "blog-post" }: { source?: string }) 
           onSubmit={handleSubmit}
           className="flex w-full flex-col gap-2 sm:w-auto sm:min-w-[320px] sm:flex-row"
         >
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            className="hidden"
+          />
           <input
             type="email"
             required

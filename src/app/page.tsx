@@ -1,6 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Suspense } from "react";
-import { connection } from "next/server";
+import { cacheLife } from "next/cache";
 import {
   ArrowRight,
   BookOpen,
@@ -279,9 +280,11 @@ export default function HomePage() {
           <div className="grid items-center gap-10 rounded-3xl border border-[#BAE6FD] bg-gradient-to-br from-white via-[#F0F9FF]/40 to-[#FEFCE8]/40 p-8 sm:p-12 shadow-md lg:grid-cols-12">
             <div className="lg:col-span-4 flex flex-col items-center text-center lg:items-start lg:text-left">
               <div className="h-28 w-28 overflow-hidden rounded-3xl border-2 border-[#38BDF8] bg-white p-2 shadow-md">
-                <img
+                <Image
                   src="/logo.png"
                   alt="Bug to Release"
+                  width={112}
+                  height={112}
                   className="h-full w-full object-contain rounded-2xl"
                 />
               </div>
@@ -353,7 +356,8 @@ async function DynamicEbooksSection({
   gumroadBook1Url: string;
   gumroadBundleUrl: string;
 }) {
-  await connection();
+  "use cache";
+  cacheLife("minutes");
   const ebooks = await getAllEbooksAsync();
 
   return (
@@ -369,7 +373,8 @@ async function DynamicEbooksSection({
 }
 
 async function DynamicFreeVaultCard() {
-  await connection();
+  "use cache";
+  cacheLife("minutes");
   const resource = await getActiveFreeResourceAsync();
 
   return (
@@ -432,7 +437,8 @@ async function DynamicFreeVaultCard() {
 }
 
 async function LatestBlogGrid() {
-  await connection();
+  "use cache";
+  cacheLife("minutes");
   const latestPosts = (await getAllPostsAsync()).slice(0, 3);
 
   return (
@@ -444,9 +450,12 @@ async function LatestBlogGrid() {
           className="group flex flex-col overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#38BDF8] hover:shadow-lg"
         >
           {post.coverImage ? (
-            <img
+            <Image
               src={post.coverImage}
               alt={post.title}
+              width={640}
+              height={360}
+              unoptimized
               className="h-44 w-full border-b border-[#E2E8F0] object-cover"
             />
           ) : (

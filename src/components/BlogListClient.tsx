@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Clock, Search, Tag } from "lucide-react";
 import { BLOG_CATEGORIES } from "@/lib/config";
 import type { BlogPostMeta } from "@/lib/blog";
@@ -88,9 +89,12 @@ export function BlogListClient({ posts }: { posts: BlogPostMeta[] }) {
               className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm transition hover:border-[#38BDF8] hover:-translate-y-0.5"
             >
               {post.coverImage ? (
-                <img
+                <Image
                   src={post.coverImage}
                   alt={post.title}
+                  width={640}
+                  height={360}
+                  unoptimized
                   className="h-44 w-full border-b border-[#E2E8F0] object-cover"
                 />
               ) : (

@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { addLead, listLeads } from "@/lib/storage";
 import { getActiveFreeResourceAsync } from "@/lib/catalog";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function GET() {
   const authed = await isAdminAuthenticated();
@@ -20,19 +23,42 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`leads:${ip}`, 8, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again in a few minutes." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = (await request.json()) as {
       name?: string;
       email?: string;
       resourceName?: string;
+      website?: string;
     };
-    const email = body.email?.trim() || "";
-    const name = body.name?.trim() || "";
-    const activeResource = await getActiveFreeResourceAsync();
-    const resourceName =
-      body.resourceName?.trim() || activeResource.title;
 
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const activeResource = await getActiveFreeResourceAsync();
+
+    // Honeypot check
+    if (body.website && body.website.trim().length > 0) {
+      return NextResponse.json(
+        {
+          downloadUrl: activeResource.downloadUrl,
+          message: "Unlocked! Your checklist PDF is ready.",
+        },
+        { status: 200 }
+      );
+    }
+
+    const email = (body.email ?? "").trim().toLowerCase();
+    const name = (body.name ?? "").trim().slice(0, 100);
+    const resourceName =
+      (body.resourceName ?? "").trim().slice(0, 160) || activeResource.title;
+
+    if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
       return NextResponse.json(
         { error: "Please enter a valid email address." },
         { status: 400 }
@@ -60,4 +86,3 @@ export async function POST(request: Request) {
     );
   }
 }
-

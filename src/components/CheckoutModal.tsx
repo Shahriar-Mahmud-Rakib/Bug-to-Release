@@ -40,6 +40,7 @@ export function CheckoutModal({
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [transactionId, setTransactionId] = useState("");
+  const [website, setWebsite] = useState("");
   const [copiedNum, setCopiedNum] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
@@ -77,6 +78,7 @@ export function CheckoutModal({
           bookId: activeBook.id,
           paymentMethod,
           transactionId,
+          website,
         }),
       });
       const data = (await res.json()) as { message?: string; error?: string };
@@ -109,6 +111,7 @@ export function CheckoutModal({
           name,
           email,
           resourceName: `Waitlist: ${book?.title}`,
+          website,
         }),
       });
       const data = (await res.json()) as { error?: string };
@@ -199,6 +202,16 @@ export function CheckoutModal({
             </p>
 
             <form onSubmit={handleWaitlistSubmit} className="mt-5 space-y-4">
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                className="hidden"
+              />
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
                   Your Name
@@ -316,6 +329,16 @@ export function CheckoutModal({
             </div>
 
             <form onSubmit={handleCheckoutSubmit} className="mt-4 space-y-3.5">
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                className="hidden"
+              />
               <div>
                 <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
                   Book Selected

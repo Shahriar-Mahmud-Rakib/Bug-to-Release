@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Mail,
   MessageCircle,
@@ -12,6 +13,7 @@ import { SITE_CONFIG } from "@/lib/config";
 
 export function Footer() {
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
@@ -27,7 +29,7 @@ export function Footer() {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), source: "footer" }),
+        body: JSON.stringify({ email: email.trim(), source: "footer", website }),
       });
       let data: { message?: string; error?: string } = {};
       try {
@@ -57,9 +59,11 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-2.5">
             <Link href="/" className="inline-flex items-center gap-2">
               <div className="h-8 w-8 overflow-hidden rounded-lg bg-white p-0.5 shadow-xs">
-                <img
+                <Image
                   src="/logo.png"
                   alt="Bug to Release"
+                  width={32}
+                  height={32}
                   className="h-full w-full object-contain rounded-md"
                 />
               </div>
@@ -155,6 +159,16 @@ export function Footer() {
                 onSubmit={handleSubscribe}
                 className="mt-3 flex flex-col gap-2 sm:flex-row"
               >
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  className="hidden"
+                />
                 <input
                   id="newsletter-email"
                   type="email"

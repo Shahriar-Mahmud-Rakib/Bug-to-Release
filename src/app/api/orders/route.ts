@@ -1,7 +1,12 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { getAllEbooksAsync } from "@/lib/catalog";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { createOrder, listOrders, type PaymentMethod } from "@/lib/storage";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_RE = /^[+\d\s-]{7,20}$/;
+const TRX_RE = /^[A-Za-z0-9_-]{6,32}$/;
 
 export async function GET() {
   const authed = await isAdminAuthenticated();
@@ -20,6 +25,15 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`orders:${ip}`, 6, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many order attempts. Please wait a few minutes." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = (await request.json()) as {
       name?: string;
@@ -28,14 +42,26 @@ export async function POST(request: Request) {
       bookId?: string;
       paymentMethod?: PaymentMethod;
       transactionId?: string;
+      website?: string;
     };
 
-    const name = body.name?.trim() || "";
-    const email = body.email?.trim() || "";
-    const whatsapp = body.whatsapp?.trim() || "";
-    const bookId = body.bookId?.trim() || "";
+    // Honeypot check
+    if (body.website && body.website.trim().length > 0) {
+      return NextResponse.json(
+        {
+          message:
+            "Order submitted! Your Transaction ID is queued for verification.",
+        },
+        { status: 201 }
+      );
+    }
+
+    const name = (body.name ?? "").trim();
+    const email = (body.email ?? "").trim().toLowerCase();
+    const whatsapp = (body.whatsapp ?? "").trim();
+    const bookId = (body.bookId ?? "").trim();
     const paymentMethod = body.paymentMethod;
-    const transactionId = body.transactionId?.trim() || "";
+    const transactionId = (body.transactionId ?? "").trim().toUpperCase();
 
     if (!name || !email || !whatsapp || !bookId || !transactionId) {
       return NextResponse.json(
@@ -44,9 +70,33 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (name.length < 2 || name.length > 100) {
+      return NextResponse.json(
+        { error: "Please enter a valid full name (2–100 characters)." },
+        { status: 400 }
+      );
+    }
+
+    if (email.length > 254 || !EMAIL_RE.test(email)) {
       return NextResponse.json(
         { error: "Please provide a valid email address." },
+        { status: 400 }
+      );
+    }
+
+    if (!PHONE_RE.test(whatsapp)) {
+      return NextResponse.json(
+        { error: "Please provide a valid WhatsApp phone number." },
+        { status: 400 }
+      );
+    }
+
+    if (!TRX_RE.test(transactionId)) {
+      return NextResponse.json(
+        {
+          error:
+            "Transaction ID must be 6–32 alphanumeric characters (no spaces).",
+        },
         { status: 400 }
       );
     }
@@ -79,7 +129,7 @@ export async function POST(request: Request) {
       book_title: book.title,
       amount_bdt: book.priceBdt,
       payment_method: paymentMethod,
-      transaction_id: transactionId.toUpperCase(),
+      transaction_id: transactionId,
     });
 
     return NextResponse.json(
@@ -97,4 +147,3 @@ export async function POST(request: Request) {
     );
   }
 }
-

@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { addSubscriber, listSubscribers } from "@/lib/storage";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function GET() {
   const authed = await isAdminAuthenticated();
@@ -22,12 +25,34 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  try {
-    const body = (await request.json()) as { email?: string; source?: string };
-    const email = body.email?.trim() || "";
-    const source = body.source?.trim() || "footer";
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`subscribe:${ip}`, 8, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again in a few minutes." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
 
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  try {
+    const body = (await request.json()) as {
+      email?: string;
+      source?: string;
+      website?: string;
+    };
+
+    // Honeypot check: silently accept bots without writing to DB
+    if (body.website && body.website.trim().length > 0) {
+      return NextResponse.json(
+        { message: "Subscribed! Welcome to Bug to Release." },
+        { status: 200 }
+      );
+    }
+
+    const email = (body.email ?? "").trim().toLowerCase();
+    const source = (body.source ?? "footer").trim().slice(0, 64) || "footer";
+
+    if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
       return NextResponse.json(
         { error: "Please enter a valid email address." },
         { status: 400 }
@@ -39,9 +64,7 @@ export async function POST(request: Request) {
       {
         subscriber: result.subscriber,
         alreadyExists: result.alreadyExists,
-        message: result.alreadyExists
-          ? "Subscribed! Welcome to Bug to Release."
-          : "Subscribed! Welcome to Bug to Release.",
+        message: "Subscribed! Welcome to Bug to Release.",
       },
       { status: result.alreadyExists ? 200 : 201 }
     );
@@ -52,4 +75,3 @@ export async function POST(request: Request) {
     );
   }
 }
-

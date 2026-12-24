@@ -1,6 +1,7 @@
--- Bug to Release — Supabase PostgreSQL Schema
--- Run this in your Supabase SQL Editor when ready to switch from local JSON storage.
+-- Bug to Release — Hardened Supabase PostgreSQL Schema, RLS & Indexes
+-- Run this in your Supabase SQL Editor.
 
+-- 1. TABLES
 create table if not exists public.ebook_orders (
   id uuid primary key default gen_random_uuid(),
   name text not null,
@@ -31,28 +32,6 @@ create table if not exists public.resource_leads (
   created_at timestamptz not null default now()
 );
 
--- Enable Row Level Security (adjust policies as needed for your deployment)
-alter table public.ebook_orders enable row level security;
-alter table public.newsletter_subscribers enable row level security;
-alter table public.resource_leads enable row level security;
-
-create policy "Allow public insert on ebook_orders"
-  on public.ebook_orders for insert with check (true);
-create policy "Allow public read/update on ebook_orders"
-  on public.ebook_orders for select using (true);
-create policy "Allow public update on ebook_orders"
-  on public.ebook_orders for update using (true);
-
-create policy "Allow public insert on newsletter_subscribers"
-  on public.newsletter_subscribers for insert with check (true);
-create policy "Allow public read on newsletter_subscribers"
-  on public.newsletter_subscribers for select using (true);
-
-create policy "Allow public insert on resource_leads"
-  on public.resource_leads for insert with check (true);
-create policy "Allow public read on resource_leads"
-  on public.resource_leads for select using (true);
-
 create table if not exists public.blog_posts (
   slug text primary key,
   title text not null,
@@ -66,13 +45,6 @@ create table if not exists public.blog_posts (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
-
-alter table public.blog_posts enable row level security;
-
-create policy "Allow public read on blog_posts"
-  on public.blog_posts for select using (true);
-create policy "Allow public write on blog_posts"
-  on public.blog_posts for all using (true) with check (true);
 
 create table if not exists public.ebooks (
   id text primary key,
@@ -117,22 +89,70 @@ create table if not exists public.uploaded_files (
   created_at timestamptz not null default now()
 );
 
+-- 2. INDEXES FOR LOAD & QUERY PERFORMANCE
+create index if not exists idx_ebook_orders_status_created_at
+  on public.ebook_orders (status, created_at desc);
+
+create index if not exists idx_newsletter_subscribers_email_created_at
+  on public.newsletter_subscribers (email, created_at desc);
+
+create index if not exists idx_resource_leads_created_at
+  on public.resource_leads (created_at desc);
+
+create index if not exists idx_blog_posts_date
+  on public.blog_posts (date desc);
+
+-- 3. STRICT ROW LEVEL SECURITY (RLS)
+alter table public.ebook_orders enable row level security;
+alter table public.newsletter_subscribers enable row level security;
+alter table public.resource_leads enable row level security;
+alter table public.blog_posts enable row level security;
 alter table public.ebooks enable row level security;
 alter table public.free_resources enable row level security;
 alter table public.uploaded_files enable row level security;
 
-create policy "Allow public read on ebooks"
-  on public.ebooks for select using (true);
-create policy "Allow public write on ebooks"
-  on public.ebooks for all using (true) with check (true);
+-- Drop any legacy permissive policies
+drop policy if exists "Allow public insert on ebook_orders" on public.ebook_orders;
+drop policy if exists "Allow public read/update on ebook_orders" on public.ebook_orders;
+drop policy if exists "Allow public update on ebook_orders" on public.ebook_orders;
 
-create policy "Allow public read on free_resources"
-  on public.free_resources for select using (true);
-create policy "Allow public write on free_resources"
-  on public.free_resources for all using (true) with check (true);
+drop policy if exists "Allow public insert on newsletter_subscribers" on public.newsletter_subscribers;
+drop policy if exists "Allow public read on newsletter_subscribers" on public.newsletter_subscribers;
 
-create policy "Allow public read on uploaded_files"
-  on public.uploaded_files for select using (true);
-create policy "Allow public write on uploaded_files"
-  on public.uploaded_files for all using (true) with check (true);
+drop policy if exists "Allow public insert on resource_leads" on public.resource_leads;
+drop policy if exists "Allow public read on resource_leads" on public.resource_leads;
 
+drop policy if exists "Allow public read on blog_posts" on public.blog_posts;
+drop policy if exists "Allow public write on blog_posts" on public.blog_posts;
+
+drop policy if exists "Allow public read on ebooks" on public.ebooks;
+drop policy if exists "Allow public write on ebooks" on public.ebooks;
+
+drop policy if exists "Allow public read on free_resources" on public.free_resources;
+drop policy if exists "Allow public write on free_resources" on public.free_resources;
+
+drop policy if exists "Allow public read on uploaded_files" on public.uploaded_files;
+drop policy if exists "Allow public write on uploaded_files" on public.uploaded_files;
+
+-- Public (anon) can ONLY INSERT into orders, subscribers, and leads (no SELECT/UPDATE/DELETE)
+create policy "Anon insert only on ebook_orders"
+  on public.ebook_orders for insert to anon with check (true);
+
+create policy "Anon insert only on newsletter_subscribers"
+  on public.newsletter_subscribers for insert to anon with check (true);
+
+create policy "Anon insert only on resource_leads"
+  on public.resource_leads for insert to anon with check (true);
+
+-- Public (anon) can ONLY SELECT public catalog & blog content (no INSERT/UPDATE/DELETE)
+create policy "Anon select only on blog_posts"
+  on public.blog_posts for select to anon using (true);
+
+create policy "Anon select only on ebooks"
+  on public.ebooks for select to anon using (true);
+
+create policy "Anon select only on free_resources"
+  on public.free_resources for select to anon using (true);
+
+create policy "Anon select only on uploaded_files"
+  on public.uploaded_files for select to anon using (true);

@@ -41,14 +41,17 @@ const ORDERS_FILE = path.join(DATA_DIR, "orders.json");
 const SUBSCRIBERS_FILE = path.join(DATA_DIR, "subscribers.json");
 const LEADS_FILE = path.join(DATA_DIR, "leads.json");
 
-function getSupabaseClient(): SupabaseClient | null {
+function getSupabaseClient(admin = false): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const key = (
+    (admin ? process.env.SUPABASE_SERVICE_ROLE_KEY : undefined) ||
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   )?.trim();
   if (!url || !key) return null;
-  return createClient(url, key);
+  return createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
 }
 
 export function getStorageMode(): "supabase" | "local-json" {
@@ -134,7 +137,7 @@ async function writeLocalFile<T>(filePath: string, data: T[]): Promise<void> {
 // ---------- ORDERS ----------
 
 export async function listOrders(): Promise<EbookOrder[]> {
-  const supabase = getSupabaseClient();
+  const supabase = getSupabaseClient(true);
   if (supabase) {
     const { data, error } = await supabase
       .from("ebook_orders")
@@ -192,7 +195,7 @@ export async function updateOrderStatus(
   status: OrderStatus
 ): Promise<EbookOrder | null> {
   const verified_at = status === "verified" ? new Date().toISOString() : null;
-  const supabase = getSupabaseClient();
+  const supabase = getSupabaseClient(true);
   if (supabase) {
     const { data, error } = await supabase
       .from("ebook_orders")
@@ -215,7 +218,7 @@ export async function updateOrderStatus(
 // ---------- SUBSCRIBERS ----------
 
 export async function listSubscribers(): Promise<NewsletterSubscriber[]> {
-  const supabase = getSupabaseClient();
+  const supabase = getSupabaseClient(true);
   if (supabase) {
     const { data, error } = await supabase
       .from("newsletter_subscribers")
@@ -238,7 +241,7 @@ export async function addSubscriber(
   source = "footer"
 ): Promise<{ subscriber: NewsletterSubscriber; alreadyExists: boolean }> {
   const normalized = email.trim().toLowerCase();
-  const supabase = getSupabaseClient();
+  const supabase = getSupabaseClient(true);
 
   if (supabase) {
     const { data: existing } = await supabase
@@ -288,7 +291,7 @@ export async function addSubscriber(
 // ---------- LEADS ----------
 
 export async function listLeads(): Promise<ResourceLead[]> {
-  const supabase = getSupabaseClient();
+  const supabase = getSupabaseClient(true);
   if (supabase) {
     const { data, error } = await supabase
       .from("resource_leads")

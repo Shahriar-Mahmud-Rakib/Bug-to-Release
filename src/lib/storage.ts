@@ -167,23 +167,48 @@ export async function createOrder(
   };
 
   if (supabase) {
-    const { data, error } = await supabase
+    const basePayload = {
+      name: newOrder.name,
+      email: newOrder.email,
+      whatsapp: newOrder.whatsapp,
+      book_id: newOrder.book_id,
+      book_title: newOrder.book_title,
+      amount_bdt: newOrder.amount_bdt,
+      payment_method: newOrder.payment_method,
+      transaction_id: newOrder.transaction_id,
+      status: "pending" as const,
+    };
+
+    const withCouponPayload = newOrder.coupon_code
+      ? {
+          ...basePayload,
+          coupon_code: newOrder.coupon_code,
+          discount_amount: newOrder.discount_amount ?? 0,
+        }
+      : basePayload;
+
+    let { data, error } = await supabase
       .from("ebook_orders")
-      .insert({
-        name: newOrder.name,
-        email: newOrder.email,
-        whatsapp: newOrder.whatsapp,
-        book_id: newOrder.book_id,
-        book_title: newOrder.book_title,
-        amount_bdt: newOrder.amount_bdt,
-        coupon_code: newOrder.coupon_code ?? null,
-        discount_amount: newOrder.discount_amount ?? 0,
-        payment_method: newOrder.payment_method,
-        transaction_id: newOrder.transaction_id,
-        status: "pending",
-      })
+      .insert(withCouponPayload)
       .select()
       .single();
+
+    if (
+      error &&
+      newOrder.coupon_code &&
+      (error.message.includes("coupon_code") ||
+        error.message.includes("discount_amount") ||
+        error.code === "PGRST204")
+    ) {
+      const retry = await supabase
+        .from("ebook_orders")
+        .insert(basePayload)
+        .select()
+        .single();
+      data = retry.data;
+      error = retry.error;
+    }
+
     if (error) throw new Error(error.message);
     return data as EbookOrder;
   }

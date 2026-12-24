@@ -18,6 +18,11 @@ import {
 import { EbookSeriesSection } from "@/components/EbookSeriesSection";
 import { FreeVaultForm } from "@/components/FreeVaultForm";
 import { ScrollToNewsletterButton } from "@/components/ScrollToNewsletterButton";
+import {
+  BlogCategoryCover,
+  ChecklistTabletMockup,
+  HeroPipelineIllustration,
+} from "@/components/VisualGraphics";
 import { getAllPostsAsync } from "@/lib/blog";
 import {
   getActiveFreeResourceAsync,
@@ -134,75 +139,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Visual Mockup of the 3-Book SQA Series */}
+            {/* Right Visual Showcase */}
             <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-md">
-                <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#BAE6FD]/70 via-[#E0F2FE]/60 to-[#FEF9C3]/80 blur-2xl" />
-                <div className="relative rounded-3xl border border-[#BAE6FD] bg-white p-6 shadow-xl">
-                  <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
-                    <div className="flex items-center gap-2">
-                      <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#FACC15]" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]" />
-                      <span className="ml-1 font-mono text-xs font-bold text-[#0369A1]">
-                        SQA_SERIES_V1.0
-                      </span>
-                    </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] border border-[#86EFAC] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#15803D]">
-                      <CheckCircle2 className="h-3 w-3" />
-                      Release Ready
-                    </span>
-                  </div>
-
-                  {/* Stacked 3-Book Mockup Cards */}
-                  <div className="mt-5 space-y-3">
-                    <div className="rounded-2xl border border-[#FACC15] bg-gradient-to-r from-[#FEFCE8] to-[#FEF9C3]/70 p-4 shadow-xs">
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] font-bold text-[#713F12]">
-                          BOOK 01 • AVAILABLE NOW
-                        </span>
-                        <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#15803D]">
-                          ৳199 / $9.99
-                        </span>
-                      </div>
-                      <p className="mt-1.5 font-bold text-[#0F172A]">
-                        Practical Manual QA, API &amp; DevTools Handbook
-                      </p>
-                      <p className="mt-1 text-xs text-[#334155]">
-                        Test Design • Chrome DevTools • Postman • Bug Reports
-                      </p>
-                    </div>
-
-                    <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 transition hover:border-[#BAE6FD]">
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] text-[#64748B]">
-                          BOOK 02 • UPCOMING (৳199)
-                        </span>
-                        <span className="font-mono text-[10px] font-semibold text-[#0369A1]">
-                          JMeter &amp; OWASP
-                        </span>
-                      </div>
-                      <p className="mt-1 font-semibold text-[#0F172A]">
-                        Performance &amp; Security Testing for QA Engineers
-                      </p>
-                    </div>
-
-                    <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 transition hover:border-[#BAE6FD]">
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] text-[#64748B]">
-                          BOOK 03 • UPCOMING (৳199)
-                        </span>
-                        <span className="font-mono text-[10px] font-semibold text-[#0369A1]">
-                          Python &amp; Playwright
-                        </span>
-                      </div>
-                      <p className="mt-1 font-semibold text-[#0F172A]">
-                        Modern Test Automation: Python, Playwright &amp; AI QA
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <HeroPipelineIllustration />
             </div>
           </div>
 
@@ -474,7 +413,11 @@ async function DynamicFreeVaultCard() {
           </div>
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-6 space-y-5">
+          <ChecklistTabletMockup
+            fileName={resource.fileName}
+            title={resource.title}
+          />
           <div className="rounded-2xl border border-[#FDE047] bg-white p-6 shadow-md">
             <FreeVaultForm
               resourceTitle={resource.title}
@@ -507,7 +450,7 @@ async function LatestBlogGrid() {
               className="h-44 w-full border-b border-[#E2E8F0] object-cover"
             />
           ) : (
-            <div className="flex h-2 w-full bg-gradient-to-r from-[#0284C7] via-[#38BDF8] to-[#FACC15]" />
+            <BlogCategoryCover category={post.category} />
           )}
           <div className="flex flex-1 flex-col p-6">
             <div className="flex items-center justify-between gap-2">

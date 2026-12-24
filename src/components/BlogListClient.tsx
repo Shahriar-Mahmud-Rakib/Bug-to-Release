@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Clock, Search, Tag } from "lucide-react";
 import { BLOG_CATEGORIES } from "@/lib/config";
 import type { BlogPostMeta } from "@/lib/blog";
+import { BlogCategoryCover } from "@/components/VisualGraphics";
 
 export function BlogListClient({ posts }: { posts: BlogPostMeta[] }) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -86,12 +87,14 @@ export function BlogListClient({ posts }: { posts: BlogPostMeta[] }) {
               href={`/blog/${post.slug}`}
               className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm transition hover:border-[#38BDF8] hover:-translate-y-0.5"
             >
-              {post.coverImage && (
+              {post.coverImage ? (
                 <img
                   src={post.coverImage}
                   alt={post.title}
                   className="h-44 w-full border-b border-[#E2E8F0] object-cover"
                 />
+              ) : (
+                <BlogCategoryCover category={post.category} />
               )}
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-center justify-between gap-2">

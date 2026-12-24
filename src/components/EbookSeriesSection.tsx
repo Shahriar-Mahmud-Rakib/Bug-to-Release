@@ -12,6 +12,9 @@ import {
   Clock,
   Layers,
 } from "lucide-react";
+import {
+  BookCoverArt,
+} from "@/components/VisualGraphics";
 import { EBOOKS, type EbookItem } from "@/lib/config";
 import { TocModal } from "@/components/TocModal";
 import { CheckoutModal } from "@/components/CheckoutModal";
@@ -62,21 +65,29 @@ export function EbookSeriesSection({
                   : "border-[#E2E8F0] bg-white shadow-sm hover:border-[#38BDF8] hover:shadow-lg"
               }`}
             >
-              {/* Sleek Book Header Banner */}
+              {/* 3D Book Cover Visual */}
+              <BookCoverArt
+                title={book.title}
+                seriesLabel={book.seriesLabel}
+                isAvailable={isAvailable}
+                editionIndex={idx}
+              />
+
+              {/* Sleek Book Status Strip */}
               <div
-                className={`px-6 py-4 border-b ${
+                className={`px-6 py-3 border-b ${
                   isAvailable
-                    ? "bg-gradient-to-r from-[#FEF08A]/70 via-[#FEF9C3] to-[#E0F2FE]/60 border-[#FDE047]"
-                    : "bg-gradient-to-r from-[#F0F9FF] to-[#F8FAFC] border-[#E2E8F0]"
+                    ? "bg-[#FEF9C3]/80 border-[#FDE047]"
+                    : "bg-[#F8FAFC] border-[#E2E8F0]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`font-mono text-xs font-semibold ${
+                    className={`font-mono text-[11px] font-semibold ${
                       isAvailable ? "text-[#713F12]" : "text-[#0369A1]"
                     }`}
                   >
-                    {book.seriesLabel}
+                    Edition 0{idx + 1}
                   </span>
                   {isAvailable ? (
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#15803D] shadow-2xs">
@@ -93,26 +104,9 @@ export function EbookSeriesSection({
               </div>
 
               <div className="flex flex-1 flex-col p-6">
-                {/* Book Mini Icon + Title */}
-                <div className="flex items-start gap-3">
-                  <div
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border shadow-xs ${
-                      isAvailable
-                        ? "border-[#FACC15] bg-white text-[#0284C7]"
-                        : "border-[#BAE6FD] bg-[#E0F2FE] text-[#0369A1]"
-                    }`}
-                  >
-                    <BookOpen className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
-                      Edition 0{idx + 1}
-                    </p>
-                    <h3 className="text-lg font-extrabold text-[#0F172A] leading-snug">
-                      {book.title}
-                    </h3>
-                  </div>
-                </div>
+                <h3 className="text-lg font-extrabold text-[#0F172A] leading-snug">
+                  {book.title}
+                </h3>
 
                 <p className="mt-3 text-sm leading-relaxed text-[#334155]">
                   {compact ? book.subtitle : book.description}

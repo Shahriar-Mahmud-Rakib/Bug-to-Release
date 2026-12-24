@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     "Bug to Release",
   ],
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
   },
   authors: [{ name: SITE_CONFIG.author.name }],
 };

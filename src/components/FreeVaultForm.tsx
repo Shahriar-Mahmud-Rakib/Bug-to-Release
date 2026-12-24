@@ -13,7 +13,7 @@ interface FreeVaultFormProps {
 export function FreeVaultForm({
   resourceTitle = SITE_CONFIG.leadMagnet.title,
   downloadPath = SITE_CONFIG.leadMagnet.downloadPath,
-  fileName = "50_Real_World_QA_DevTools_Checklist.pdf",
+  fileName = "Mobile_App_Testing_Checklist.pdf",
 }: FreeVaultFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

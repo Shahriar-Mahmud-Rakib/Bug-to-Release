@@ -46,7 +46,7 @@ const DEFAULT_FREE_RESOURCES: FreeResourceItem[] = [
     title: SITE_CONFIG.leadMagnet.title,
     subtitle: SITE_CONFIG.leadMagnet.subtitle,
     downloadUrl: SITE_CONFIG.leadMagnet.downloadPath,
-    fileName: "50_Real_World_QA_DevTools_Checklist.pdf",
+    fileName: "Mobile_App_Testing_Checklist.pdf",
     isActive: true,
     createdAt: "2026-12-23T00:00:00.000Z",
   },

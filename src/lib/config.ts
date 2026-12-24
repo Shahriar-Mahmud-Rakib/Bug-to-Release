@@ -40,12 +40,12 @@ export const SITE_CONFIG = {
     newsletterSubscribers: "260+",
     whatsappNumber: "+8801772173075",
     whatsappUrl: "https://wa.me/8801772173075",
-    email: "hello@bugtorelease.dev",
+    email: "bugtorelease@gmail.com",
   },
   leadMagnet: {
-    title: "50 Real-World QA & DevTools Checklist (PDF)",
+    title: "Mobile App Testing Checklist (PDF)",
     subtitle:
-      "The exact pre-release QA & Chrome DevTools checklist covering UI/UX, Network & API forensics, Mobile edge cases, Permissions, Performance, and Release Readiness.",
+      "The exact pre-release mobile QA checklist for Android & iOS — covering UI/UX, Network & Offline states, Interruptions (calls/notifications), Permissions, Performance, and Store Readiness.",
     downloadPath: "/downloads/mobile-app-testing-checklist.pdf",
   },
 };

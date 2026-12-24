@@ -119,7 +119,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-[#22D3EE] hover:bg-white/15"
                 >
                   <Download className="h-4 w-4 text-[#22D3EE]" />
-                  Free QA &amp; DevTools Checklist
+                  Free Mobile App Testing Checklist
                 </Link>
               </div>
 
@@ -507,9 +507,9 @@ export default function HomePage() {
                 Ready to Upgrade Your SQA Workflow?
               </h2>
               <p className="text-sm leading-relaxed text-[#E0F2FE] sm:text-base">
-                Start with the free 50 Real-World QA &amp; DevTools Checklist
-                (PDF) or reserve your spot for the complete 3-book Bug to
-                Release SQA series.
+                Start with the free Mobile App Testing Checklist (PDF) or
+                reserve your spot for the complete 3-book Bug to Release SQA
+                series.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -525,7 +525,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
               >
                 <Download className="h-4 w-4" />
-                Free QA &amp; DevTools Checklist
+                Free Mobile QA Checklist
               </a>
             </div>
           </div>
@@ -598,19 +598,19 @@ async function DynamicFreeVaultCard() {
           <div className="grid gap-2 rounded-2xl border border-[#FDE047] bg-white/90 p-4 text-xs font-medium text-[#0F172A] sm:grid-cols-2">
             <span className="inline-flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15803D]" />
-              Chrome DevTools Network Forensics
+              Android &amp; iOS Edge Cases
             </span>
             <span className="inline-flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15803D]" />
-              API &amp; Payload Edge Cases
+              Offline &amp; Network Switching
             </span>
             <span className="inline-flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0284C7]" />
-              Mobile &amp; Offline Interrupts
+              Call / Notification Interrupts
             </span>
             <span className="inline-flex items-center gap-2">
               <FileCheck2 className="h-4 w-4 shrink-0 text-[#0284C7]" />
-              Production Release Sign-Off
+              Play Store &amp; App Store Sign-Off
             </span>
           </div>
         </div>

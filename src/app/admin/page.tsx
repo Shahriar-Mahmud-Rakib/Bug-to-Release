@@ -226,14 +226,19 @@ export default function AdminPage() {
     const fullLink = rawLink.startsWith("http")
       ? rawLink
       : `${window.location.origin}${rawLink}`;
+    const orderLine = order.order_code
+      ? `Order ID: #${order.order_code} | `
+      : "";
     const emailBody = `Hi ${order.name},
 
 Thank you for your order with Bug to Release!
 
-Your payment (${order.payment_method} • TrxID: ${order.transaction_id}) has been verified.
+Your payment (${orderLine}${order.payment_method} • TrxID: ${order.transaction_id}) has been verified.
 
 Book: ${order.book_title}
 Download Link: ${fullLink}
+
+You can also track and download anytime at: ${window.location.origin}/track-order
 
 If you have any questions or need help accessing your PDF, just reply to this email.
 
@@ -503,6 +508,7 @@ Bug to Release`;
       orderStatusFilter === "all" || o.status === orderStatusFilter;
     const matchesSearch =
       !q ||
+      (o.order_code || "").includes(q.replace(/^#/, "")) ||
       o.name.toLowerCase().includes(q) ||
       o.email.toLowerCase().includes(q) ||
       o.transaction_id.toLowerCase().includes(q) ||
@@ -1248,6 +1254,11 @@ Bug to Release`;
                               )}
                             </td>
                             <td className="px-5 py-4 font-mono text-xs font-bold text-[#0284C7]">
+                              {order.order_code && (
+                                <span className="mb-1 block text-[#0F172A]">
+                                  #{order.order_code}
+                                </span>
+                              )}
                               {order.transaction_id}
                             </td>
                             <td className="px-5 py-4">

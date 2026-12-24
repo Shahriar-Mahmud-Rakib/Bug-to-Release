@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "E-Books", href: "/ebooks" },
   { label: "Blog", href: "/blog" },
+  { label: "Track Order", href: "/track-order" },
   { label: "Free Vault", href: "/#free-vault" },
   { label: "About", href: "/#about" },
 ];

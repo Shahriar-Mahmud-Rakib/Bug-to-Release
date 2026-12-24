@@ -123,6 +123,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/track-order"
+                  className="text-sky-50 transition hover:text-[#FEF08A]"
+                >
+                  Track Order &amp; Download
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/#free-vault"
                   className="text-sky-50 transition hover:text-[#FEF08A]"
                 >

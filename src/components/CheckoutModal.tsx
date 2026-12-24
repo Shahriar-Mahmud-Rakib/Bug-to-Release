@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import {
   X,
   CheckCircle2,
@@ -13,6 +14,7 @@ import {
   Sparkles,
   FileText,
   Tag,
+  ArrowRight,
 } from "lucide-react";
 import { EBOOKS, type EbookItem } from "@/lib/config";
 import type { PaymentMethod } from "@/lib/storage";
@@ -60,6 +62,8 @@ export function CheckoutModal({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+  const [createdOrderCode, setCreatedOrderCode] = useState<string>("");
+  const [copiedOrderCode, setCopiedOrderCode] = useState(false);
 
   if (!book) return null;
 
@@ -147,11 +151,18 @@ export function CheckoutModal({
           website,
         }),
       });
-      const data = (await res.json()) as { message?: string; error?: string };
+      const data = (await res.json()) as {
+        order?: { order_code?: string };
+        message?: string;
+        error?: string;
+      };
       if (!res.ok) {
         setError(data.error || "Could not submit order.");
         setSubmitting(false);
         return;
+      }
+      if (data.order?.order_code) {
+        setCreatedOrderCode(data.order.order_code);
       }
       setSuccessMsg(
         data.message ||
@@ -234,30 +245,83 @@ export function CheckoutModal({
               {successMsg}
             </p>
             {mode === "checkout" && (
-              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-left text-xs text-[#334155] space-y-1.5">
+              <div className="rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-4 text-left text-xs text-[#334155] space-y-2">
+                {createdOrderCode && (
+                  <div className="flex items-center justify-between rounded-xl border border-[#38BDF8] bg-white px-3.5 py-2.5">
+                    <div>
+                      <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+                        Your Order ID
+                      </p>
+                      <p className="font-mono text-base font-extrabold text-[#0284C7]">
+                        #{createdOrderCode}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(createdOrderCode);
+                          setCopiedOrderCode(true);
+                          setTimeout(() => setCopiedOrderCode(false), 1800);
+                        } catch {
+                          // ignore
+                        }
+                      }}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-bold text-[#0F172A] hover:border-[#0284C7]"
+                    >
+                      {copiedOrderCode ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-[#10B981]" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          Copy
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
                 <p>
-                  <strong className="text-[#0F172A]">Book:</strong>{" "}
+                  <strong className="text-[#0F172A]">Purchased Book:</strong>{" "}
                   {activeBook.title}
                 </p>
                 <p>
-                  <strong className="text-[#0F172A]">Method:</strong>{" "}
-                  {paymentMethod} (৳{finalPayableBdt})
+                  <strong className="text-[#0F172A]">Email:</strong> {email}
                 </p>
                 <p>
-                  <strong className="text-[#0F172A]">TrxID:</strong>{" "}
+                  <strong className="text-[#0F172A]">Transaction ID:</strong>{" "}
                   <span className="font-mono font-semibold text-[#15803D]">
                     {transactionId.toUpperCase()}
-                  </span>
+                  </span>{" "}
+                  ({paymentMethod} • ৳{finalPayableBdt})
                 </p>
               </div>
             )}
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-2 inline-flex items-center justify-center rounded-xl bg-[#0F172A] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#1E293B]"
-            >
-              Done
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              {mode === "checkout" && (
+                <Link
+                  href={`/track-order?email=${encodeURIComponent(
+                    email.trim().toLowerCase()
+                  )}&ref=${encodeURIComponent(
+                    createdOrderCode || transactionId.trim().toUpperCase()
+                  )}`}
+                  onClick={onClose}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:brightness-105"
+                >
+                  Track Order &amp; Download
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center justify-center rounded-xl border border-[#CBD5E1] bg-white px-5 py-2.5 text-sm font-bold text-[#0F172A] transition hover:bg-[#F8FAFC]"
+              >
+                Done
+              </button>
+            </div>
           </div>
         ) : mode === "waitlist" ? (
           <div>

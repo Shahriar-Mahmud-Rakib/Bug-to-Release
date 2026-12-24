@@ -8,10 +8,12 @@ export type OrderStatus = "pending" | "verified" | "rejected";
 
 export interface EbookOrder {
   id: string;
+  order_code?: string;
   name: string;
   email: string;
   whatsapp: string;
   book_id: string;
+  book_slug?: string;
   book_title: string;
   amount_bdt: number;
   coupon_code?: string | null;
@@ -154,12 +156,18 @@ export async function listOrders(): Promise<EbookOrder[]> {
   );
 }
 
+function generateOrderCode(): string {
+  return String(crypto.randomInt(100000, 1000000));
+}
+
 export async function createOrder(
-  input: Omit<EbookOrder, "id" | "status" | "created_at" | "verified_at">
+  input: Omit<EbookOrder, "id" | "order_code" | "status" | "created_at" | "verified_at">
 ): Promise<EbookOrder> {
   const supabase = getSupabaseClient();
+  const orderCode = generateOrderCode();
   const newOrder: EbookOrder = {
     id: crypto.randomUUID(),
+    order_code: orderCode,
     ...input,
     status: "pending",
     created_at: new Date().toISOString(),
@@ -179,44 +187,111 @@ export async function createOrder(
       status: "pending" as const,
     };
 
-    const withCouponPayload = newOrder.coupon_code
-      ? {
-          ...basePayload,
-          coupon_code: newOrder.coupon_code,
-          discount_amount: newOrder.discount_amount ?? 0,
-        }
-      : basePayload;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const code = attempt === 0 ? orderCode : generateOrderCode();
+      const extendedPayload: Record<string, unknown> = {
+        ...basePayload,
+        order_code: code,
+        ...(newOrder.book_slug ? { book_slug: newOrder.book_slug } : {}),
+        ...(newOrder.coupon_code
+          ? {
+              coupon_code: newOrder.coupon_code,
+              discount_amount: newOrder.discount_amount ?? 0,
+            }
+          : {}),
+      };
 
-    let { data, error } = await supabase
-      .from("ebook_orders")
-      .insert(withCouponPayload)
-      .select()
-      .single();
-
-    if (
-      error &&
-      newOrder.coupon_code &&
-      (error.message.includes("coupon_code") ||
-        error.message.includes("discount_amount") ||
-        error.code === "PGRST204")
-    ) {
-      const retry = await supabase
+      const { data, error } = await supabase
         .from("ebook_orders")
-        .insert(basePayload)
+        .insert(extendedPayload)
         .select()
         .single();
-      data = retry.data;
-      error = retry.error;
-    }
 
-    if (error) throw new Error(error.message);
-    return data as EbookOrder;
+      if (!error && data) {
+        return data as EbookOrder;
+      }
+
+      // Collision on unique order_code -> retry with new 6-digit code
+      if (error?.code === "23505" && error.message.includes("order_code")) {
+        continue;
+      }
+
+      // Missing optional columns in older schema -> fallback to basePayload
+      if (
+        error &&
+        (error.code === "PGRST204" ||
+          error.message.includes("order_code") ||
+          error.message.includes("book_slug") ||
+          error.message.includes("coupon_code") ||
+          error.message.includes("discount_amount"))
+      ) {
+        const retry = await supabase
+          .from("ebook_orders")
+          .insert(basePayload)
+          .select()
+          .single();
+        if (retry.error) throw new Error(retry.error.message);
+        return { ...(retry.data as EbookOrder), order_code: code };
+      }
+
+      if (error) throw new Error(error.message);
+    }
+    throw new Error("Could not generate unique order code. Please retry.");
   }
 
   const orders = await ensureLocalFile<EbookOrder>(ORDERS_FILE, SEED_ORDERS);
   orders.unshift(newOrder);
   await writeLocalFile(ORDERS_FILE, orders);
   return newOrder;
+}
+
+export async function findOrderForTracking(
+  rawEmail: string,
+  rawRef: string
+): Promise<EbookOrder | null> {
+  const email = rawEmail.trim().toLowerCase();
+  const ref = rawRef.trim().replace(/^#/, "");
+  if (!email || !ref) return null;
+
+  const isSixDigitCode = /^\d{6}$/.test(ref);
+  const supabase = getSupabaseClient(true);
+
+  if (supabase) {
+    let query = supabase
+      .from("ebook_orders")
+      .select("*")
+      .eq("email", email);
+
+    if (isSixDigitCode) {
+      query = query.eq("order_code", ref);
+    } else {
+      query = query.eq("transaction_id", ref.toUpperCase());
+    }
+
+    const { data, error } = await query
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (!error && data) {
+      return data as EbookOrder;
+    }
+
+    // Fallback if order_code column not yet added and user searched by TrxID
+    if (error && isSixDigitCode) {
+      return null;
+    }
+    return null;
+  }
+
+  const orders = await ensureLocalFile<EbookOrder>(ORDERS_FILE, SEED_ORDERS);
+  return (
+    orders.find((o) => {
+      if (o.email.toLowerCase() !== email) return false;
+      if (isSixDigitCode) return o.order_code === ref;
+      return o.transaction_id.toUpperCase() === ref.toUpperCase();
+    }) ?? null
+  );
 }
 
 export async function updateOrderStatus(

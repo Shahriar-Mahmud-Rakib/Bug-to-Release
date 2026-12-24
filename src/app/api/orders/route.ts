@@ -146,6 +146,7 @@ export async function POST(request: Request) {
       email,
       whatsapp,
       book_id: book.id,
+      book_slug: book.slug,
       book_title: book.title,
       amount_bdt: finalAmountBdt,
       coupon_code: appliedCouponCode,

@@ -4,10 +4,12 @@
 -- 1. TABLES
 create table if not exists public.ebook_orders (
   id uuid primary key default gen_random_uuid(),
+  order_code text,
   name text not null,
   email text not null,
   whatsapp text not null,
   book_id text not null,
+  book_slug text,
   book_title text not null,
   amount_bdt integer not null,
   coupon_code text,
@@ -122,8 +124,17 @@ alter table public.coupons
   add column if not exists expires_at timestamptz;
 
 alter table public.ebook_orders
+  add column if not exists order_code text,
+  add column if not exists book_slug text,
   add column if not exists coupon_code text,
   add column if not exists discount_amount integer not null default 0;
+
+create unique index if not exists idx_ebook_orders_order_code
+  on public.ebook_orders (order_code)
+  where order_code is not null;
+
+create index if not exists idx_ebook_orders_email_trx
+  on public.ebook_orders (email, transaction_id);
 
 -- 2. INDEXES FOR LOAD & QUERY PERFORMANCE
 create index if not exists idx_ebook_orders_status_created_at

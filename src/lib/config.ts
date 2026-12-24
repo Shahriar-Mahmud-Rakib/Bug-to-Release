@@ -37,9 +37,6 @@ export const SITE_CONFIG = {
     role: "Software Quality Assurance & Business Analysis",
     defectsIdentified: "5,000+",
     testCasesExecuted: "1,200+",
-    newsletterSubscribers: "260+",
-    whatsappNumber: "+8801772173075",
-    whatsappUrl: "https://wa.me/8801772173075",
     email: "bugtorelease@gmail.com",
   },
   leadMagnet: {

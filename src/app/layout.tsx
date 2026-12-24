@@ -35,6 +35,11 @@ export const metadata: Metadata = {
     "Playwright",
     "Bug to Release",
   ],
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
   authors: [{ name: SITE_CONFIG.author.name }],
 };
 

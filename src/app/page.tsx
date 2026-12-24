@@ -214,8 +214,8 @@ export default function HomePage() {
                 pillar.tone === "yellow"
                   ? "border-[#FACC15] bg-[#FEFCE8] text-[#713F12]"
                   : pillar.tone === "emerald"
-                  ? "border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]"
-                  : "border-[#BAE6FD] bg-[#E0F2FE] text-[#0369A1]";
+                    ? "border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]"
+                    : "border-[#BAE6FD] bg-[#E0F2FE] text-[#0369A1]";
               return (
                 <div
                   key={pillar.title}

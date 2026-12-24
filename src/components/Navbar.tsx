@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, BookOpen } from "lucide-react";
@@ -15,7 +15,17 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("");
   const pathname = usePathname();
+
+  useEffect(() => {
+    const syncHash = () => {
+      setActiveHash(window.location.hash || "");
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/20 bg-gradient-to-r from-[#0369A1] via-[#0284C7] to-[#0EA5E9] shadow-md backdrop-blur-md">
@@ -44,15 +54,24 @@ export function Navbar() {
           {NAV_LINKS.map((link) => {
             const isActive =
               link.href === "/"
-                ? pathname === "/"
+                ? pathname === "/" &&
+                  activeHash !== "#free-vault" &&
+                  activeHash !== "#about"
                 : link.href.startsWith("/#")
-                ? false
+                ? pathname === "/" && activeHash === link.href.slice(1)
                 : pathname.startsWith(link.href);
 
             return (
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={() => {
+                  if (link.href.startsWith("/#")) {
+                    setActiveHash(link.href.slice(1));
+                  } else {
+                    setActiveHash("");
+                  }
+                }}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
                   isActive
                     ? "bg-white text-[#0369A1] font-semibold shadow-sm"
@@ -91,16 +110,38 @@ export function Navbar() {
       {open && (
         <div className="border-t border-white/20 bg-[#0369A1] px-4 py-4 md:hidden">
           <div className="flex flex-col gap-1.5">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-white/90 hover:bg-white/15 hover:text-white"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive =
+                link.href === "/"
+                  ? pathname === "/" &&
+                    activeHash !== "#free-vault" &&
+                    activeHash !== "#about"
+                  : link.href.startsWith("/#")
+                  ? pathname === "/" && activeHash === link.href.slice(1)
+                  : pathname.startsWith(link.href);
+
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => {
+                    if (link.href.startsWith("/#")) {
+                      setActiveHash(link.href.slice(1));
+                    } else {
+                      setActiveHash("");
+                    }
+                    setOpen(false);
+                  }}
+                  className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                    isActive
+                      ? "bg-white text-[#0369A1] font-semibold"
+                      : "text-white/90 hover:bg-white/15 hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
             <Link
               href="/ebooks"
               onClick={() => setOpen(false)}

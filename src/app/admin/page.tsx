@@ -279,17 +279,16 @@ export default function AdminPage() {
 
   if (!authenticated) {
     return (
-      <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#F0F9FF] via-white to-[#FEFCE8] bg-qa-grid">
-        {/* Ambient Glassmorphism Background Orbs */}
-        <div className="pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full bg-[#7DD3FC]/45 blur-3xl" />
-        <div className="pointer-events-none absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-[#FEF08A]/60 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-[#A7F3D0]/45 blur-3xl" />
+      <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#06B6D4] via-[#0284C7] to-[#0EA5E9]">
+        {/* Soft glowing orbs */}
+        <div className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-white/20 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-0 right-0 h-96 w-96 rounded-full bg-[#FEF08A]/25 blur-3xl" />
 
         {/* Frosted Top Bar */}
-        <header className="relative z-10 border-b border-white/60 bg-white/55 backdrop-blur-md">
+        <header className="relative z-10 border-b border-white/20 bg-white/10 backdrop-blur-md">
           <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-2.5 font-mono text-base font-bold text-[#0F172A]">
-              <div className="h-8 w-8 overflow-hidden rounded-lg border border-white bg-white/90 p-0.5 shadow-xs">
+            <div className="flex items-center gap-2.5 font-mono text-base font-bold text-white">
+              <div className="h-8 w-8 overflow-hidden rounded-lg bg-white p-0.5 shadow-sm">
                 <Image
                   src="/logo.png"
                   alt="Bug to Release"
@@ -299,18 +298,15 @@ export default function AdminPage() {
                 />
               </div>
               <span>
-                <span className="text-[#0284C7]">&lt;</span> Bug to Release{" "}
-                <span className="text-[#15803D]">/&gt;</span>
-              </span>
-              <span className="rounded-full border border-[#38BDF8]/50 bg-[#E0F2FE]/80 px-2.5 py-0.5 text-[11px] font-semibold text-[#0369A1]">
-                Admin
+                <span className="text-[#FEF08A]">&lt;</span> Bug to Release{" "}
+                <span className="text-[#A7F3D0]">/&gt;</span>
               </span>
             </div>
             <a
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/80 bg-white/75 px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] shadow-xs backdrop-blur-sm transition hover:border-[#0284C7] hover:text-[#0284C7]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-[#0369A1]"
             >
               View Live Site
               <ExternalLink className="h-3.5 w-3.5" />
@@ -318,75 +314,63 @@ export default function AdminPage() {
           </div>
         </header>
 
-        {/* Centered Transparent Glassmorphism Login Modal */}
-        <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-4 py-12">
-          <div className="w-full rounded-3xl border border-white/80 bg-white/65 p-8 shadow-2xl shadow-sky-900/10 ring-1 ring-[#BAE6FD]/60 backdrop-blur-2xl sm:p-9">
+        {/* Centered Sleek Login Modal */}
+        <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-sm items-center px-4 py-12">
+          <div className="w-full rounded-[2rem] border border-white/60 bg-white/90 p-8 shadow-2xl shadow-sky-950/25 backdrop-blur-2xl sm:p-9">
+            {/* Circular Top Icon */}
             <div className="flex flex-col items-center text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#38BDF8]/50 bg-gradient-to-br from-[#E0F2FE] to-white shadow-md">
-                <ShieldCheck className="h-7 w-7 text-[#0284C7]" />
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#06B6D4] to-[#0284C7] shadow-lg shadow-sky-500/30">
+                <ShieldCheck className="h-8 w-8 text-white" />
               </div>
-              <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7]/80 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#15803D]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#15803D]" />
-                Protected Workspace
-              </span>
-              <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F172A]">
-                Admin Console
+              <h1 className="mt-4 text-xl font-extrabold tracking-tight text-[#0F172A]">
+                Admin Login
               </h1>
-              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
-                Sign in with your verified admin email and password to manage
-                orders, e-books, blog posts &amp; leads.
+              <p className="mt-1 text-xs text-[#64748B]">
+                Bug to Release • Protected Console
               </p>
             </div>
 
             <form onSubmit={handleLogin} className="mt-7 space-y-4">
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
-                  Admin Email
-                </label>
-                <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="bugtorelease@gmail.com"
-                    className="w-full rounded-xl border border-[#CBD5E1]/90 bg-white/80 py-2.5 pl-10 pr-3.5 text-sm text-[#0F172A] placeholder-[#64748B] backdrop-blur-xs transition focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0284C7]/10"
-                  />
-                </div>
+              <div className="relative">
+                <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+                <input
+                  type="email"
+                  required
+                  aria-label="Admin Email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Admin Email"
+                  className="w-full rounded-full border border-[#E2E8F0] bg-[#F1F5F9] py-3 pl-11 pr-4 text-sm text-[#0F172A] placeholder-[#64748B] transition focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0284C7]/10"
+                />
               </div>
 
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
-                  Admin Password
-                </label>
-                <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••••••"
-                    className="w-full rounded-xl border border-[#CBD5E1]/90 bg-white/80 py-2.5 pl-10 pr-10 text-sm text-[#0F172A] placeholder-[#64748B] backdrop-blur-xs transition focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0284C7]/10"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] transition hover:text-[#0F172A]"
-                  >
-                    {showPassword ? (
-                      <EyeOff className="h-4 w-4" />
-                    ) : (
-                      <Eye className="h-4 w-4" />
-                    )}
-                  </button>
-                </div>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+                <input
+                  type={showPassword ? "text" : "password"}
+                  required
+                  aria-label="Admin Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Password"
+                  className="w-full rounded-full border border-[#E2E8F0] bg-[#F1F5F9] py-3 pl-11 pr-11 text-sm text-[#0F172A] placeholder-[#64748B] transition focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0284C7]/10"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#64748B] transition hover:text-[#0F172A]"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
               </div>
 
               {loginError && (
-                <p className="rounded-xl border border-rose-200 bg-rose-50/90 px-3 py-2 text-xs font-medium text-rose-600">
+                <p className="rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-center text-xs font-medium text-rose-600">
                   {loginError}
                 </p>
               )}
@@ -394,12 +378,12 @@ export default function AdminPage() {
               <button
                 type="submit"
                 disabled={loggingIn}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0284C7]/25 transition hover:from-[#0369A1] hover:to-[#0284C7] disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#06B6D4] to-[#0284C7] px-4 py-3 text-sm font-bold tracking-wide text-white shadow-lg shadow-sky-500/30 transition hover:from-[#0891B2] hover:to-[#0369A1] disabled:opacity-60"
               >
                 {loggingIn ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
-                  "Sign In to Console"
+                  "Log In"
                 )}
               </button>
             </form>

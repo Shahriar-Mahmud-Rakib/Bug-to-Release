@@ -2,8 +2,10 @@ import { NextResponse } from "next/server";
 import {
   ADMIN_COOKIE_NAME,
   createSessionValue,
+  getAdminEmail,
   getAdminPassword,
   isAdminAuthenticated,
+  safeEqual,
 } from "@/lib/admin-auth";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { getStorageMode } from "@/lib/storage";
@@ -27,12 +29,26 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = (await request.json()) as { password?: string };
-    const password = body.password || "";
+    const body = (await request.json()) as {
+      email?: string;
+      password?: string;
+    };
+    const email = (body.email ?? "").trim().toLowerCase();
+    const password = body.password ?? "";
 
-    if (password !== getAdminPassword()) {
+    if (!email || !password) {
       return NextResponse.json(
-        { error: "Invalid admin password." },
+        { error: "Invalid admin credentials." },
+        { status: 401 }
+      );
+    }
+
+    const emailValid = safeEqual(email, getAdminEmail());
+    const passwordValid = safeEqual(password, getAdminPassword());
+
+    if (!emailValid || !passwordValid) {
+      return NextResponse.json(
+        { error: "Invalid admin credentials." },
         { status: 401 }
       );
     }

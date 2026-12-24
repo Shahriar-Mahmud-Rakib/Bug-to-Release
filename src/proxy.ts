@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 const COOKIE_NAME = "btr_admin_session";
+const SESSION_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 function getSecret(): string {
   return process.env.ADMIN_PASSWORD || "bugtorelease-admin";
@@ -12,6 +13,12 @@ async function verifyAdminCookie(value: string | undefined): Promise<boolean> {
   if (lastDot === -1) return false;
   const payload = value.slice(0, lastDot);
   const sigHex = value.slice(lastDot + 1);
+
+  if (!payload.startsWith("admin:")) return false;
+  const issuedAt = Number(payload.slice(6));
+  if (!Number.isFinite(issuedAt) || Date.now() - issuedAt > SESSION_MAX_AGE_MS) {
+    return false;
+  }
 
   try {
     const enc = new TextEncoder();

@@ -54,6 +54,7 @@ export default function AdminPage() {
   const [storageMode, setStorageMode] = useState<"supabase" | "local-json">(
     "local-json"
   );
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
@@ -155,7 +156,7 @@ export default function AdminPage() {
       const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ email: email.trim(), password }),
       });
       const data = (await res.json()) as {
         authenticated?: boolean;
@@ -306,7 +307,11 @@ export default function AdminPage() {
               Admin Console
             </h1>
             <p className="mt-1.5 text-sm text-[#334155]">
-              Enter your{" "}
+              Sign in with your{" "}
+              <code className="font-mono font-semibold text-[#0F172A]">
+                ADMIN_EMAIL
+              </code>{" "}
+              and{" "}
               <code className="font-mono font-semibold text-[#0F172A]">
                 ADMIN_PASSWORD
               </code>{" "}
@@ -314,6 +319,20 @@ export default function AdminPage() {
             </p>
 
             <form onSubmit={handleLogin} className="mt-6 space-y-4">
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+                  Admin Email
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="admin@bugtorelease.dev"
+                  className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:outline-none"
+                />
+              </div>
+
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
                   Admin Password

@@ -37,11 +37,6 @@ export const SITE_CONFIG = {
     defectsIdentified: "5,000+",
     testCasesExecuted: "1,200+",
     newsletterSubscribers: "260+",
-    linkedinNewsletterUrl:
-      "https://www.linkedin.com/newsletters/bug-to-release-7126079660848775168/",
-    linkedinProfileUrl: "https://www.linkedin.com/in/shahriar-mahmud-rakib/",
-    githubUrl: "https://github.com/shahriar-mahmud-rakib",
-    portfolioUrl: "https://shahriar-mahmud-rakib.github.io/portfolio/",
     whatsappNumber: "+8801772173075",
     whatsappUrl: "https://wa.me/8801772173075",
     email: "hello@bugtorelease.dev",

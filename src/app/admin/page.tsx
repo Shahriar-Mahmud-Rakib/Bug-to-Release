@@ -78,12 +78,12 @@ export default function AdminPage() {
     try {
       const [ordRes, ebRes, freeRes, blogRes, subRes, leadRes] =
         await Promise.all([
-          fetch("/api/orders"),
-          fetch("/api/ebooks"),
-          fetch("/api/free-resources"),
-          fetch("/api/blog"),
-          fetch("/api/subscribers"),
-          fetch("/api/leads"),
+          fetch("/api/orders", { cache: "no-store" }),
+          fetch("/api/ebooks", { cache: "no-store" }),
+          fetch("/api/free-resources", { cache: "no-store" }),
+          fetch("/api/blog", { cache: "no-store" }),
+          fetch("/api/subscribers", { cache: "no-store" }),
+          fetch("/api/leads", { cache: "no-store" }),
         ]);
       if (ordRes.ok) {
         const d = (await ordRes.json()) as { orders: EbookOrder[] };
@@ -117,6 +117,14 @@ export default function AdminPage() {
       setLoadingData(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (!authenticated) return;
+    const timer = setInterval(() => {
+      void fetchAllData();
+    }, 15000);
+    return () => clearInterval(timer);
+  }, [authenticated, fetchAllData]);
 
   useEffect(() => {
     async function check() {

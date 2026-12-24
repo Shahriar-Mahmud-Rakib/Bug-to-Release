@@ -8,15 +8,14 @@ import {
   CheckCircle2,
   Code2,
   Download,
-  ExternalLink,
   FileCheck2,
   Layers,
+  Mail,
   ShieldAlert,
   Smartphone,
   Sparkles,
   Terminal,
 } from "lucide-react";
-import { LinkedInIcon } from "@/components/SocialIcons";
 import { EbookSeriesSection } from "@/components/EbookSeriesSection";
 import { FreeVaultForm } from "@/components/FreeVaultForm";
 import { getAllPostsAsync } from "@/lib/blog";
@@ -380,31 +379,27 @@ export default function HomePage() {
                 enterprise systems.
               </p>
               <p className="text-sm leading-relaxed text-[#334155] sm:text-base">
-                Through the <strong>Bug to Release</strong> LinkedIn newsletter
-                and e-book series, we share practical playbooks that help QA
+                Through the <strong>Bug to Release</strong> newsletter and
+                e-book series, we share practical playbooks that help QA
                 engineers level up from basic click-testing to API forensics,
                 performance auditing, and modern test automation.
               </p>
 
               <div className="flex flex-wrap gap-3 pt-2">
-                <a
-                  href={SITE_CONFIG.author.linkedinNewsletterUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/#free-vault"
                   className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#0369A1] hover:to-[#0284C7]"
                 >
-                  <LinkedInIcon className="h-4 w-4" />
-                  Follow LinkedIn Newsletter
-                </a>
-                <a
-                  href={SITE_CONFIG.author.portfolioUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  <Mail className="h-4 w-4" />
+                  Subscribe Newsletter
+                </Link>
+                <Link
+                  href="/ebooks"
                   className="inline-flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-5 py-2.5 text-sm font-semibold text-[#0F172A] shadow-xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
                 >
-                  Visit Main QA Portfolio
-                  <ExternalLink className="h-4 w-4" />
-                </a>
+                  <BookOpen className="h-4 w-4 text-[#0284C7]" />
+                  Explore SQA Playbooks
+                </Link>
               </div>
             </div>
           </div>

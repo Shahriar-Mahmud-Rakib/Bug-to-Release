@@ -5,11 +5,9 @@ import Link from "next/link";
 import {
   Mail,
   MessageCircle,
-  ExternalLink,
   CheckCircle2,
   Loader2,
 } from "lucide-react";
-import { LinkedInIcon } from "@/components/SocialIcons";
 import { SITE_CONFIG } from "@/lib/config";
 
 export function Footer() {
@@ -69,15 +67,13 @@ export function Footer() {
               {SITE_CONFIG.tagline}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
-              <a
-                href={SITE_CONFIG.author.linkedinNewsletterUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/#free-vault"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-white/15 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white hover:text-[#0369A1]"
               >
-                <LinkedInIcon className="h-3.5 w-3.5" />
-                LinkedIn
-              </a>
+                <Mail className="h-3.5 w-3.5" />
+                Subscribe Newsletter
+              </Link>
               <a
                 href={SITE_CONFIG.author.whatsappUrl}
                 target="_blank"
@@ -129,15 +125,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a
-                  href={SITE_CONFIG.author.portfolioUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sky-50 transition hover:text-[#FEF08A]"
+                <Link
+                  href="/#about"
+                  className="text-sky-50 transition hover:text-[#FEF08A]"
                 >
-                  Main QA Portfolio
-                  <ExternalLink className="h-3 w-3" />
-                </a>
+                  About Bug to Release
+                </Link>
               </li>
             </ul>
           </div>

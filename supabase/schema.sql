@@ -10,6 +10,8 @@ create table if not exists public.ebook_orders (
   book_id text not null,
   book_title text not null,
   amount_bdt integer not null,
+  coupon_code text,
+  discount_amount integer not null default 0,
   payment_method text not null check (payment_method in ('bKash', 'Rocket', 'Nagad')),
   transaction_id text not null,
   status text not null default 'pending' check (status in ('pending', 'verified', 'rejected')),
@@ -89,6 +91,22 @@ create table if not exists public.uploaded_files (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.coupons (
+  id uuid primary key default gen_random_uuid(),
+  code text not null unique,
+  discount_type text not null check (discount_type in ('flat', 'percent')),
+  discount_value integer not null check (discount_value > 0),
+  max_uses integer,
+  used_count integer not null default 0,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+-- Safe column upgrades for existing ebook_orders tables
+alter table public.ebook_orders
+  add column if not exists coupon_code text,
+  add column if not exists discount_amount integer not null default 0;
+
 -- 2. INDEXES FOR LOAD & QUERY PERFORMANCE
 create index if not exists idx_ebook_orders_status_created_at
   on public.ebook_orders (status, created_at desc);
@@ -102,6 +120,9 @@ create index if not exists idx_resource_leads_created_at
 create index if not exists idx_blog_posts_date
   on public.blog_posts (date desc);
 
+create index if not exists idx_coupons_code_active
+  on public.coupons (code, is_active);
+
 -- 3. STRICT ROW LEVEL SECURITY (RLS)
 alter table public.ebook_orders enable row level security;
 alter table public.newsletter_subscribers enable row level security;
@@ -110,6 +131,7 @@ alter table public.blog_posts enable row level security;
 alter table public.ebooks enable row level security;
 alter table public.free_resources enable row level security;
 alter table public.uploaded_files enable row level security;
+alter table public.coupons enable row level security;
 
 -- Drop any legacy permissive policies
 drop policy if exists "Allow public insert on ebook_orders" on public.ebook_orders;
@@ -156,3 +178,94 @@ create policy "Anon select only on free_resources"
 
 create policy "Anon select only on uploaded_files"
   on public.uploaded_files for select to anon using (true);
+
+-- Note: public.coupons has RLS enabled with NO anon policies,
+-- so promo codes can ONLY be validated/modified server-side via service_role.
+
+-- 4. INITIAL SEED DATA (Safe idempotent inserts)
+insert into public.ebooks (
+  id, slug, series_label, title, subtitle, description, status, badge,
+  price_bdt, original_price_bdt, price_usd, original_price_usd, pages, format,
+  highlights, chapters, sort_order
+) values
+(
+  'book-1',
+  'practical-manual-qa-api-devtools-handbook',
+  'Book 01 • Core Foundation',
+  'Practical Manual QA, API & DevTools Handbook',
+  'Master test design, browser forensics, API assertions, and bug reports developers actually thank you for.',
+  'A hands-on, zero-fluff field guide for Software QA Engineers and Business Analysts.',
+  'available',
+  'Available Now',
+  199,
+  490,
+  9.99,
+  14.99,
+  '180+ Pages',
+  'PDF + Postman Collection + Notion Bug Tracker',
+  '["Test Design Techniques: BVA, Equivalence Partitioning & Decision Tables", "Chrome DevTools Forensics: Network Har, Console Errors & Payload Inspection", "Postman API Testing: Automated JavaScript Assertions & Environment Variables", "High-Signal Bug Reporting Templates with Repro Steps & Severity Matrix"]'::jsonb,
+  '[{"number":"01","title":"Requirements to Test Scenarios","topics":["Reading PRDs & Acceptance Criteria","Edge-case discovery"]}]'::jsonb,
+  1
+),
+(
+  'book-2',
+  'performance-security-testing-qa-engineers',
+  'Book 02 • Scale & Hardening',
+  'Performance & Security Testing for QA Engineers',
+  'Break bottlenecks with JMeter & k6 load testing, and catch OWASP Top 10 flaws before attackers do.',
+  'Transition from functional QA to non-functional engineering.',
+  'upcoming',
+  'Upcoming • Q2',
+  199,
+  490,
+  9.99,
+  null,
+  '210+ Pages',
+  'PDF + k6 Scripts + Security Checklist',
+  '["Load, Stress & Spike Testing with Apache JMeter & Grafana k6", "Reading p95/p99 Latency, Throughput & Error Rate Bottlenecks", "OWASP Top 10 Practical Audits: Broken Auth, IDOR, XSS & SQLi", "API Rate-Limit, CORS & Security Header Verification"]'::jsonb,
+  '[{"number":"01","title":"Performance Testing Foundations","topics":["SLAs, SLOs, and realistic virtual user modeling"]}]'::jsonb,
+  2
+),
+(
+  'book-3',
+  'modern-test-automation-python-playwright-ai',
+  'Book 03 • Automation & AI',
+  'Modern Test Automation: Python, Playwright & AI QA',
+  'Build resilient Page Object Model suites with Playwright, CI/CD pipelines, and AI-assisted test generation.',
+  'A modern automation blueprint using Python & Playwright.',
+  'upcoming',
+  'Upcoming • Q3',
+  199,
+  490,
+  9.99,
+  null,
+  '240+ Pages',
+  'PDF + GitHub Starter Repo',
+  '["Playwright with Python: Auto-waiting, Network Mocking & Visual Diffs", "Scalable Page Object Model (POM) & Fixture Architecture", "GitHub Actions CI/CD Integration with HTML & Allure Reports", "AI-Powered QA: Generating Edge-Case Data & Self-Healing Selectors"]'::jsonb,
+  '[{"number":"01","title":"Playwright Architecture & Setup","topics":["Async vs Sync Python APIs","Locators that never flake"]}]'::jsonb,
+  3
+),
+(
+  'bundle',
+  'complete-full-stack-sqa-bundle',
+  'All-Access Series Bundle',
+  'Complete Full-Stack SQA Bundle',
+  'Coming Soon — Unlocks After Book 2 & 3 Release.',
+  'Complete 3-book Bug to Release SQA library bundle.',
+  'bundle',
+  'Coming Soon',
+  419,
+  597,
+  26.5,
+  37.97,
+  '630+ Total Pages',
+  'All 3 E-Books + Templates + Lifetime Updates',
+  '["Instant access to Book 1 (Manual QA, API & DevTools)", "Automatic delivery of Book 2 (Performance & Security)", "Automatic delivery of Book 3 (Python, Playwright & AI QA)", "Includes all Notion QA trackers, Postman & k6 starter kits"]'::jsonb,
+  '[{"number":"01","title":"All 3 SQA Playbooks","topics":["Unlocks upon Book 2 & 3 release"]}]'::jsonb,
+  4
+)
+on conflict (id) do nothing;
+
+insert into public.coupons (code, discount_type, discount_value, max_uses, used_count, is_active)
+values ('LAUNCH50', 'flat', 50, 200, 0, true)
+on conflict (code) do nothing;

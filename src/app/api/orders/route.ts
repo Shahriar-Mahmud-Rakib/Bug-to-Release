@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { getAllEbooksAsync } from "@/lib/catalog";
+import { incrementCouponUsage, validateCouponForAmount } from "@/lib/coupons";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { createOrder, listOrders, type PaymentMethod } from "@/lib/storage";
 
@@ -42,6 +43,7 @@ export async function POST(request: Request) {
       bookId?: string;
       paymentMethod?: PaymentMethod;
       transactionId?: string;
+      couponCode?: string;
       website?: string;
     };
 
@@ -121,16 +123,40 @@ export async function POST(request: Request) {
       );
     }
 
+    let finalAmountBdt = book.priceBdt;
+    let appliedCouponCode: string | null = null;
+    let discountAmount = 0;
+
+    const rawCoupon = (body.couponCode ?? "").trim().toUpperCase();
+    if (rawCoupon) {
+      const validation = await validateCouponForAmount(rawCoupon, book.priceBdt);
+      if (!validation.valid || !validation.coupon) {
+        return NextResponse.json(
+          { error: validation.error || "Invalid promo code." },
+          { status: 400 }
+        );
+      }
+      finalAmountBdt = validation.finalAmount;
+      appliedCouponCode = validation.coupon.code;
+      discountAmount = validation.discountAmount;
+    }
+
     const order = await createOrder({
       name,
       email,
       whatsapp,
       book_id: book.id,
       book_title: book.title,
-      amount_bdt: book.priceBdt,
+      amount_bdt: finalAmountBdt,
+      coupon_code: appliedCouponCode,
+      discount_amount: discountAmount,
       payment_method: paymentMethod,
       transaction_id: transactionId,
     });
+
+    if (appliedCouponCode) {
+      await incrementCouponUsage(appliedCouponCode);
+    }
 
     return NextResponse.json(
       {

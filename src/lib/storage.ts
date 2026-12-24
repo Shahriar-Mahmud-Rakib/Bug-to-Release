@@ -14,6 +14,8 @@ export interface EbookOrder {
   book_id: string;
   book_title: string;
   amount_bdt: number;
+  coupon_code?: string | null;
+  discount_amount?: number;
   payment_method: PaymentMethod;
   transaction_id: string;
   status: OrderStatus;
@@ -174,6 +176,8 @@ export async function createOrder(
         book_id: newOrder.book_id,
         book_title: newOrder.book_title,
         amount_bdt: newOrder.amount_bdt,
+        coupon_code: newOrder.coupon_code ?? null,
+        discount_amount: newOrder.discount_amount ?? 0,
         payment_method: newOrder.payment_method,
         transaction_id: newOrder.transaction_id,
         status: "pending",

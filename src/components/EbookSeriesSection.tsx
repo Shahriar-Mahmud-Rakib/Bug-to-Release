@@ -181,10 +181,10 @@ export function EbookSeriesSection({
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-[#0369A1]">
                         <Clock className="h-3 w-3 text-[#06B6D4]" />
-                        Coming Soon
+                        Upcoming
                       </span>
                       <span className="font-mono text-[11px] font-medium text-[#64748B]">
-                        Waitlist Open
+                        In Production
                       </span>
                     </div>
                   )}
@@ -293,33 +293,24 @@ export function EbookSeriesSection({
               </div>
             </div>
 
-            <div className="flex shrink-0 flex-col rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-2xl lg:w-80">
+            <div className="flex shrink-0 flex-col rounded-2xl border border-[#06B6D4]/30 bg-white p-6 shadow-2xl lg:w-80">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0369A1]">
-                  <Clock className="h-3 w-3 text-[#0284C7]" />
-                  Early-Bird Waitlist
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-3 py-1 font-mono text-[11px] font-bold text-[#0369A1]">
+                  <Clock className="h-3.5 w-3.5 text-[#0284C7]" />
+                  Coming Soon
                 </span>
-                <span className="rounded-full bg-[#FEF3C7] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#B45309]">
-                  Save 30%
-                </span>
-              </div>
-              <div className="mt-3 flex items-baseline justify-between">
-                <div>
-                  <span className="text-3xl font-extrabold text-[#0F172A]">
-                    ৳{bundleBook.priceBdt}
-                  </span>
-                  {bundleBook.originalPriceBdt && (
-                    <span className="ml-2 text-sm text-[#64748B] line-through">
-                      ৳{bundleBook.originalPriceBdt}
-                    </span>
-                  )}
-                </div>
-                <span className="font-mono text-xs font-semibold text-[#64748B]">
-                  ${bundleBook.priceUsd} USD
+                <span className="rounded-full bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#15803D]">
+                  Bundle
                 </span>
               </div>
-              <p className="mt-1 font-mono text-xs font-medium text-[#64748B]">
-                Launch pricing for all 3 books + templates
+
+              <h4 className="mt-4 text-base font-extrabold text-[#0F172A]">
+                Unlocks After Book 2 &amp; 3 Release
+              </h4>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#334155]">
+                Complete 3-book bundle pricing and instant checkout will open
+                once Books 2 &amp; 3 are published. Join the waitlist for
+                launch-day subscriber savings.
               </p>
 
               <div className="mt-5 space-y-2.5">
@@ -331,7 +322,7 @@ export function EbookSeriesSection({
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-3 text-sm font-extrabold text-[#0F172A] shadow-lg shadow-amber-500/25 transition hover:brightness-105"
                 >
                   <Bell className="h-4 w-4" />
-                  Join Early-Bird Waitlist
+                  Notify Me on Launch
                 </button>
                 <button
                   type="button"

@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Sparkles,
   FileText,
+  Tag,
 } from "lucide-react";
 import { EBOOKS, type EbookItem } from "@/lib/config";
 import type { PaymentMethod } from "@/lib/storage";
@@ -46,6 +47,15 @@ export function CheckoutModal({
   const [website, setWebsite] = useState("");
   const [copiedNum, setCopiedNum] = useState(false);
 
+  const [promoInput, setPromoInput] = useState("");
+  const [promoLoading, setPromoLoading] = useState(false);
+  const [promoError, setPromoError] = useState("");
+  const [appliedPromo, setAppliedPromo] = useState<{
+    code: string;
+    discountAmount: number;
+    finalAmount: number;
+  } | null>(null);
+
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
@@ -54,6 +64,10 @@ export function CheckoutModal({
 
   const activeBook = books.find((b) => b.id === selectedBookId) ?? book;
   const activeNumber = paymentMethod === "bKash" ? bkashNumber : rocketNumber;
+  const finalPayableBdt = appliedPromo
+    ? appliedPromo.finalAmount
+    : activeBook.priceBdt;
+  const promoDiscountBdt = appliedPromo ? appliedPromo.discountAmount : 0;
   const savingsBdt =
     activeBook.originalPriceBdt && activeBook.originalPriceBdt > activeBook.priceBdt
       ? activeBook.originalPriceBdt - activeBook.priceBdt
@@ -62,6 +76,41 @@ export function CheckoutModal({
     activeBook.originalPriceBdt && activeBook.originalPriceBdt > activeBook.priceBdt
       ? Math.round((savingsBdt / activeBook.originalPriceBdt) * 100)
       : 0;
+
+  async function handleApplyPromo() {
+    const code = promoInput.trim().toUpperCase();
+    if (!code) return;
+    setPromoError("");
+    setPromoLoading(true);
+    try {
+      const res = await fetch("/api/coupons/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, bookId: activeBook.id }),
+      });
+      const data = (await res.json()) as {
+        valid?: boolean;
+        code?: string;
+        discountAmount?: number;
+        finalAmount?: number;
+        error?: string;
+      };
+      if (!res.ok || !data.valid || !data.code) {
+        setPromoError(data.error || "Invalid promo code.");
+        setAppliedPromo(null);
+        return;
+      }
+      setAppliedPromo({
+        code: data.code,
+        discountAmount: data.discountAmount ?? 0,
+        finalAmount: data.finalAmount ?? activeBook.priceBdt,
+      });
+    } catch {
+      setPromoError("Could not validate promo code.");
+    } finally {
+      setPromoLoading(false);
+    }
+  }
 
   async function copyNumber() {
     try {
@@ -89,6 +138,7 @@ export function CheckoutModal({
           bookId: activeBook.id,
           paymentMethod,
           transactionId,
+          couponCode: appliedPromo?.code || undefined,
           website,
         }),
       });
@@ -182,7 +232,7 @@ export function CheckoutModal({
                 </p>
                 <p>
                   <strong className="text-[#0F172A]">Method:</strong>{" "}
-                  {paymentMethod} (৳{activeBook.priceBdt})
+                  {paymentMethod} (৳{finalPayableBdt})
                 </p>
                 <p>
                   <strong className="text-[#0F172A]">TrxID:</strong>{" "}
@@ -341,7 +391,7 @@ export function CheckoutModal({
                 <div className="flex items-center justify-between rounded-2xl border border-[#FACC15] bg-[#FEFCE8] px-4 py-3">
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#713F12]">
-                      Send ৳{activeBook.priceBdt} BDT to {paymentMethod} Personal
+                      Send ৳{finalPayableBdt} BDT to {paymentMethod} Personal
                     </p>
                     <p className="font-mono text-base font-extrabold text-[#0F172A]">
                       {activeNumber}
@@ -506,8 +556,60 @@ export function CheckoutModal({
                     </div>
                   </div>
 
+                  {/* Apply Promo Code */}
+                  <div className="mt-4 border-t border-white/10 pt-4">
+                    <label className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                      <Tag className="h-3 w-3 text-[#22D3EE]" />
+                      Promo Code
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={promoInput}
+                        onChange={(e) =>
+                          setPromoInput(e.target.value.toUpperCase())
+                        }
+                        placeholder="LAUNCH50"
+                        disabled={!!appliedPromo}
+                        className="w-full rounded-xl border border-white/15 bg-white/10 px-3 py-2 font-mono text-xs uppercase text-white placeholder-slate-400 focus:border-[#22D3EE] focus:outline-none disabled:opacity-60"
+                      />
+                      {appliedPromo ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAppliedPromo(null);
+                            setPromoInput("");
+                            setPromoError("");
+                          }}
+                          className="shrink-0 rounded-xl border border-rose-400/40 bg-rose-500/20 px-3 py-2 text-xs font-bold text-rose-200 transition hover:bg-rose-500/30"
+                        >
+                          Remove
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={handleApplyPromo}
+                          disabled={promoLoading || !promoInput.trim()}
+                          className="shrink-0 rounded-xl bg-[#06B6D4] px-3.5 py-2 text-xs font-extrabold text-[#0F172A] transition hover:bg-[#22D3EE] disabled:opacity-50"
+                        >
+                          {promoLoading ? "..." : "Apply"}
+                        </button>
+                      )}
+                    </div>
+                    {promoError && (
+                      <p className="mt-1.5 text-[11px] font-medium text-rose-300">
+                        {promoError}
+                      </p>
+                    )}
+                    {appliedPromo && (
+                      <p className="mt-1.5 text-[11px] font-semibold text-[#34D399]">
+                        Code {appliedPromo.code} applied (-৳{promoDiscountBdt})
+                      </p>
+                    )}
+                  </div>
+
                   {/* Price & Discount Breakdown */}
-                  <div className="mt-5 space-y-2 border-t border-white/10 pt-4 text-xs">
+                  <div className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs">
                     {activeBook.originalPriceBdt && (
                       <div className="flex items-center justify-between text-slate-300">
                         <span>Regular Price</span>
@@ -524,10 +626,18 @@ export function CheckoutModal({
                         </span>
                       </div>
                     )}
+                    {appliedPromo && (
+                      <div className="flex items-center justify-between text-[#22D3EE]">
+                        <span>Promo ({appliedPromo.code})</span>
+                        <span className="font-mono font-bold">
+                          -৳{promoDiscountBdt} BDT
+                        </span>
+                      </div>
+                    )}
                     <div className="flex items-center justify-between border-t border-white/10 pt-3 text-base font-extrabold text-white">
                       <span>Total Due</span>
                       <span className="font-mono text-xl text-[#F59E0B]">
-                        ৳{activeBook.priceBdt} BDT
+                        ৳{finalPayableBdt} BDT
                       </span>
                     </div>
                   </div>
@@ -543,7 +653,7 @@ export function CheckoutModal({
                     {submitting ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
-                      `Confirm Order — ৳${activeBook.priceBdt}`
+                      `Confirm Order — ৳${finalPayableBdt}`
                     )}
                   </button>
                   <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-slate-300">

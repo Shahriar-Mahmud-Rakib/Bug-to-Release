@@ -10,11 +10,29 @@ import {
   X,
   ArrowRight,
   Clock,
+  Copy,
+  Check,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
 
 export function BrandSupportPill() {
   const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const supportEmail = SITE_CONFIG.author.email;
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    supportEmail
+  )}&su=${encodeURIComponent("Bug to Release Support")}`;
+
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(supportEmail);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // ignore
+    }
+  }
 
   return (
     <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
@@ -67,13 +85,29 @@ export function BrandSupportPill() {
               </p>
             </div>
 
-            <a
-              href={`mailto:${SITE_CONFIG.author.email}?subject=Bug%20to%20Release%20Support`}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0F172A] to-[#1E293B] px-4 py-2.5 font-semibold text-white shadow-sm transition hover:from-[#0284C7] hover:to-[#06B6D4]"
-            >
-              <Mail className="h-3.5 w-3.5 text-[#22D3EE]" />
-              Email {SITE_CONFIG.author.email}
-            </a>
+            <div className="flex items-center gap-2">
+              <a
+                href={gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0F172A] to-[#1E293B] px-3.5 py-2.5 font-semibold text-white shadow-sm transition hover:from-[#0284C7] hover:to-[#06B6D4]"
+              >
+                <Mail className="h-3.5 w-3.5 text-[#22D3EE]" />
+                Email {supportEmail}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                title="Copy support email"
+                className="inline-flex items-center justify-center gap-1 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2.5 font-semibold text-[#0F172A] transition hover:border-[#0284C7] hover:text-[#0284C7]"
+              >
+                {copied ? (
+                  <Check className="h-3.5 w-3.5 text-[#10B981]" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" />
+                )}
+              </button>
+            </div>
 
             <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-2.5 text-[11px] font-semibold">
               <Link
@@ -109,4 +143,3 @@ export function BrandSupportPill() {
     </div>
   );
 }
-

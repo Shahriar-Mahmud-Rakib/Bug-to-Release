@@ -4,8 +4,8 @@ import { getAllEbooksAsync } from "@/lib/catalog";
 import { incrementCouponUsage, validateCouponForAmount } from "@/lib/coupons";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { createOrder, listOrders, type PaymentMethod } from "@/lib/storage";
+import { isValidEmail } from "@/lib/validation";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+\d\s-]{7,20}$/;
 const TRX_RE = /^[A-Za-z0-9_-]{6,32}$/;
 
@@ -79,7 +79,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (email.length > 254 || !EMAIL_RE.test(email)) {
+    if (!isValidEmail(email)) {
       return NextResponse.json(
         { error: "Please provide a valid email address." },
         { status: 400 }

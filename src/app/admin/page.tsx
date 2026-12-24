@@ -49,6 +49,7 @@ import {
   AdminFreeResourcesManager,
 } from "@/components/AdminCatalogManager";
 import { AdminEventsAndCouponsManager } from "@/components/AdminEventsAndCouponsManager";
+import { isValidEmail } from "@/lib/validation";
 
 type AdminSection =
   | "overview"
@@ -178,6 +179,10 @@ export default function AdminPage() {
   async function handleLogin(e: FormEvent) {
     e.preventDefault();
     setLoginError("");
+    if (!isValidEmail(email)) {
+      setLoginError("Please enter a valid admin email address.");
+      return;
+    }
     setLoggingIn(true);
     try {
       const res = await fetch("/api/admin/login", {

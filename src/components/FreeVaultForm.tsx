@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Download, CheckCircle2, Loader2, Sparkles } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
+import { isValidEmail } from "@/lib/validation";
 
 interface FreeVaultFormProps {
   resourceTitle?: string;
@@ -26,6 +27,11 @@ export function FreeVaultForm({
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (!isValidEmail(email)) {
+      setStatus("error");
+      setError("Please enter a valid email address.");
+      return;
+    }
     setStatus("loading");
     setError("");
 

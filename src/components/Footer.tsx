@@ -9,6 +9,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
+import { isValidEmail } from "@/lib/validation";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -21,6 +22,11 @@ export function Footer() {
   async function handleSubscribe(e: FormEvent) {
     e.preventDefault();
     if (!email.trim()) return;
+    if (!isValidEmail(email)) {
+      setStatus("error");
+      setMessage("Please enter a valid email address.");
+      return;
+    }
     setStatus("loading");
     setMessage("");
 

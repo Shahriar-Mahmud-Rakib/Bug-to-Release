@@ -9,6 +9,7 @@ import {
 } from "@/lib/admin-auth";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { getStorageMode } from "@/lib/storage";
+import { isValidEmail } from "@/lib/validation";
 
 export async function GET() {
   const authenticated = await isAdminAuthenticated();
@@ -40,6 +41,13 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: "Invalid admin credentials." },
         { status: 401 }
+      );
+    }
+
+    if (!isValidEmail(email)) {
+      return NextResponse.json(
+        { error: "Please enter a valid email address." },
+        { status: 400 }
       );
     }
 

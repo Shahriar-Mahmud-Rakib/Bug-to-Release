@@ -3,8 +3,7 @@ import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { addLead, listLeads } from "@/lib/storage";
 import { getActiveFreeResourceAsync } from "@/lib/catalog";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+import { isValidEmail } from "@/lib/validation";
 
 export async function GET() {
   const authed = await isAdminAuthenticated();
@@ -58,7 +57,7 @@ export async function POST(request: Request) {
     const resourceName =
       (body.resourceName ?? "").trim().slice(0, 160) || activeResource.title;
 
-    if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
+    if (!isValidEmail(email)) {
       return NextResponse.json(
         { error: "Please enter a valid email address." },
         { status: 400 }

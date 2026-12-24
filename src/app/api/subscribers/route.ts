@@ -2,8 +2,7 @@ import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { addSubscriber, deleteSubscriber, listSubscribers } from "@/lib/storage";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+import { isValidEmail } from "@/lib/validation";
 
 export async function GET() {
   const authed = await isAdminAuthenticated();
@@ -52,7 +51,7 @@ export async function POST(request: Request) {
     const email = (body.email ?? "").trim().toLowerCase();
     const source = (body.source ?? "footer").trim().slice(0, 64) || "footer";
 
-    if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
+    if (!isValidEmail(email)) {
       return NextResponse.json(
         { error: "Please enter a valid email address." },
         { status: 400 }

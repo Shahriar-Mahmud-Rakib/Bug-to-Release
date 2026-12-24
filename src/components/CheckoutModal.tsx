@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { EBOOKS, type EbookItem } from "@/lib/config";
 import type { PaymentMethod } from "@/lib/storage";
+import { isValidEmail } from "@/lib/validation";
 
 interface CheckoutModalProps {
   book: EbookItem | null;
@@ -125,6 +126,10 @@ export function CheckoutModal({
   async function handleCheckoutSubmit(e: FormEvent) {
     e.preventDefault();
     setError("");
+    if (!isValidEmail(email)) {
+      setError("Please enter a valid email address for PDF delivery.");
+      return;
+    }
     setSubmitting(true);
 
     try {
@@ -162,6 +167,10 @@ export function CheckoutModal({
   async function handleWaitlistSubmit(e: FormEvent) {
     e.preventDefault();
     setError("");
+    if (!isValidEmail(email)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
     setSubmitting(true);
 
     try {

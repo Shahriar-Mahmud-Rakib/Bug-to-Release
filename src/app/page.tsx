@@ -5,18 +5,24 @@ import { cacheLife } from "next/cache";
 import {
   ArrowRight,
   BookOpen,
+  Briefcase,
   Bug,
   CheckCircle2,
   Code2,
   Download,
   FileCheck2,
+  GraduationCap,
   Layers,
+  Quote,
   ShieldAlert,
   Smartphone,
   Sparkles,
   Terminal,
+  Users,
 } from "lucide-react";
+import { BeforeAfterProof } from "@/components/BeforeAfterProof";
 import { EbookSeriesSection } from "@/components/EbookSeriesSection";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { FreeVaultForm } from "@/components/FreeVaultForm";
 import { ScrollToNewsletterButton } from "@/components/ScrollToNewsletterButton";
 import {
@@ -179,6 +185,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* BEFORE & AFTER VISUAL PROOF */}
+      <BeforeAfterProof />
+
       {/* FEATURED 3-BOOK SQA SERIES SECTION */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -217,6 +226,68 @@ export default function HomePage() {
             gumroadBundleUrl={payment.gumroadBundleUrl}
           />
         </Suspense>
+      </section>
+
+      {/* WHO IS THIS FOR? — TARGET AUDIENCE CARDS */}
+      <section className="border-t border-[#E2E8F0] bg-[#F8FAFC]">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
+              <Users className="h-3.5 w-3.5" />
+              Who Is This For?
+            </span>
+            <h2 className="mt-3 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+              Built for Engineers Who Own Release Quality
+            </h2>
+            <p className="mt-3 text-sm text-[#334155] sm:text-base">
+              Skip abstract theory. Every playbook focuses on the exact workflows
+              you use in sprint standups, DevTools tabs, and production sign-offs.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <div className="rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:border-[#38BDF8] hover:shadow-md">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7]">
+                <GraduationCap className="h-6 w-6" />
+              </div>
+              <h3 className="mt-5 text-lg font-extrabold text-[#0F172A]">
+                Aspiring &amp; Junior QA Engineers
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                Move beyond basic UI click-testing. Master structured test
+                design, DevTools network forensics, and clear defect reports
+                that developers respect.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-[#FACC15] bg-[#FEFCE8] p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#FDE047] bg-white text-[#713F12]">
+                <Terminal className="h-6 w-6" />
+              </div>
+              <h3 className="mt-5 text-lg font-extrabold text-[#0F172A]">
+                Mid-Level Manual &amp; API Testers
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                Level up into Postman automated assertions, k6 load testing,
+                OWASP Top 10 security checks, and Playwright CI/CD pipelines.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:border-[#38BDF8] hover:shadow-md">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]">
+                <Briefcase className="h-6 w-6" />
+              </div>
+              <h3 className="mt-5 text-lg font-extrabold text-[#0F172A]">
+                Business Analysts &amp; Tech Leads
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                Turn ambiguous product specs into testable acceptance criteria,
+                catch edge cases early, and standardize release sign-off across
+                your squad.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* FREE QA VAULT (LEAD MAGNET SECTION — Soft Yellow Highlight) */}
@@ -269,6 +340,78 @@ export default function HomePage() {
         >
           <LatestBlogGrid />
         </Suspense>
+      </section>
+
+      {/* READER TESTIMONIALS */}
+      <section className="border-t border-[#E2E8F0] bg-gradient-to-b from-[#F0F9FF]/60 to-white">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#15803D]">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Trusted by QA Teams
+            </span>
+            <h2 className="mt-3 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+              Practical Playbooks That Pay Off in Every Sprint
+            </h2>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <div className="flex flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm">
+              <div>
+                <Quote className="h-7 w-7 text-[#38BDF8]" />
+                <p className="mt-4 text-sm leading-relaxed text-[#334155]">
+                  &ldquo;The DevTools network forensics checklist alone helped me
+                  isolate a silent 422 payload bug before our production
+                  release. Zero fluff, straight to the steps.&rdquo;
+                </p>
+              </div>
+              <div className="mt-6 border-t border-[#E2E8F0] pt-4">
+                <p className="text-sm font-bold text-[#0F172A]">
+                  Senior SQA Engineer
+                </p>
+                <p className="font-mono text-xs text-[#64748B]">
+                  FinTech SaaS Team • Dhaka
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-3xl border border-[#FACC15] bg-[#FEFCE8] p-7 shadow-sm">
+              <div>
+                <Quote className="h-7 w-7 text-[#CA8A04]" />
+                <p className="mt-4 text-sm leading-relaxed text-[#334155]">
+                  &ldquo;Our bug reports used to bounce back as &lsquo;cannot
+                  reproduce&rsquo;. Adopting the Bug to Release ticket format
+                  cut developer triage time in half.&rdquo;
+                </p>
+              </div>
+              <div className="mt-6 border-t border-[#FDE047] pt-4">
+                <p className="text-sm font-bold text-[#0F172A]">QA Team Lead</p>
+                <p className="font-mono text-xs text-[#713F12]">
+                  E-Commerce Platform
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm">
+              <div>
+                <Quote className="h-7 w-7 text-[#38BDF8]" />
+                <p className="mt-4 text-sm leading-relaxed text-[#334155]">
+                  &ldquo;Finally an SQA resource that connects business
+                  requirements with real Postman API assertions and mobile edge
+                  cases.&rdquo;
+                </p>
+              </div>
+              <div className="mt-6 border-t border-[#E2E8F0] pt-4">
+                <p className="text-sm font-bold text-[#0F172A]">
+                  Business Analyst &amp; QA
+                </p>
+                <p className="font-mono text-xs text-[#64748B]">
+                  Enterprise Software
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ABOUT BUG TO RELEASE SECTION */}
@@ -337,6 +480,46 @@ export default function HomePage() {
                   Explore SQA Playbooks
                 </Link>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* INTERACTIVE FAQ ACCORDION */}
+      <FaqAccordion />
+
+      {/* FINAL CONVERSION CTA BANNER */}
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-3xl border border-[#BAE6FD] bg-gradient-to-r from-[#0284C7] via-[#0369A1] to-[#0F172A] p-8 sm:p-12 shadow-xl">
+          <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+            <div className="max-w-2xl space-y-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FDE047]/40 bg-[#FEF9C3]/15 px-3 py-1 font-mono text-xs font-semibold text-[#FEF08A]">
+                <Sparkles className="h-3.5 w-3.5" />
+                Ship With Confidence
+              </span>
+              <h2 className="text-2xl font-extrabold text-white sm:text-4xl">
+                Ready to Upgrade Your SQA Workflow?
+              </h2>
+              <p className="text-sm leading-relaxed text-[#E0F2FE] sm:text-base">
+                Start with the free Mobile App Testing Checklist or reserve your
+                spot for the complete 3-book Bug to Release SQA series.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/ebooks"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#FACC15] px-6 py-3.5 text-sm font-extrabold text-[#0F172A] shadow-md transition hover:bg-[#FEF08A]"
+              >
+                <BookOpen className="h-4 w-4" />
+                Explore E-Books
+              </Link>
+              <a
+                href="#free-vault"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
+              >
+                <Download className="h-4 w-4" />
+                Free QA Checklist
+              </a>
             </div>
           </div>
         </div>

@@ -265,22 +265,21 @@ export function EbookSeriesSection({
                 <button
                   type="button"
                   onClick={() =>
-                    setModalState({ book: bundleBook, mode: "checkout" })
+                    setModalState({ book: bundleBook, mode: "waitlist" })
                   }
                   className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0284C7] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0369A1]"
                 >
-                  <Smartphone className="h-4 w-4" />
-                  Get Bundle (bKash / Rocket)
+                  <Bell className="h-4 w-4" />
+                  Notify Me When Bundle Launches
                 </button>
-                <a
-                  href={gumroadBundleUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setTocBook(bundleBook)}
                   className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-xs font-medium text-[#0F172A] transition hover:border-[#0284C7] hover:text-[#0284C7]"
                 >
-                  <Globe className="h-3.5 w-3.5 text-[#0284C7]" />
-                  Buy Internationally (Card / PayPal)
-                </a>
+                  <BookOpen className="h-3.5 w-3.5 text-[#0284C7]" />
+                  View Bundle Syllabus
+                </button>
               </div>
             </div>
           </div>

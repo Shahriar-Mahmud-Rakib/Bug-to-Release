@@ -30,7 +30,7 @@ export function CheckoutModal({
   rocketNumber,
   onClose,
 }: CheckoutModalProps) {
-  const purchasableBooks = books.filter((b) => b.status !== "upcoming");
+  const purchasableBooks = books.filter((b) => b.status === "available");
 
   const [selectedBookId, setSelectedBookId] = useState<string>(
     book?.id || purchasableBooks[0]?.id || "book-1"

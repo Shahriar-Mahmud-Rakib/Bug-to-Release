@@ -278,9 +278,13 @@ export async function deleteBlogPost(slug: string): Promise<boolean> {
   const mdxPath = path.join(BLOG_DIR, `${slug}.mdx`);
   const mdPath = path.join(BLOG_DIR, `${slug}.md`);
   for (const target of [mdxPath, mdPath]) {
-    if (fs.existsSync(target)) {
-      await fsp.unlink(target);
-      deleted = true;
+    try {
+      if (fs.existsSync(/*turbopackIgnore: true*/ target)) {
+        await fsp.unlink(/*turbopackIgnore: true*/ target);
+        deleted = true;
+      }
+    } catch {
+      // Ignore on read-only serverless filesystems (e.g. Vercel)
     }
   }
 

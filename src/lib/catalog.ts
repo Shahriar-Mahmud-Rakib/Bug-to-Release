@@ -47,12 +47,16 @@ const DEFAULT_FREE_RESOURCES: FreeResourceItem[] = [
 ];
 
 async function ensureLocalJson<T>(filePath: string, seed: T[]): Promise<T[]> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
   try {
     const raw = await fs.readFile(filePath, "utf-8");
     return JSON.parse(raw) as T[];
   } catch {
-    await fs.writeFile(filePath, JSON.stringify(seed, null, 2), "utf-8");
+    try {
+      await fs.mkdir(DATA_DIR, { recursive: true });
+      await fs.writeFile(filePath, JSON.stringify(seed, null, 2), "utf-8");
+    } catch {
+      // Read-only filesystem (e.g. Vercel without Supabase): fall back to seed in-memory
+    }
     return seed;
   }
 }

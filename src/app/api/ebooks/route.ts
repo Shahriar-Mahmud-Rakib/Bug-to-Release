@@ -82,6 +82,7 @@ export async function POST(request: Request) {
       gumroadUrl: body.gumroadUrl?.trim() || undefined,
       downloadUrl: body.downloadUrl?.trim() || undefined,
       pdfName: body.pdfName?.trim() || undefined,
+      coverImage: body.coverImage?.trim() || undefined,
     });
 
     revalidatePath("/");

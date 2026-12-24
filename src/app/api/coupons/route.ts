@@ -36,6 +36,7 @@ export async function POST(request: Request) {
       discount_type?: DiscountType;
       discount_value?: number;
       max_uses?: number | null;
+      expires_at?: string | null;
     };
 
     const code = (body.code ?? "").trim().toUpperCase();
@@ -76,6 +77,7 @@ export async function POST(request: Request) {
       discount_type: discountType,
       discount_value: Math.round(discountValue),
       max_uses: maxUses && maxUses > 0 ? Math.round(maxUses) : null,
+      expires_at: body.expires_at ? new Date(body.expires_at).toISOString() : null,
     });
 
     return NextResponse.json({ coupon }, { status: 201 });

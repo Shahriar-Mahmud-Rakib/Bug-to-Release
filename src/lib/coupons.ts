@@ -12,6 +12,7 @@ export interface CouponItem {
   discount_value: number;
   max_uses: number | null;
   used_count: number;
+  expires_at?: string | null;
   is_active: boolean;
   created_at: string;
 }
@@ -92,6 +93,7 @@ export async function createCoupon(input: {
   discount_type: DiscountType;
   discount_value: number;
   max_uses?: number | null;
+  expires_at?: string | null;
 }): Promise<CouponItem> {
   const normalizedCode = input.code.trim().toUpperCase();
   const sb = getSupabaseClient(true);
@@ -104,6 +106,7 @@ export async function createCoupon(input: {
           discount_type: input.discount_type,
           discount_value: input.discount_value,
           max_uses: input.max_uses ?? null,
+          expires_at: input.expires_at ?? null,
           used_count: 0,
           is_active: true,
         },
@@ -124,6 +127,7 @@ export async function createCoupon(input: {
     discount_type: input.discount_type,
     discount_value: input.discount_value,
     max_uses: input.max_uses ?? null,
+    expires_at: input.expires_at ?? null,
     used_count: 0,
     is_active: true,
     created_at: new Date().toISOString(),
@@ -220,6 +224,15 @@ export async function validateCouponForAmount(
     return {
       valid: false,
       error: "This promo code is no longer active.",
+      discountAmount: 0,
+      finalAmount: baseAmountBdt,
+    };
+  }
+
+  if (coupon.expires_at && new Date(coupon.expires_at).getTime() <= Date.now()) {
+    return {
+      valid: false,
+      error: "This promo code has expired.",
       discountAmount: 0,
       finalAmount: baseAmountBdt,
     };

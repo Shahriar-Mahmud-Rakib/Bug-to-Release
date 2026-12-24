@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   Bug,
   CheckCircle2,
@@ -116,11 +117,13 @@ export function BookCoverArt({
   seriesLabel,
   isAvailable,
   editionIndex,
+  coverImage,
 }: {
   title: string;
   seriesLabel: string;
   isAvailable: boolean;
   editionIndex: number;
+  coverImage?: string;
 }) {
   const gradients = [
     "from-[#0F172A] via-[#0369A1] to-[#06B6D4]",
@@ -142,39 +145,54 @@ export function BookCoverArt({
 
         {/* Book Front Cover */}
         <div
-          className={`relative flex h-48 w-38 flex-col justify-between bg-gradient-to-br ${gradient} p-4 text-white shadow-[12px_18px_32px_-8px_rgba(0,0,0,0.65)] ring-1 ring-white/15`}
+          className={`relative flex h-48 w-38 flex-col justify-between overflow-hidden bg-gradient-to-br ${gradient} p-4 text-white shadow-[12px_18px_32px_-8px_rgba(0,0,0,0.65)] ring-1 ring-white/15`}
         >
-          {/* Glossy cover sheen */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/15" />
+          {coverImage ? (
+            <>
+              <Image
+                src={coverImage}
+                alt={title}
+                fill
+                unoptimized
+                className="object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-white/10" />
+            </>
+          ) : (
+            <>
+              {/* Glossy cover sheen */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/15" />
 
-          <div className="relative z-10 flex items-center justify-between">
-            <span className="rounded bg-[#F59E0B] px-1.5 py-0.5 font-mono text-[9px] font-extrabold text-[#0F172A] shadow-xs">
-              ED. 0{editionIndex + 1}
-            </span>
-            {isAvailable ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#10B981]/20 px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#34D399] ring-1 ring-[#10B981]/40">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
-                LIVE
-              </span>
-            ) : (
-              <Lock className="h-3.5 w-3.5 text-cyan-200/80" />
-            )}
-          </div>
+              <div className="relative z-10 flex items-center justify-between">
+                <span className="rounded bg-[#F59E0B] px-1.5 py-0.5 font-mono text-[9px] font-extrabold text-[#0F172A] shadow-xs">
+                  ED. 0{editionIndex + 1}
+                </span>
+                {isAvailable ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#10B981]/20 px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#34D399] ring-1 ring-[#10B981]/40">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                    LIVE
+                  </span>
+                ) : (
+                  <Lock className="h-3.5 w-3.5 text-cyan-200/80" />
+                )}
+              </div>
 
-          <div className="relative z-10 space-y-1.5">
-            <p className="font-mono text-[8px] font-semibold uppercase tracking-wider text-[#22D3EE]">
-              {seriesLabel}
-            </p>
-            <p className="line-clamp-4 text-xs font-extrabold leading-snug text-white drop-shadow-xs">
-              {title}
-            </p>
-          </div>
+              <div className="relative z-10 space-y-1.5">
+                <p className="font-mono text-[8px] font-semibold uppercase tracking-wider text-[#22D3EE]">
+                  {seriesLabel}
+                </p>
+                <p className="line-clamp-4 text-xs font-extrabold leading-snug text-white drop-shadow-xs">
+                  {title}
+                </p>
+              </div>
 
-          <div className="relative z-10 flex items-center justify-between border-t border-white/20 pt-2">
-            <span className="font-mono text-[9px] font-bold text-[#FDE047]">
-              &lt; Bug to Release /&gt;
-            </span>
-          </div>
+              <div className="relative z-10 flex items-center justify-between border-t border-white/20 pt-2">
+                <span className="font-mono text-[9px] font-bold text-[#FDE047]">
+                  &lt; Bug to Release /&gt;
+                </span>
+              </div>
+            </>
+          )}
         </div>
 
         {/* Realistic Stacked Page Thickness Edge */}

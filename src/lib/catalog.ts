@@ -94,6 +94,7 @@ interface SupabaseEbookRow {
   gumroad_url?: string | null;
   download_url?: string | null;
   pdf_name?: string | null;
+  cover_image?: string | null;
   sort_order?: number;
 }
 
@@ -118,6 +119,7 @@ function rowToEbook(r: SupabaseEbookRow): EbookItem & { pdfName?: string } {
     gumroadUrl: r.gumroad_url ?? undefined,
     downloadUrl: r.download_url ?? undefined,
     pdfName: r.pdf_name ?? undefined,
+    coverImage: r.cover_image ?? undefined,
   };
 }
 
@@ -166,6 +168,7 @@ export async function saveEbookAsync(
           gumroad_url: input.gumroadUrl ?? null,
           download_url: input.downloadUrl ?? null,
           pdf_name: input.pdfName ?? null,
+          cover_image: input.coverImage ?? null,
           sort_order: sortOrder,
           updated_at: new Date().toISOString(),
         },

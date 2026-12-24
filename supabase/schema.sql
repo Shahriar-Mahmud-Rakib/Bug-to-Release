@@ -68,6 +68,7 @@ create table if not exists public.ebooks (
   gumroad_url text,
   download_url text,
   pdf_name text,
+  cover_image text,
   sort_order integer not null default 0,
   updated_at timestamptz not null default now()
 );
@@ -98,11 +99,28 @@ create table if not exists public.coupons (
   discount_value integer not null check (discount_value > 0),
   max_uses integer,
   used_count integer not null default 0,
+  expires_at timestamptz,
   is_active boolean not null default true,
   created_at timestamptz not null default now()
 );
 
--- Safe column upgrades for existing ebook_orders tables
+create table if not exists public.sale_events (
+  id text primary key default 'active-sale',
+  is_active boolean not null default false,
+  title text not null default '7-Day Launch Super Sale',
+  banner_message text not null default '',
+  ends_at timestamptz not null default (now() + interval '7 days'),
+  event_price_bdt integer,
+  updated_at timestamptz not null default now()
+);
+
+-- Safe column upgrades for existing tables
+alter table public.ebooks
+  add column if not exists cover_image text;
+
+alter table public.coupons
+  add column if not exists expires_at timestamptz;
+
 alter table public.ebook_orders
   add column if not exists coupon_code text,
   add column if not exists discount_amount integer not null default 0;
@@ -132,6 +150,7 @@ alter table public.ebooks enable row level security;
 alter table public.free_resources enable row level security;
 alter table public.uploaded_files enable row level security;
 alter table public.coupons enable row level security;
+alter table public.sale_events enable row level security;
 
 -- Drop any legacy permissive policies
 drop policy if exists "Allow public insert on ebook_orders" on public.ebook_orders;
@@ -179,8 +198,20 @@ create policy "Anon select only on free_resources"
 create policy "Anon select only on uploaded_files"
   on public.uploaded_files for select to anon using (true);
 
+create policy "Anon select only on sale_events"
+  on public.sale_events for select to anon using (true);
+
 -- Note: public.coupons has RLS enabled with NO anon policies,
 -- so promo codes can ONLY be validated/modified server-side via service_role.
+
+-- 3b. SUPABASE STORAGE BUCKET FOR 3D BOOK COVERS
+insert into storage.buckets (id, name, public)
+values ('book-covers', 'book-covers', true)
+on conflict (id) do nothing;
+
+create policy "Public read access on book-covers"
+  on storage.objects for select to public
+  using (bucket_id = 'book-covers');
 
 -- 4. INITIAL SEED DATA (Safe idempotent inserts)
 insert into public.ebooks (

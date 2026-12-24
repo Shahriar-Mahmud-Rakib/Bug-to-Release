@@ -23,6 +23,7 @@ export interface EbookItem {
   chapters: BookChapter[];
   gumroadUrl?: string;
   downloadUrl?: string;
+  coverImage?: string;
 }
 
 export const SITE_CONFIG = {

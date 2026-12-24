@@ -23,6 +23,7 @@ import {
 import { BeforeAfterProof } from "@/components/BeforeAfterProof";
 import { EbookSeriesSection } from "@/components/EbookSeriesSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { FlashSaleBanner } from "@/components/FlashSaleBanner";
 import { FreeVaultForm } from "@/components/FreeVaultForm";
 import { ScrollToNewsletterButton } from "@/components/ScrollToNewsletterButton";
 import {
@@ -36,6 +37,7 @@ import {
   getAllEbooksAsync,
 } from "@/lib/catalog";
 import { getPaymentConfig, SITE_CONFIG } from "@/lib/config";
+import { getSaleEventAsync } from "@/lib/sale-events";
 
 const SQA_PILLARS = [
   {
@@ -69,6 +71,10 @@ export default function HomePage() {
 
   return (
     <div className="relative overflow-hidden bg-white">
+      <Suspense fallback={null}>
+        <DynamicFlashSaleBanner />
+      </Suspense>
+
       {/* HERO SECTION (Deep Navy / Slate Gradient + Electric Cyan & Amber Gold Accents) */}
       <section className="relative overflow-hidden border-b border-[#1E293B] bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A]">
         {/* Electric Cyan & Amber Gold decorative aura */}
@@ -527,6 +533,13 @@ export default function HomePage() {
       </section>
     </div>
   );
+}
+
+async function DynamicFlashSaleBanner() {
+  "use cache";
+  cacheLife("minutes");
+  const event = await getSaleEventAsync();
+  return <FlashSaleBanner event={event} />;
 }
 
 async function DynamicEbooksSection({

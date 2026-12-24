@@ -42,12 +42,14 @@ import type { BlogPostMeta } from "@/lib/blog";
 import type { EbookItem } from "@/lib/config";
 import type { FreeResourceItem } from "@/lib/catalog";
 import type { CouponItem } from "@/lib/coupons";
+import type { SaleEventConfig } from "@/lib/sale-events";
 import { AdminBlogManager } from "@/components/AdminBlogManager";
 import {
   AdminEbooksManager,
   AdminFreeResourcesManager,
 } from "@/components/AdminCatalogManager";
 import { AdminCouponsManager } from "@/components/AdminCouponsManager";
+import { AdminSaleEventManager } from "@/components/AdminSaleEventManager";
 
 type AdminSection =
   | "overview"
@@ -86,6 +88,7 @@ export default function AdminPage() {
   const [subscribers, setSubscribers] = useState<NewsletterSubscriber[]>([]);
   const [leads, setLeads] = useState<ResourceLead[]>([]);
   const [coupons, setCoupons] = useState<CouponItem[]>([]);
+  const [saleEvent, setSaleEvent] = useState<SaleEventConfig | null>(null);
   const [loadingData, setLoadingData] = useState(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [toast, setToast] = useState("");
@@ -93,11 +96,12 @@ export default function AdminPage() {
   const fetchAllData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [ordRes, ebRes, cpnRes, freeRes, blogRes, subRes, leadRes] =
+      const [ordRes, ebRes, cpnRes, saleRes, freeRes, blogRes, subRes, leadRes] =
         await Promise.all([
           fetch("/api/orders", { cache: "no-store" }),
           fetch("/api/ebooks", { cache: "no-store" }),
           fetch("/api/coupons", { cache: "no-store" }),
+          fetch("/api/sale-events", { cache: "no-store" }),
           fetch("/api/free-resources", { cache: "no-store" }),
           fetch("/api/blog", { cache: "no-store" }),
           fetch("/api/subscribers", { cache: "no-store" }),
@@ -116,6 +120,10 @@ export default function AdminPage() {
       if (cpnRes.ok) {
         const d = (await cpnRes.json()) as { coupons: CouponItem[] };
         setCoupons(d.coupons || []);
+      }
+      if (saleRes.ok) {
+        const d = (await saleRes.json()) as { saleEvent: SaleEventConfig };
+        setSaleEvent(d.saleEvent || null);
       }
       if (freeRes.ok) {
         const d = (await freeRes.json()) as { resources: FreeResourceItem[] };
@@ -548,7 +556,7 @@ Bug to Release`;
       count: orders.length,
     },
     { id: "ebooks", label: "Books & Pricing", icon: BookOpen, count: ebooks.length },
-    { id: "coupons", label: "Promo Codes", icon: Tag, count: coupons.length },
+    { id: "coupons", label: "Events & Coupons", icon: Tag, count: coupons.length },
     {
       id: "free-pdfs",
       label: "Free PDFs",
@@ -1314,16 +1322,28 @@ Bug to Release`;
             />
           )}
 
-          {/* PROMO CODES SECTION */}
+          {/* EVENTS & COUPONS SECTION */}
           {activeSection === "coupons" && (
-            <AdminCouponsManager
-              coupons={coupons}
-              onRefresh={fetchAllData}
-              onToast={(msg) => {
-                setToast(msg);
-                setTimeout(() => setToast(""), 4000);
-              }}
-            />
+            <div className="space-y-6">
+              {saleEvent && (
+                <AdminSaleEventManager
+                  saleEvent={saleEvent}
+                  onRefresh={fetchAllData}
+                  onToast={(msg) => {
+                    setToast(msg);
+                    setTimeout(() => setToast(""), 4000);
+                  }}
+                />
+              )}
+              <AdminCouponsManager
+                coupons={coupons}
+                onRefresh={fetchAllData}
+                onToast={(msg) => {
+                  setToast(msg);
+                  setTimeout(() => setToast(""), 4000);
+                }}
+              />
+            </div>
           )}
 
           {/* FREE PDFs SECTION */}

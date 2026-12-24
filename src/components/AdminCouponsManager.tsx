@@ -19,6 +19,7 @@ export function AdminCouponsManager({
   const [discountType, setDiscountType] = useState<DiscountType>("flat");
   const [discountValue, setDiscountValue] = useState("50");
   const [maxUses, setMaxUses] = useState("100");
+  const [expiresAt, setExpiresAt] = useState("");
   const [creating, setCreating] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState("");
@@ -37,6 +38,7 @@ export function AdminCouponsManager({
           discount_type: discountType,
           discount_value: Number(discountValue),
           max_uses: maxUses.trim() ? Number(maxUses) : null,
+          expires_at: expiresAt.trim() ? expiresAt : null,
         }),
       });
       const data = (await res.json()) as { error?: string };
@@ -102,7 +104,7 @@ export function AdminCouponsManager({
           </h3>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-5">
           <div>
             <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
               Promo Code
@@ -153,6 +155,17 @@ export function AdminCouponsManager({
               value={maxUses}
               onChange={(e) => setMaxUses(e.target.value)}
               placeholder="Unlimited"
+              className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
+              Expires At (Optional)
+            </label>
+            <input
+              type="date"
+              value={expiresAt}
+              onChange={(e) => setExpiresAt(e.target.value)}
               className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
             />
           </div>

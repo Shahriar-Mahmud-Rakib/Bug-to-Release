@@ -3,8 +3,10 @@ import { Suspense } from "react";
 import { cacheLife } from "next/cache";
 import { BookOpen, HelpCircle, ShieldCheck, Smartphone, Globe } from "lucide-react";
 import { EbookSeriesSection } from "@/components/EbookSeriesSection";
+import { FlashSaleBanner } from "@/components/FlashSaleBanner";
 import { getAllEbooksAsync } from "@/lib/catalog";
 import { getPaymentConfig } from "@/lib/config";
+import { getSaleEventAsync } from "@/lib/sale-events";
 
 export const metadata: Metadata = {
   title: "SQA E-Books & Playbooks",
@@ -35,7 +37,11 @@ export default function EbooksPage() {
   const payment = getPaymentConfig();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <>
+      <Suspense fallback={null}>
+        <DynamicEbooksFlashSaleBanner />
+      </Suspense>
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="max-w-3xl space-y-4">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-medium text-[#0369A1]">
@@ -105,7 +111,15 @@ export default function EbooksPage() {
         </div>
       </section>
     </div>
+    </>
   );
+}
+
+async function DynamicEbooksFlashSaleBanner() {
+  "use cache";
+  cacheLife("minutes");
+  const event = await getSaleEventAsync();
+  return <FlashSaleBanner event={event} />;
 }
 
 async function DynamicEbooksCatalog({

@@ -47,13 +47,16 @@ export function AdminEbooksManager({
   const [highlightsText, setHighlightsText] = useState("");
   const [downloadUrl, setDownloadUrl] = useState("");
   const [pdfName, setPdfName] = useState("");
+  const [coverImage, setCoverImage] = useState("");
 
   const [uploadingPdf, setUploadingPdf] = useState(false);
+  const [uploadingCover, setUploadingCover] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
   const pdfInputRef = useRef<HTMLInputElement>(null);
+  const coverInputRef = useRef<HTMLInputElement>(null);
 
   function resetForm() {
     setEditingId(null);
@@ -72,6 +75,7 @@ export function AdminEbooksManager({
     setHighlightsText("");
     setDownloadUrl("");
     setPdfName("");
+    setCoverImage("");
     setError("");
   }
 
@@ -94,6 +98,7 @@ export function AdminEbooksManager({
     setHighlightsText((book.highlights || []).join("\n"));
     setDownloadUrl(book.downloadUrl || "");
     setPdfName(book.pdfName || "");
+    setCoverImage(book.coverImage || "");
     setError("");
     setShowForm(true);
   }
@@ -124,6 +129,34 @@ export function AdminEbooksManager({
       setError("Network error uploading PDF.");
     } finally {
       setUploadingPdf(false);
+    }
+  }
+
+  async function handleCoverUpload(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setError("");
+    setUploadingCover(true);
+
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const data = (await res.json()) as {
+        file?: { url: string; fileName: string };
+        error?: string;
+      };
+      if (!res.ok || !data.file) {
+        setError(data.error || "Cover upload failed.");
+        return;
+      }
+      setCoverImage(data.file.url);
+      onToast(`Uploaded cover ${data.file.fileName}`);
+    } catch {
+      setError("Network error uploading cover.");
+    } finally {
+      setUploadingCover(false);
     }
   }
 
@@ -169,6 +202,7 @@ export function AdminEbooksManager({
           chapters: existingBook?.chapters || [],
           downloadUrl: downloadUrl || undefined,
           pdfName: pdfName || undefined,
+          coverImage: coverImage || undefined,
         }),
       });
 
@@ -406,6 +440,51 @@ export function AdminEbooksManager({
               onChange={(e) => setHighlightsText(e.target.value)}
               placeholder={"Feature 1\nFeature 2\nFeature 3"}
               className="w-full rounded-lg border border-[#CBD5E1] bg-white p-3 text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
+            />
+          </div>
+
+          {/* 3D Cover Image Upload */}
+          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold text-[#0F172A]">
+                  3D Book Cover Image (PNG / JPG / WebP)
+                </p>
+                <p className="text-[11px] text-[#64748B]">
+                  {coverImage
+                    ? `Cover set: ${coverImage}`
+                    : "Upload a cover image or paste a URL to render inside the 3D mockup."}
+                </p>
+              </div>
+              <div>
+                <input
+                  ref={coverInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  onChange={handleCoverUpload}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  disabled={uploadingCover}
+                  onClick={() => coverInputRef.current?.click()}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#FACC15] bg-[#FEFCE8] px-3 py-1.5 text-xs font-semibold text-[#713F12] hover:bg-[#FEF9C3]"
+                >
+                  {uploadingCover ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <FileUp className="h-3.5 w-3.5" />
+                  )}
+                  Upload Cover
+                </button>
+              </div>
+            </div>
+            <input
+              type="text"
+              value={coverImage}
+              onChange={(e) => setCoverImage(e.target.value)}
+              placeholder="https://... or /api/files/..."
+              className="mt-3 w-full rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 font-mono text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
             />
           </div>
 

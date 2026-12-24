@@ -85,6 +85,7 @@ export function EbookSeriesSection({
                 seriesLabel={book.seriesLabel}
                 isAvailable={isAvailable}
                 editionIndex={idx}
+                coverImage={book.coverImage}
               />
 
               {/* Sleek Book Status Strip */}

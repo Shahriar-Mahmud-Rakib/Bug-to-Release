@@ -10,7 +10,6 @@ import {
   Download,
   FileCheck2,
   Layers,
-  Mail,
   ShieldAlert,
   Smartphone,
   Sparkles,
@@ -18,6 +17,7 @@ import {
 } from "lucide-react";
 import { EbookSeriesSection } from "@/components/EbookSeriesSection";
 import { FreeVaultForm } from "@/components/FreeVaultForm";
+import { ScrollToNewsletterButton } from "@/components/ScrollToNewsletterButton";
 import { getAllPostsAsync } from "@/lib/blog";
 import {
   getActiveFreeResourceAsync,
@@ -386,13 +386,7 @@ export default function HomePage() {
               </p>
 
               <div className="flex flex-wrap gap-3 pt-2">
-                <Link
-                  href="/#free-vault"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#0369A1] hover:to-[#0284C7]"
-                >
-                  <Mail className="h-4 w-4" />
-                  Subscribe Newsletter
-                </Link>
+                <ScrollToNewsletterButton />
                 <Link
                   href="/ebooks"
                   className="inline-flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-5 py-2.5 text-sm font-semibold text-[#0F172A] shadow-xs transition hover:border-[#0284C7] hover:text-[#0284C7]"

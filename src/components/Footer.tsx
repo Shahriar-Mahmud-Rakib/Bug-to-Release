@@ -24,19 +24,24 @@ export function Footer() {
     setMessage("");
 
     try {
-      const res = await fetch("/api/subscribers", {
+      const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source: "footer" }),
+        body: JSON.stringify({ email: email.trim(), source: "footer" }),
       });
-      const data = (await res.json()) as { message?: string; error?: string };
+      let data: { message?: string; error?: string } = {};
+      try {
+        data = (await res.json()) as { message?: string; error?: string };
+      } catch {
+        data = {};
+      }
       if (!res.ok) {
         setStatus("error");
         setMessage(data.error || "Could not subscribe.");
         return;
       }
       setStatus("success");
-      setMessage(data.message || "Subscribed!");
+      setMessage(data.message || "Subscribed! Welcome to Bug to Release.");
       setEmail("");
     } catch {
       setStatus("error");
@@ -136,7 +141,7 @@ export function Footer() {
           </div>
 
           {/* Compact Newsletter Box */}
-          <div className="lg:col-span-5">
+          <div id="newsletter-form" className="lg:col-span-5 scroll-mt-24">
             <div className="rounded-xl border border-[#FACC15] bg-[#FEFCE8] p-4 shadow-md">
               <div className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
                 <Mail className="h-4 w-4 text-[#0284C7]" />
@@ -151,6 +156,7 @@ export function Footer() {
                 className="mt-3 flex flex-col gap-2 sm:flex-row"
               >
                 <input
+                  id="newsletter-email"
                   type="email"
                   required
                   value={email}

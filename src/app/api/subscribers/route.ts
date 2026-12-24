@@ -40,8 +40,8 @@ export async function POST(request: Request) {
         subscriber: result.subscriber,
         alreadyExists: result.alreadyExists,
         message: result.alreadyExists
-          ? "You're already subscribed to Bug to Release!"
-          : "Welcome aboard! You're subscribed to Bug to Release.",
+          ? "Subscribed! Welcome to Bug to Release."
+          : "Subscribed! Welcome to Bug to Release.",
       },
       { status: result.alreadyExists ? 200 : 201 }
     );

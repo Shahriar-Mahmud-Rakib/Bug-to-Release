@@ -265,7 +265,7 @@ export async function findOrderForTracking(
     if (isSixDigitCode) {
       query = query.eq("order_code", ref);
     } else {
-      query = query.eq("transaction_id", ref.toUpperCase());
+      query = query.eq("transaction_id", ref);
     }
 
     const { data, error } = await query
@@ -289,7 +289,7 @@ export async function findOrderForTracking(
     orders.find((o) => {
       if (o.email.toLowerCase() !== email) return false;
       if (isSixDigitCode) return o.order_code === ref;
-      return o.transaction_id.toUpperCase() === ref.toUpperCase();
+      return o.transaction_id === ref;
     }) ?? null
   );
 }

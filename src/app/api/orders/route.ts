@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     const whatsapp = (body.whatsapp ?? "").trim();
     const bookId = (body.bookId ?? "").trim();
     const paymentMethod = body.paymentMethod;
-    const transactionId = (body.transactionId ?? "").trim().toUpperCase();
+    const transactionId = (body.transactionId ?? "").trim();
 
     if (!name || !email || !whatsapp || !bookId || !transactionId) {
       return NextResponse.json(

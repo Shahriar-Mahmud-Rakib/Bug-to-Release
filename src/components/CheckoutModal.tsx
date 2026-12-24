@@ -293,7 +293,7 @@ export function CheckoutModal({
                 <p>
                   <strong className="text-[#0F172A]">Transaction ID:</strong>{" "}
                   <span className="font-mono font-semibold text-[#15803D]">
-                    {transactionId.toUpperCase()}
+                    {transactionId}
                   </span>{" "}
                   ({paymentMethod} • ৳{finalPayableBdt})
                 </p>
@@ -305,7 +305,7 @@ export function CheckoutModal({
                   href={`/track-order?email=${encodeURIComponent(
                     email.trim().toLowerCase()
                   )}&ref=${encodeURIComponent(
-                    createdOrderCode || transactionId.trim().toUpperCase()
+                    createdOrderCode || transactionId.trim()
                   )}`}
                   onClick={onClose}
                   className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:brightness-105"
@@ -579,7 +579,7 @@ export function CheckoutModal({
                     value={transactionId}
                     onChange={(e) => setTransactionId(e.target.value)}
                     placeholder="e.g., BKH9X4M2P1"
-                    className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-mono text-sm uppercase text-[#0F172A] placeholder-[#64748B] focus:border-[#06B6D4] focus:outline-none"
+                    className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-mono text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#06B6D4] focus:outline-none"
                   />
                 </div>
 

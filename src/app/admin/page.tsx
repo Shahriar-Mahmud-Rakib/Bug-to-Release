@@ -692,7 +692,7 @@ Bug to Release`;
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC]">
+    <div className="flex min-h-screen overflow-x-hidden bg-[#F8FAFC]">
       {/* Desktop Left Sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-[#E2E8F0] bg-white lg:block">
         <div className="sticky top-0 h-screen overflow-y-auto">
@@ -1187,7 +1187,109 @@ Bug to Release`;
                 />
               </div>
               <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xs">
-                <div className="overflow-x-auto">
+                {/* Mobile Card View */}
+                <div className="divide-y divide-[#E2E8F0] md:hidden">
+                  {filteredOrders.length === 0 ? (
+                    <p className="px-4 py-8 text-center text-sm text-[#64748B]">
+                      No matching orders found.
+                    </p>
+                  ) : (
+                    filteredOrders.map((order) => (
+                      <div key={order.id} className="space-y-3 p-4">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="font-semibold text-[#0F172A]">
+                              {order.name}
+                            </p>
+                            <p className="break-all text-xs text-[#334155]">
+                              {order.email}
+                            </p>
+                            <p className="font-mono text-xs text-[#64748B]">
+                              {order.whatsapp}
+                            </p>
+                          </div>
+                          <span
+                            className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold ${
+                              order.status === "verified"
+                                ? "bg-[#DCFCE7] text-[#15803D]"
+                                : order.status === "rejected"
+                                ? "bg-rose-50 text-rose-700"
+                                : "bg-[#FEF9C3] text-[#713F12]"
+                            }`}
+                          >
+                            {order.status}
+                          </span>
+                        </div>
+
+                        <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs space-y-1">
+                          <p className="font-semibold text-[#0F172A]">
+                            {order.book_title}
+                          </p>
+                          <div className="flex flex-wrap items-center gap-2 font-mono">
+                            {order.order_code && (
+                              <span className="font-bold text-[#0F172A]">
+                                #{order.order_code}
+                              </span>
+                            )}
+                            <span className="font-bold text-[#0284C7]">
+                              {order.transaction_id}
+                            </span>
+                            <span className="text-[#334155]">
+                              • {order.payment_method} (৳{order.amount_bdt})
+                            </span>
+                          </div>
+                          {order.coupon_code && (
+                            <span className="inline-block rounded bg-[#E0F2FE] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#0369A1]">
+                              {order.coupon_code} (-৳{order.discount_amount ?? 0})
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          <select
+                            aria-label={`Change status for ${order.transaction_id}`}
+                            value={order.status}
+                            disabled={updatingId === order.id}
+                            onChange={(e) =>
+                              handleStatusChange(
+                                order,
+                                e.target.value as OrderStatus,
+                                false
+                              )
+                            }
+                            className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 font-mono text-xs font-semibold text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
+                          >
+                            <option value="pending">Pending</option>
+                            <option value="verified">Verified</option>
+                            <option value="rejected">Rejected</option>
+                          </select>
+
+                          <button
+                            type="button"
+                            onClick={() => handleCopyDeliveryEmail(order)}
+                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#BAE6FD] bg-[#F0F9FF] px-3 py-1.5 text-xs font-semibold text-[#0369A1] transition hover:bg-[#E0F2FE]"
+                          >
+                            <Copy className="h-3.5 w-3.5" />
+                            Copy Delivery Email
+                          </button>
+
+                          <button
+                            type="button"
+                            disabled={updatingId === order.id}
+                            onClick={() => handleDeleteOrder(order)}
+                            title="Delete Order"
+                            className="inline-flex items-center justify-center rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600 transition hover:bg-rose-100 disabled:opacity-50"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                {/* Desktop Table View */}
+                <div className="hidden overflow-x-auto md:block">
                   <table className="w-full text-left text-sm">
                     <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] font-mono text-xs uppercase text-[#64748B]">
                       <tr>
@@ -1397,7 +1499,7 @@ Bug to Release`;
               </div>
 
               <div className="grid gap-6 lg:grid-cols-2">
-                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs">
+                <div className="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-6 shadow-xs">
                   <div className="flex items-center gap-2">
                     <Mail className="h-4 w-4 text-[#0284C7]" />
                     <h2 className="text-base font-bold text-[#0F172A]">
@@ -1413,17 +1515,17 @@ Bug to Release`;
                       filteredSubscribers.map((sub) => (
                         <div
                           key={sub.id}
-                          className="flex items-center justify-between py-3 text-sm"
+                          className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
                         >
-                          <div>
-                            <p className="font-medium text-[#0F172A]">
+                          <div className="min-w-0 flex-1">
+                            <p className="break-all font-medium text-[#0F172A]">
                               {sub.email}
                             </p>
                             <p className="font-mono text-xs text-[#64748B]">
                               Source: {sub.source}
                             </p>
                           </div>
-                          <div className="flex items-center gap-2.5">
+                          <div className="flex shrink-0 items-center gap-2.5">
                             <span className="font-mono text-xs text-[#64748B]">
                               {new Date(sub.created_at).toLocaleDateString()}
                             </span>
@@ -1443,7 +1545,7 @@ Bug to Release`;
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs">
+                <div className="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-6 shadow-xs">
                   <div className="flex items-center gap-2">
                     <Users className="h-4 w-4 text-[#15803D]" />
                     <h2 className="text-base font-bold text-[#0F172A]">
@@ -1459,14 +1561,14 @@ Bug to Release`;
                       filteredLeads.map((lead) => (
                         <div
                           key={lead.id}
-                          className="flex items-start justify-between gap-3 py-3 text-sm"
+                          className="flex flex-wrap items-start justify-between gap-2 py-3 text-sm"
                         >
-                          <div>
-                            <p className="font-medium text-[#0F172A]">
+                          <div className="min-w-0 flex-1">
+                            <p className="break-all font-medium text-[#0F172A]">
                               {lead.name ? `${lead.name} — ` : ""}
                               {lead.email}
                             </p>
-                            <p className="text-xs font-medium text-[#0284C7]">
+                            <p className="break-words text-xs font-medium text-[#0284C7]">
                               {lead.resource_name}
                             </p>
                           </div>

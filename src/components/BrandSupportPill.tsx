@@ -7,7 +7,7 @@ import {
   Mail,
   MessageSquareText,
   Sparkles,
-  X,
+  ArrowLeft,
   ArrowRight,
   Clock,
   Copy,
@@ -56,9 +56,10 @@ export function BrandSupportPill() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close support popover"
-              className="rounded-lg p-1 text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white"
             >
-              <X className="h-4 w-4" />
+              <ArrowLeft className="h-3 w-3" />
+              Back
             </button>
           </div>
 

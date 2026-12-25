@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
+  ArrowLeft,
   CheckCircle2,
   Clock,
   Download,
@@ -99,6 +101,16 @@ export function TrackOrderClient() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-8">
+      <div>
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#334155] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to Store
+        </Link>
+      </div>
+
       {/* Header */}
       <div className="text-center space-y-3">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-3.5 py-1 font-mono text-xs font-semibold text-[#0369A1]">

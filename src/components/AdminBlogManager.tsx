@@ -3,6 +3,7 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
 import {
+  ArrowLeft,
   Edit3,
   ExternalLink,
   FileText,
@@ -287,19 +288,39 @@ export function AdminBlogManager({
           onClick={(e) => e.stopPropagation()}
           className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-2xl space-y-4"
         >
-          <div className="flex items-center justify-between border-b border-[#BAE6FD] pb-3">
-            <h3 className="text-base font-bold text-[#0F172A]">
-              {editingSlug ? `Editing: ${editingSlug}` : "New Blog Article"}
-            </h3>
-            {editingSlug && (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#BAE6FD] pb-3">
+            <div className="flex items-center gap-2.5">
               <button
                 type="button"
-                onClick={startNewPost}
-                className="text-xs font-medium text-[#0284C7] hover:underline"
+                onClick={() => setShowForm(false)}
+                className="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-semibold text-[#334155] transition hover:border-[#0284C7] hover:text-[#0284C7]"
               >
-                Switch to New Post
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back
               </button>
-            )}
+              <h3 className="text-base font-bold text-[#0F172A]">
+                {editingSlug ? `Editing: ${editingSlug}` : "New Blog Article"}
+              </h3>
+            </div>
+            <div className="flex items-center gap-2">
+              {editingSlug && (
+                <button
+                  type="button"
+                  onClick={startNewPost}
+                  className="text-xs font-medium text-[#0284C7] hover:underline"
+                >
+                  Switch to New Post
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowForm(false)}
+                aria-label="Close editor"
+                className="rounded-lg p-1 text-[#64748B] hover:text-[#0F172A]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">

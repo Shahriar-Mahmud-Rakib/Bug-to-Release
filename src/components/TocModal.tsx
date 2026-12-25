@@ -1,6 +1,6 @@
 "use client";
 
-import { X, BookOpen, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, X, BookOpen, CheckCircle2 } from "lucide-react";
 import type { EbookItem } from "@/lib/config";
 
 interface TocModalProps {
@@ -24,16 +24,26 @@ export function TocModal({ book, onClose, onBuyClick }: TocModalProps) {
         className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close Table of Contents"
-          className="absolute right-4 top-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2 text-[#64748B] transition hover:text-[#0F172A]"
-        >
-          <X className="h-4 w-4" />
-        </button>
+        <div className="mb-4 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#334155] transition hover:border-[#0284C7] hover:text-[#0284C7]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close Table of Contents"
+            className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2 text-[#64748B] transition hover:text-[#0F172A]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
 
-        <div className="pr-10">
+        <div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-medium text-[#0369A1]">
             <BookOpen className="h-3.5 w-3.5" />
             Table of Contents

@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import {
+  ArrowLeft,
   Flame,
   Loader2,
   Plus,
@@ -448,6 +449,14 @@ export function AdminEventsAndCouponsManager({
           >
             <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
               <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCouponModalOpen(false)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-semibold text-[#334155] transition hover:border-[#0284C7] hover:text-[#0284C7]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Back
+                </button>
                 <Tag className="h-4 w-4 text-[#0284C7]" />
                 <h3 className="text-base font-bold text-[#0F172A]">
                   Add New Promo Code
@@ -574,6 +583,14 @@ export function AdminEventsAndCouponsManager({
           >
             <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
               <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setEventModalOpen(false)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-semibold text-[#334155] transition hover:border-[#0284C7] hover:text-[#0284C7]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Back
+                </button>
                 <Flame className="h-4 w-4 text-[#F59E0B]" />
                 <h3 className="text-base font-bold text-[#0F172A]">
                   Configure Flash Sale Event

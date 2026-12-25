@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import {
+  ArrowLeft,
   BookOpen,
   CheckCircle2,
   Edit3,
@@ -287,9 +288,29 @@ export function AdminEbooksManager({
           onClick={(e) => e.stopPropagation()}
           className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-2xl space-y-4"
         >
-          <h3 className="border-b border-[#BAE6FD] pb-3 text-base font-bold text-[#0F172A]">
-            {editingId ? `Editing E-Book: ${title}` : "Add New E-Book"}
-          </h3>
+          <div className="flex items-center justify-between gap-3 border-b border-[#BAE6FD] pb-3">
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setShowForm(false)}
+                className="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-semibold text-[#334155] transition hover:border-[#0284C7] hover:text-[#0284C7]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back
+              </button>
+              <h3 className="text-base font-bold text-[#0F172A]">
+                {editingId ? `Editing E-Book: ${title}` : "Add New E-Book"}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowForm(false)}
+              aria-label="Close modal"
+              className="rounded-lg p-1 text-[#64748B] hover:text-[#0F172A]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -815,9 +836,29 @@ export function AdminFreeResourcesManager({
           onClick={(e) => e.stopPropagation()}
           className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-2xl space-y-4"
         >
-          <h3 className="border-b border-[#FDE047] pb-3 text-base font-bold text-[#0F172A]">
-            {editingId ? `Editing: ${title}` : "Add / Upload Free Vault PDF"}
-          </h3>
+          <div className="flex items-center justify-between gap-3 border-b border-[#FDE047] pb-3">
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setShowForm(false)}
+                className="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-semibold text-[#334155] transition hover:border-[#0284C7] hover:text-[#0284C7]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back
+              </button>
+              <h3 className="text-base font-bold text-[#0F172A]">
+                {editingId ? `Editing: ${title}` : "Add / Upload Free Vault PDF"}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowForm(false)}
+              aria-label="Close modal"
+              className="rounded-lg p-1 text-[#64748B] hover:text-[#0F172A]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>

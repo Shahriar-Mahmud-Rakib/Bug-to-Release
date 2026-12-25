@@ -14,6 +14,7 @@ import {
   Sparkles,
   FileText,
   Tag,
+  ArrowLeft,
   ArrowRight,
 } from "lucide-react";
 import { EBOOKS, type EbookItem } from "@/lib/config";
@@ -224,14 +225,24 @@ export function CheckoutModal({
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close modal"
-          className="absolute right-4 top-4 z-10 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2 text-[#64748B] transition hover:border-[#0F172A] hover:text-[#0F172A]"
-        >
-          <X className="h-4 w-4" />
-        </button>
+        <div className="mb-4 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#334155] transition hover:border-[#0F172A] hover:text-[#0F172A]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2 text-[#64748B] transition hover:border-[#0F172A] hover:text-[#0F172A]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
 
         {successMsg ? (
           <div className="py-6 text-center space-y-4">

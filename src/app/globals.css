@@ -26,12 +26,14 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  overflow-x: hidden;
 }
 
 body {
   background-color: #ffffff;
   color: #334155;
   font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
 /* Subtle Sky Blue architectural grid for light theme */
@@ -67,6 +69,12 @@ body {
   color: #334155;
   line-height: 1.85;
   margin-bottom: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.mdx-content pre {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .mdx-content ul,

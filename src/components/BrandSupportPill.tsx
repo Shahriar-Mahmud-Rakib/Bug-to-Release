@@ -35,9 +35,9 @@ export function BrandSupportPill() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 z-40 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-3">
       {open && (
-        <div className="w-80 overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-2xl shadow-slate-900/20 sm:w-88">
+        <div className="w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-2xl shadow-slate-900/20">
           <div className="flex items-center justify-between bg-gradient-to-r from-[#0F172A] to-[#1E293B] px-4 py-3 text-white">
             <div className="flex items-center gap-2">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#06B6D4]/20 text-[#22D3EE]">

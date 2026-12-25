@@ -219,7 +219,7 @@ export function CheckoutModal({
       onClick={onClose}
     >
       <div
-        className={`relative max-h-[92vh] w-full overflow-y-auto rounded-3xl border border-[#CBD5E1] bg-white p-6 shadow-2xl sm:p-8 ${
+        className={`relative max-h-[92vh] w-full overflow-y-auto overflow-x-hidden rounded-3xl border border-[#CBD5E1] bg-white p-4 shadow-2xl sm:p-8 ${
           mode === "checkout" && !successMsg ? "max-w-4xl" : "max-w-lg"
         }`}
         onClick={(e) => e.stopPropagation()}
@@ -593,7 +593,7 @@ export function CheckoutModal({
 
             {/* RIGHT COLUMN: Sticky Order Summary */}
             <div className="lg:col-span-5">
-              <div className="sticky top-4 flex flex-col justify-between rounded-2xl border border-[#1E293B] bg-gradient-to-br from-[#0F172A] to-[#1E293B] p-6 text-white shadow-xl">
+              <div className="flex flex-col justify-between rounded-2xl border border-[#1E293B] bg-gradient-to-br from-[#0F172A] to-[#1E293B] p-5 sm:p-6 text-white shadow-xl lg:sticky lg:top-4">
                 <div>
                   <div className="flex items-center justify-between border-b border-white/10 pb-3">
                     <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#22D3EE]">

@@ -198,13 +198,13 @@ export function EbookSeriesSection({
                 <div className="mt-5 space-y-2.5">
                   {isAvailable ? (
                     <>
-                      <div className="grid grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         <button
                           type="button"
                           onClick={() =>
                             setModalState({ book, mode: "checkout" })
                           }
-                          className="flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-3 py-3 text-xs font-extrabold text-[#0F172A] shadow-md shadow-amber-500/20 transition hover:brightness-105 sm:text-sm"
+                          className="flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-3 py-3 text-sm font-extrabold text-[#0F172A] shadow-md shadow-amber-500/20 transition hover:brightness-105"
                         >
                           <Smartphone className="h-4 w-4 shrink-0" />
                           Buy Now — ৳{book.priceBdt}
@@ -212,7 +212,7 @@ export function EbookSeriesSection({
                         <button
                           type="button"
                           onClick={() => setTocBook(book)}
-                          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-3 text-xs font-bold text-[#0F172A] transition hover:border-[#06B6D4] hover:bg-[#E0F2FE]/50 hover:text-[#0369A1] sm:text-sm"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-3 text-sm font-bold text-[#0F172A] transition hover:border-[#06B6D4] hover:bg-[#E0F2FE]/50 hover:text-[#0369A1]"
                         >
                           <ListChecks className="h-4 w-4 text-[#0284C7]" />
                           Preview TOC

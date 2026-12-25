@@ -20,8 +20,8 @@ export function BeforeAfterProof() {
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {/* BEFORE */}
-          <div className="rounded-3xl border border-rose-200 bg-white p-6 sm:p-8 shadow-sm">
-            <div className="flex items-center justify-between border-b border-rose-100 pb-4">
+          <div className="min-w-0 rounded-3xl border border-rose-200 bg-white p-5 sm:p-8 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rose-100 pb-4">
               <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-rose-600">
                 <XCircle className="h-4 w-4" />
                 Before • Vague Ticket
@@ -48,8 +48,8 @@ export function BeforeAfterProof() {
           </div>
 
           {/* AFTER */}
-          <div className="rounded-3xl border border-[#FACC15] bg-[#FEFCE8] p-6 sm:p-8 shadow-md">
-            <div className="flex items-center justify-between border-b border-[#FDE047] pb-4">
+          <div className="min-w-0 rounded-3xl border border-[#FACC15] bg-[#FEFCE8] p-5 sm:p-8 shadow-md">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#FDE047] pb-4">
               <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#15803D]">
                 <CheckCircle2 className="h-4 w-4" />
                 After • Bug to Release Standard
@@ -64,7 +64,7 @@ export function BeforeAfterProof() {
                 [Checkout] POST /api/orders returns 400 when TrxID has leading
                 space
               </p>
-              <div className="rounded-lg bg-[#0F172A] p-3 text-[11px] text-slate-200">
+              <div className="overflow-x-auto rounded-lg bg-[#0F172A] p-3 text-[11px] text-slate-200">
                 <p className="text-sky-300">
                   POST /api/orders → 400 Bad Request (42ms)
                 </p>

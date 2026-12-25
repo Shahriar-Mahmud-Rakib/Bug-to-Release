@@ -124,28 +124,28 @@ export default function HomePage() {
               </div>
 
               {/* Quick Proof Strip */}
-              <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-6 sm:max-w-lg">
-                <div className="rounded-xl border border-white/10 bg-white/5 p-3 backdrop-blur-xs transition-all hover:-translate-y-0.5">
-                  <p className="font-mono text-xl font-extrabold text-white sm:text-2xl">
+              <div className="grid grid-cols-3 gap-2 border-t border-white/10 pt-6 sm:max-w-lg sm:gap-4">
+                <div className="rounded-xl border border-white/10 bg-white/5 p-2.5 sm:p-3 backdrop-blur-xs transition-all hover:-translate-y-0.5">
+                  <p className="font-mono text-base font-extrabold text-white sm:text-2xl">
                     {SITE_CONFIG.author.defectsIdentified}
                   </p>
-                  <p className="text-[11px] font-medium text-slate-300">
+                  <p className="text-[10px] font-medium text-slate-300 sm:text-[11px]">
                     Defects Identified
                   </p>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-white/5 p-3 backdrop-blur-xs transition-all hover:-translate-y-0.5">
-                  <p className="font-mono text-xl font-extrabold text-white sm:text-2xl">
+                <div className="rounded-xl border border-white/10 bg-white/5 p-2.5 sm:p-3 backdrop-blur-xs transition-all hover:-translate-y-0.5">
+                  <p className="font-mono text-base font-extrabold text-white sm:text-2xl">
                     {SITE_CONFIG.author.testCasesExecuted}
                   </p>
-                  <p className="text-[11px] font-medium text-slate-300">
+                  <p className="text-[10px] font-medium text-slate-300 sm:text-[11px]">
                     Test Cases Executed
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 p-3 backdrop-blur-xs transition-all hover:-translate-y-0.5">
-                  <p className="font-mono text-xl font-extrabold text-[#34D399] sm:text-2xl">
+                <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 p-2.5 sm:p-3 backdrop-blur-xs transition-all hover:-translate-y-0.5">
+                  <p className="font-mono text-base font-extrabold text-[#34D399] sm:text-2xl">
                     3-Book
                   </p>
-                  <p className="text-[11px] font-medium text-emerald-200">
+                  <p className="text-[10px] font-medium text-emerald-200 sm:text-[11px]">
                     Full-Stack SQA Series
                   </p>
                 </div>
@@ -426,7 +426,7 @@ export default function HomePage() {
         className="scroll-mt-20 border-t border-[#E2E8F0] bg-[#F8FAFC]"
       >
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <div className="grid items-center gap-10 rounded-3xl border border-[#BAE6FD] bg-gradient-to-br from-white via-[#F0F9FF]/40 to-[#FEFCE8]/40 p-8 sm:p-12 shadow-md lg:grid-cols-12">
+          <div className="grid items-center gap-8 rounded-3xl border border-[#BAE6FD] bg-gradient-to-br from-white via-[#F0F9FF]/40 to-[#FEFCE8]/40 p-5 sm:p-12 shadow-md lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4 flex flex-col items-center text-center lg:items-start lg:text-left">
               <div className="h-28 w-28 overflow-hidden rounded-3xl border-2 border-[#38BDF8] bg-white p-2 shadow-md">
                 <Image
@@ -496,7 +496,7 @@ export default function HomePage() {
 
       {/* FINAL CONVERSION CTA BANNER */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[#BAE6FD] bg-gradient-to-r from-[#0284C7] via-[#0369A1] to-[#0F172A] p-8 sm:p-12 shadow-xl">
+        <div className="relative overflow-hidden rounded-3xl border border-[#BAE6FD] bg-gradient-to-r from-[#0284C7] via-[#0369A1] to-[#0F172A] p-6 sm:p-12 shadow-xl">
           <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl space-y-3">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FDE047]/40 bg-[#FEF9C3]/15 px-3 py-1 font-mono text-xs font-semibold text-[#FEF08A]">
@@ -575,9 +575,9 @@ async function DynamicFreeVaultCard() {
   const resource = await getActiveFreeResourceAsync();
 
   return (
-    <div className="rounded-3xl border border-[#FACC15] bg-gradient-to-br from-[#FEFCE8] via-white to-[#FEF9C3]/60 p-8 sm:p-12 shadow-lg shadow-amber-500/10">
-      <div className="grid items-center gap-10 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-6">
+    <div className="rounded-3xl border border-[#FACC15] bg-gradient-to-br from-[#FEFCE8] via-white to-[#FEF9C3]/60 p-5 sm:p-12 shadow-lg shadow-amber-500/10">
+      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="min-w-0 space-y-4 lg:col-span-6">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-semibold text-[#15803D]">
               <Sparkles className="h-3.5 w-3.5" />
@@ -615,12 +615,12 @@ async function DynamicFreeVaultCard() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 space-y-8">
+        <div className="min-w-0 lg:col-span-6 space-y-8">
           <ChecklistTabletMockup
             fileName={resource.fileName}
             title={resource.title}
           />
-          <div className="rounded-2xl border border-[#FDE047] bg-white p-6 shadow-md">
+          <div className="rounded-2xl border border-[#FDE047] bg-white p-4 sm:p-6 shadow-md">
             <FreeVaultForm
               resourceTitle={resource.title}
               downloadPath={resource.downloadUrl}

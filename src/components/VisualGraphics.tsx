@@ -36,8 +36,8 @@ export function HeroPipelineIllustration() {
         </div>
 
         {/* Visual Pipeline Diagram */}
-        <div className="p-5 sm:p-6 space-y-5">
-          <div className="grid grid-cols-3 items-center gap-2 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+        <div className="p-4 sm:p-6 space-y-4 sm:space-y-5">
+          <div className="grid grid-cols-3 items-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 sm:p-3.5">
             <div className="flex flex-col items-center rounded-xl border border-[#FACC15] bg-[#FEFCE8] p-2.5 text-center">
               <Bug className="h-5 w-5 text-[#713F12]" />
               <span className="mt-1 font-mono text-[10px] font-bold text-[#713F12]">
@@ -59,7 +59,7 @@ export function HeroPipelineIllustration() {
           </div>
 
           {/* Live Test Assertion Mockup */}
-          <div className="rounded-2xl bg-[#0F172A] p-4 font-mono text-[11px] leading-relaxed text-slate-200 shadow-inner">
+          <div className="overflow-x-auto rounded-2xl bg-[#0F172A] p-3.5 sm:p-4 font-mono text-[11px] leading-relaxed text-slate-200 shadow-inner">
             <div className="flex items-center justify-between border-b border-slate-700/80 pb-2 text-[10px] text-slate-400">
               <span>Postman &amp; DevTools Suite</span>
               <span className="text-emerald-400">98ms • 200 OK</span>
@@ -216,7 +216,7 @@ export function ChecklistTabletMockup({
   title: string;
 }) {
   return (
-    <div className="relative mx-auto max-w-md pt-3 pb-7">
+    <div className="relative mx-auto max-w-md overflow-hidden px-3 pt-3 pb-7 sm:overflow-visible sm:px-0">
       <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-[#06B6D4]/25 via-[#F59E0B]/20 to-[#10B981]/25 blur-2xl" />
 
       {/* Fanned Back Page 2 (Right Tilt) */}

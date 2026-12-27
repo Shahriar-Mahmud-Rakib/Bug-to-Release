@@ -115,6 +115,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/practice"
+                  className="text-sky-50 transition hover:text-[#FEF08A]"
+                >
+                  Interactive QA Practice Lab
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/blog"
                   className="text-sky-50 transition hover:text-[#FEF08A]"
                 >

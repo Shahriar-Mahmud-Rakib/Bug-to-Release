@@ -9,6 +9,7 @@ import { Menu, X, BookOpen } from "lucide-react";
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "E-Books", href: "/ebooks" },
+  { label: "Practice Lab", href: "/practice" },
   { label: "Blog", href: "/blog" },
   { label: "Track Order", href: "/track-order" },
   { label: "Free Vault", href: "/#free-vault" },

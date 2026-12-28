@@ -262,7 +262,7 @@ export const EBOOKS: EbookItem[] = [
     pages: "630+ Total Pages",
     format: "All 3 E-Books + Templates + Lifetime Updates",
     highlights: [
-      "Instant access to Book 1 (Manual QA, API & DevTools)",
+      "Instant access to Book 1: The First Bug (Manual SQA Playbook)",
       "Automatic delivery of Book 2 (Performance & Security)",
       "Automatic delivery of Book 3 (Python, Playwright & AI QA)",
       "Includes all Notion QA trackers, Postman & k6 starter kits",
@@ -270,18 +270,30 @@ export const EBOOKS: EbookItem[] = [
     chapters: [
       {
         number: "01",
-        title: "Book 1: Practical Manual QA, API & DevTools Handbook",
-        topics: ["Delivered immediately upon verification"],
+        title: "Book 1: The First Bug: Manual SQA Playbook",
+        topics: [
+          "SQA Foundations, SDLC & STLC, Requirement Analysis & EP/BVA",
+          "Test Documentation, Bug Reporting, Web/DevTools & Mobile Testing",
+          "Job-Ready Practice, Jira, Postman API, SQL & IDOR Security",
+        ],
       },
       {
         number: "02",
         title: "Book 2: Performance & Security Testing for QA Engineers",
-        topics: ["Auto-delivered on Q2 release"],
+        topics: [
+          "Load Testing Fundamentals & JMeter",
+          "Modern Performance Testing with k6 & CI Thresholds",
+          "OWASP Top 10 Security Testing for QA",
+        ],
       },
       {
         number: "03",
         title: "Book 3: Modern Test Automation: Python, Playwright & AI QA",
-        topics: ["Auto-delivered on Q3 release"],
+        topics: [
+          "Python & Playwright POM Architecture",
+          "CI/CD Pipelines & Flake Elimination",
+          "AI-Powered QA Engineering",
+        ],
       },
     ],
   },

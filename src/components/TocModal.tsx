@@ -5,12 +5,20 @@ import type { EbookItem } from "@/lib/config";
 
 interface TocModalProps {
   book: EbookItem | null;
+  seriesBooks?: EbookItem[];
   onClose: () => void;
   onBuyClick?: (book: EbookItem) => void;
 }
 
-export function TocModal({ book, onClose, onBuyClick }: TocModalProps) {
+export function TocModal({
+  book,
+  seriesBooks = [],
+  onClose,
+  onBuyClick,
+}: TocModalProps) {
   if (!book) return null;
+
+  const isBundle = book.status === "bundle" && seriesBooks.length > 0;
 
   return (
     <div
@@ -57,33 +65,102 @@ export function TocModal({ book, onClose, onBuyClick }: TocModalProps) {
           <p className="mt-1 text-sm text-[#334155]">{book.subtitle}</p>
         </div>
 
-        <div className="mt-6 space-y-4">
-          {book.chapters.map((chapter) => (
-            <div
-              key={chapter.number}
-              className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#E0F2FE] font-mono text-xs font-bold text-[#0369A1]">
-                  {chapter.number}
-                </span>
-                <h4 className="font-semibold text-[#0F172A]">
-                  {chapter.title}
-                </h4>
-              </div>
-              <ul className="mt-3 space-y-1.5 pl-10">
-                {chapter.topics.map((topic) => (
-                  <li
-                    key={topic}
-                    className="flex items-start gap-2 text-sm text-[#334155]"
+        <div className="mt-6 space-y-5">
+          {isBundle ? (
+            seriesBooks.map((item, idx) => (
+              <div
+                key={item.id}
+                className="rounded-2xl border border-[#CBD5E1] bg-[#F8FAFC] p-4 sm:p-5 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0F2FE] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0369A1]">
+                    Book 0{idx + 1} • {item.seriesLabel}
+                  </span>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold ${
+                      item.status === "available"
+                        ? "bg-[#DCFCE7] text-[#15803D]"
+                        : "bg-[#FEF9C3] text-[#854D0E]"
+                    }`}
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" />
-                    <span>{topic}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                    {item.status === "available"
+                      ? "Available Now"
+                      : "Upcoming Release"}
+                  </span>
+                </div>
+
+                <div>
+                  <h4 className="text-base font-extrabold text-[#0F172A]">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                    {item.description}
+                  </p>
+                  {item.pages && (
+                    <p className="mt-1 font-mono text-[11px] font-semibold text-[#0284C7]">
+                      {item.format} • {item.pages}
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-2.5 pt-1">
+                  {item.chapters.map((chapter) => (
+                    <div
+                      key={`${item.id}-${chapter.number}`}
+                      className="rounded-xl border border-[#E2E8F0] bg-white p-3"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#E0F2FE] font-mono text-[11px] font-bold text-[#0369A1]">
+                          {chapter.number}
+                        </span>
+                        <h5 className="text-xs font-bold text-[#0F172A]">
+                          {chapter.title}
+                        </h5>
+                      </div>
+                      <ul className="mt-2 space-y-1 pl-8">
+                        {chapter.topics.map((topic) => (
+                          <li
+                            key={topic}
+                            className="flex items-start gap-1.5 text-xs text-[#334155]"
+                          >
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#15803D]" />
+                            <span>{topic}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))
+          ) : (
+            book.chapters.map((chapter) => (
+              <div
+                key={chapter.number}
+                className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#E0F2FE] font-mono text-xs font-bold text-[#0369A1]">
+                    {chapter.number}
+                  </span>
+                  <h4 className="font-semibold text-[#0F172A]">
+                    {chapter.title}
+                  </h4>
+                </div>
+                <ul className="mt-3 space-y-1.5 pl-10">
+                  {chapter.topics.map((topic) => (
+                    <li
+                      key={topic}
+                      className="flex items-start gap-2 text-sm text-[#334155]"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" />
+                      <span>{topic}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          )}
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-5">

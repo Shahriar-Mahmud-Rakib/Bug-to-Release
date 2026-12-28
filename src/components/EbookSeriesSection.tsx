@@ -341,6 +341,7 @@ export function EbookSeriesSection({
 
       <TocModal
         book={tocBook}
+        seriesBooks={ebooks.filter((b) => b.status !== "bundle")}
         onClose={() => setTocBook(null)}
         onBuyClick={(book) => setModalState({ book, mode: "checkout" })}
       />

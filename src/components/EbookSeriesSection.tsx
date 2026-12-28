@@ -99,7 +99,7 @@ export function EbookSeriesSection({
               )}
 
               {/* Uniform Top Cover Showcase (h-52 / 208px) */}
-              <div className="relative flex h-52 items-center justify-center overflow-hidden bg-gradient-to-br from-[#0B1120] via-[#0F172A] to-[#1E293B] p-4">
+              <div className="relative flex h-52 items-center justify-center overflow-hidden bg-gradient-to-br from-[#0B1120] via-[#0F172A] to-[#1E293B] p-2">
                 <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[#06B6D4]/20 blur-2xl" />
                 <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-[#F59E0B]/15 blur-2xl" />
 
@@ -107,15 +107,15 @@ export function EbookSeriesSection({
                   <Image
                     src={book.coverImage}
                     alt={book.title}
-                    width={320}
-                    height={420}
+                    width={360}
+                    height={460}
                     priority={idx === 0}
                     unoptimized={!book.coverImage.startsWith("/")}
-                    className="relative z-10 h-44 w-auto rounded-lg object-contain shadow-xl transition-transform duration-300 group-hover:scale-[1.04]"
+                    className="relative z-10 h-48 w-auto rounded-lg object-contain shadow-2xl transition-transform duration-300 group-hover:scale-[1.04]"
                   />
                 ) : (
                   <div
-                    className={`relative z-10 flex h-40 w-28 flex-col justify-between rounded-r-xl rounded-l-sm border-l-4 bg-gradient-to-br p-3 text-white shadow-2xl transition-transform duration-300 group-hover:scale-[1.04] ${
+                    className={`relative z-10 flex h-44 w-32 flex-col justify-between rounded-r-xl rounded-l-sm border-l-4 bg-gradient-to-br p-3.5 text-white shadow-2xl transition-transform duration-300 group-hover:scale-[1.04] ${
                       UPCOMING_COVER_STYLES[
                         Math.max(0, idx - 1) % UPCOMING_COVER_STYLES.length
                       ]

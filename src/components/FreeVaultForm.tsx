@@ -9,12 +9,14 @@ interface FreeVaultFormProps {
   resourceTitle?: string;
   downloadPath?: string;
   fileName?: string;
+  onUnlocked?: () => void;
 }
 
 export function FreeVaultForm({
   resourceTitle = SITE_CONFIG.leadMagnet.title,
   downloadPath = SITE_CONFIG.leadMagnet.downloadPath,
   fileName = "Mobile_App_Testing_Checklist.pdf",
+  onUnlocked,
 }: FreeVaultFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -57,6 +59,7 @@ export function FreeVaultForm({
       }
       setStatus("success");
       setDownloadUrl(data.downloadUrl || downloadPath);
+      onUnlocked?.();
     } catch {
       setStatus("error");
       setError("Network error. Please try again.");

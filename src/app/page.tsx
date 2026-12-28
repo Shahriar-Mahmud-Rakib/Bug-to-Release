@@ -24,16 +24,15 @@ import { BeforeAfterProof } from "@/components/BeforeAfterProof";
 import { EbookSeriesSection } from "@/components/EbookSeriesSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FlashSaleBanner } from "@/components/FlashSaleBanner";
-import { FreeVaultForm } from "@/components/FreeVaultForm";
+import { FreeVaultSection } from "@/components/FreeVaultSection";
 import { ScrollToNewsletterButton } from "@/components/ScrollToNewsletterButton";
 import {
   BlogCategoryCover,
-  ChecklistTabletMockup,
   HeroPipelineIllustration,
 } from "@/components/VisualGraphics";
 import { getAllPostsAsync } from "@/lib/blog";
 import {
-  getActiveFreeResourceAsync,
+  getAllFreeResourcesAsync,
   getPublicEbooksAsync,
 } from "@/lib/catalog";
 import { getPaymentConfig, SITE_CONFIG } from "@/lib/config";
@@ -572,65 +571,12 @@ async function DynamicEbooksSection({
 async function DynamicFreeVaultCard() {
   "use cache";
   cacheLife("minutes");
-  const resource = await getActiveFreeResourceAsync();
+  const allResources = await getAllFreeResourcesAsync();
+  const activeResources = allResources.filter((r) => r.isActive);
+  const resources =
+    activeResources.length > 0 ? activeResources : allResources.slice(0, 1);
 
-  return (
-    <div className="rounded-3xl border border-[#FACC15] bg-gradient-to-br from-[#FEFCE8] via-white to-[#FEF9C3]/60 p-5 sm:p-12 shadow-lg shadow-amber-500/10">
-      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-        <div className="min-w-0 space-y-4 lg:col-span-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-semibold text-[#15803D]">
-              <Sparkles className="h-3.5 w-3.5" />
-              Free QA Vault
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-semibold text-[#0369A1]">
-              {resource.fileName}
-            </span>
-          </div>
-          <h2 className="text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
-            {resource.title}
-          </h2>
-          <p className="text-sm leading-relaxed text-[#334155] sm:text-base">
-            {resource.subtitle}
-          </p>
-
-          {/* Mini visual preview strip */}
-          <div className="grid gap-2 rounded-2xl border border-[#FDE047] bg-white/90 p-4 text-xs font-medium text-[#0F172A] sm:grid-cols-2">
-            <span className="inline-flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15803D]" />
-              Android &amp; iOS Edge Cases
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15803D]" />
-              Offline &amp; Network Switching
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0284C7]" />
-              Call / Notification Interrupts
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <FileCheck2 className="h-4 w-4 shrink-0 text-[#0284C7]" />
-              Play Store &amp; App Store Sign-Off
-            </span>
-          </div>
-        </div>
-
-        <div className="min-w-0 lg:col-span-6 space-y-8">
-          <ChecklistTabletMockup
-            fileName={resource.fileName}
-            title={resource.title}
-          />
-          <div className="rounded-2xl border border-[#FDE047] bg-white p-4 sm:p-6 shadow-md">
-            <FreeVaultForm
-              resourceTitle={resource.title}
-              downloadPath={resource.downloadUrl}
-              fileName={resource.fileName}
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+  return <FreeVaultSection resources={resources} />;
 }
 
 async function LatestBlogGrid() {

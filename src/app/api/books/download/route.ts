@@ -28,20 +28,51 @@ function getSupabaseAdmin() {
 
 async function fetchPdfBuffer(
   storagePath: string | undefined,
-  downloadUrl: string | undefined
+  downloadUrl: string | undefined,
+  bookId: string
 ): Promise<ArrayBuffer | null> {
-  if (storagePath) {
-    const supabaseAdmin = getSupabaseAdmin();
-    if (!supabaseAdmin) {
-      throw new Error("SUPABASE_SERVICE_ROLE_KEY is required for private-books download.");
-    }
+  const supabaseAdmin = getSupabaseAdmin();
+  const candidatePath =
+    storagePath ||
+    (bookId === "book-1" ? "The First Bug - Manual SQA Book 1.pdf" : undefined);
+
+  if (candidatePath && supabaseAdmin) {
     const { data, error } = await supabaseAdmin.storage
       .from("private-books")
-      .download(storagePath);
-    if (error || !data) {
-      throw new Error(error?.message || "Failed to download PDF from private-books.");
+      .download(candidatePath);
+    if (!error && data) {
+      return await data.arrayBuffer();
     }
-    return await data.arrayBuffer();
+
+    // If hardcoded fallback name didn't match, list bucket and pick first PDF for book-1
+    if (!storagePath && bookId === "book-1") {
+      const { data: files } = await supabaseAdmin.storage
+        .from("private-books")
+        .list("", { limit: 20 });
+      const firstPdf = files?.find((f) =>
+        f.name.toLowerCase().endsWith(".pdf")
+      );
+      if (firstPdf) {
+        const { data: listedData, error: listedErr } = await supabaseAdmin.storage
+          .from("private-books")
+          .download(firstPdf.name);
+        if (!listedErr && listedData) {
+          return await listedData.arrayBuffer();
+        }
+      }
+    }
+
+    if (storagePath) {
+      throw new Error(
+        error?.message || "Failed to download PDF from private-books."
+      );
+    }
+  }
+
+  if (storagePath && !supabaseAdmin) {
+    throw new Error(
+      "SUPABASE_SERVICE_ROLE_KEY is required for private-books download."
+    );
   }
 
   if (downloadUrl && downloadUrl.startsWith("/api/files/")) {
@@ -155,7 +186,8 @@ export async function GET(request: Request) {
 
     const pdfBuffer = await fetchPdfBuffer(
       matchedBook.storagePath,
-      matchedBook.downloadUrl
+      matchedBook.downloadUrl,
+      matchedBook.id
     );
     if (!pdfBuffer) {
       return NextResponse.json(

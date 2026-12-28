@@ -1,0 +1,88 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Award, ArrowRight } from "lucide-react";
+import {
+  getPracticeProgress,
+  PRACTICE_TOTALS,
+  type PracticeProgressSummary,
+} from "@/lib/practice-progress";
+
+export function PracticeProgressBar() {
+  const [progress, setProgress] = useState<PracticeProgressSummary>({
+    shopkoriDone: 0,
+    drillsDone: 0,
+    apiDone: 0,
+    sqlDone: 0,
+    overallPercent: 0,
+  });
+
+  useEffect(() => {
+    setProgress(getPracticeProgress());
+  }, []);
+
+  return (
+    <div className="rounded-3xl border border-[#06B6D4]/40 bg-white/10 p-5 sm:p-6 text-white backdrop-blur-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#22D3EE]">
+            Your Overall Lab Progress
+          </span>
+          <h2 className="mt-0.5 text-lg font-extrabold text-white">
+            {progress.overallPercent}% Complete
+            {progress.overallPercent >= 80
+              ? " — Certificate Unlocked!"
+              : " (Reach 80% or verify Book 01 to earn certificate)"}
+          </h2>
+        </div>
+
+        <Link
+          href="/practice/certificate"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-2 text-xs font-extrabold text-[#0F172A] shadow-md transition hover:brightness-105"
+        >
+          <Award className="h-4 w-4" />
+          Certificate
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      </div>
+
+      {/* Progress Bar */}
+      <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-white/15">
+        <div
+          className="h-full rounded-full bg-gradient-to-r from-[#06B6D4] via-[#22D3EE] to-[#10B981] transition-all duration-500"
+          style={{ width: `${progress.overallPercent}%` }}
+        />
+      </div>
+
+      {/* 4 Breakdown Pills */}
+      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 text-xs">
+        <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+          <p className="text-[10px] text-slate-300">ShopKori Bugs</p>
+          <p className="font-mono font-bold text-white">
+            {progress.shopkoriDone}/{PRACTICE_TOTALS.shopkori}
+          </p>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+          <p className="text-[10px] text-slate-300">EP/BVA &amp; HTTP</p>
+          <p className="font-mono font-bold text-white">
+            {progress.drillsDone}/{PRACTICE_TOTALS.drills}
+          </p>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+          <p className="text-[10px] text-slate-300">API Playground</p>
+          <p className="font-mono font-bold text-white">
+            {progress.apiDone}/{PRACTICE_TOTALS.api}
+          </p>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+          <p className="text-[10px] text-slate-300">SQLite Lab</p>
+          <p className="font-mono font-bold text-white">
+            {progress.sqlDone}/{PRACTICE_TOTALS.sql}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+

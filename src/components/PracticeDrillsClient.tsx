@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { PRACTICE_STORAGE_KEYS } from "@/lib/practice-progress";
 import {
   ArrowLeft,
   Check,
@@ -202,6 +203,27 @@ export function PracticeDrillsClient() {
   const [bvaAnswers, setBvaAnswers] = useState<Record<string, number>>({});
   const [httpAnswers, setHttpAnswers] = useState<Record<string, string>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const solvedIds: string[] = [];
+    for (const q of BVA_QUESTIONS) {
+      const idx = bvaAnswers[q.id];
+      if (idx !== undefined && q.options[idx]?.correct) solvedIds.push(q.id);
+    }
+    for (const q of HTTP_QUESTIONS) {
+      if (httpAnswers[q.id] === q.correctCode) solvedIds.push(q.id);
+    }
+    if (solvedIds.length > 0) {
+      try {
+        const existingRaw = localStorage.getItem(PRACTICE_STORAGE_KEYS.drills);
+        const existing = existingRaw ? (JSON.parse(existingRaw) as string[]) : [];
+        const merged = Array.from(new Set([...(Array.isArray(existing) ? existing : []), ...solvedIds]));
+        localStorage.setItem(PRACTICE_STORAGE_KEYS.drills, JSON.stringify(merged));
+      } catch {
+        // ignore
+      }
+    }
+  }, [bvaAnswers, httpAnswers]);
 
   const bvaScore = BVA_QUESTIONS.reduce((acc, q) => {
     const idx = bvaAnswers[q.id];

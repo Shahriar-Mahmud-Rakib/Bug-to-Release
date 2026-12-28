@@ -2,14 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   Bot,
   Bug,
   CheckCircle2,
   Code2,
+  Database,
   FlaskConical,
+  Send,
   Sparkles,
   Terminal,
 } from "lucide-react";
+import { PracticeProgressBar } from "@/components/PracticeProgressBar";
 
 export const metadata: Metadata = {
   title: "Interactive QA Practice Lab",
@@ -63,6 +67,51 @@ const MODULES = [
     icon: Bot,
     accent: "from-[#F59E0B] to-[#FBBF24] text-[#0F172A]",
   },
+  {
+    href: "/practice/api-sandbox",
+    badge: "0 AI Tokens • Postman Style",
+    badgeTone: "border-[#BAE6FD] bg-[#E0F2FE] text-[#0369A1]",
+    title: "ShopKori Live API Playground",
+    desc: "Test GET /api/products, POST /api/login (JWT), POST /api/cart (BVA 422), Coupons & IDOR 403 in a Postman-style tester.",
+    highlights: [
+      "Method, Endpoint, Bearer Token & JSON Body",
+      "Real HTTP status codes + latency (ms)",
+      "6-step API Challenge Checklist",
+    ],
+    cta: "Launch API Playground",
+    icon: Send,
+    accent: "from-[#0369A1] to-[#06B6D4] text-white",
+  },
+  {
+    href: "/practice/sql-lab",
+    badge: "0 AI Tokens • SQLite WASM",
+    badgeTone: "border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]",
+    title: "In-Browser SQLite QA Lab",
+    desc: "Run real SQL queries (SELECT, JOIN, LEFT JOIN, GROUP BY HAVING) against the pre-seeded ShopKori database inside your browser.",
+    highlights: [
+      "Pre-seeded users & orders tables",
+      "6 graded SQL challenges (Ch. 26)",
+      "Automatic result verification + Reset DB",
+    ],
+    cta: "Open SQLite Lab",
+    icon: Database,
+    accent: "from-[#0F766E] to-[#10B981] text-white",
+  },
+  {
+    href: "/practice/certificate",
+    badge: "Shareable Proof",
+    badgeTone: "border-[#FACC15] bg-[#FEFCE8] text-[#713F12]",
+    title: "QA Practice Certificate",
+    desc: "Reach 80% lab completion (or verify your Book 01 order) to generate your printable certificate with a verification code.",
+    highlights: [
+      "Deterministic verification ID (BTR-QA-XXXX)",
+      "Print / Save as crisp PDF",
+      "1-click Share on LinkedIn",
+    ],
+    cta: "View Certificate",
+    icon: Award,
+    accent: "from-[#0F172A] to-[#0284C7] text-white",
+  },
 ];
 
 export default function PracticeLabPage() {
@@ -82,15 +131,21 @@ export default function PracticeLabPage() {
           <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
             Built alongside{" "}
             <strong className="text-white">
-              Book 01: Practical Manual QA, API &amp; DevTools Handbook
+              The First Bug: Manual SQA Playbook
             </strong>
             . Hunt deliberate bugs in ShopKori, sharpen your BVA &amp; HTTP
-            status skills, export real QA templates, and get AI rubric feedback.
+            status skills, test APIs, run SQL queries, and earn your
+            certificate.
           </p>
         </div>
 
-        {/* 3 Module Cards */}
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        {/* Master Progress Bar */}
+        <div className="mt-8">
+          <PracticeProgressBar />
+        </div>
+
+        {/* 6 Module Cards */}
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {MODULES.map((mod) => {
             const Icon = mod.icon;
             return (

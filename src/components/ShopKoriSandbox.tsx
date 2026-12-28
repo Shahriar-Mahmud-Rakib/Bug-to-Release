@@ -269,6 +269,28 @@ export function ShopKoriSandbox() {
               </span>
             </div>
 
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3.5 py-2 text-xs text-[#0369A1]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="font-bold">Valid Demo Credentials:</span>
+                <span className="font-mono">
+                  Email: <strong className="text-[#0F172A]">qa@shopkori.demo</strong>
+                </span>
+                <span className="font-mono">
+                  Password: <strong className="text-[#0F172A]">ShopKori@123</strong>
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setLoginEmail("qa@shopkori.demo");
+                  setLoginPass("ShopKori@123");
+                }}
+                className="rounded-lg border border-[#38BDF8] bg-white px-2.5 py-1 font-mono text-[11px] font-bold text-[#0284C7] transition hover:bg-[#E0F2FE]"
+              >
+                Fill Valid
+              </button>
+            </div>
+
             <form
               onSubmit={handleSandboxLogin}
               className="grid gap-3 sm:grid-cols-3"
@@ -284,7 +306,7 @@ export function ShopKoriSandbox() {
                 type="password"
                 value={loginPass}
                 onChange={(e) => setLoginPass(e.target.value)}
-                placeholder="Enter wrong password"
+                placeholder="Password (or wrong pass to test lock)"
                 aria-label="Demo login password"
                 className="rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs text-[#0F172A]"
               />

@@ -54,8 +54,7 @@ export async function POST(request: Request) {
       const matchedBook = books.find((b) =>
         order.book_slug ? b.slug === order.book_slug : b.id === order.book_id
       );
-      downloadUrl =
-        matchedBook?.downloadUrl || "/downloads/mobile-app-testing-checklist.pdf";
+      downloadUrl = matchedBook?.downloadUrl || null;
     }
 
     return NextResponse.json({

@@ -34,7 +34,7 @@ import {
 import { getAllPostsAsync } from "@/lib/blog";
 import {
   getActiveFreeResourceAsync,
-  getAllEbooksAsync,
+  getPublicEbooksAsync,
 } from "@/lib/catalog";
 import { getPaymentConfig, SITE_CONFIG } from "@/lib/config";
 import { getSaleEventAsync } from "@/lib/sale-events";
@@ -555,7 +555,7 @@ async function DynamicEbooksSection({
 }) {
   "use cache";
   cacheLife("minutes");
-  const ebooks = await getAllEbooksAsync();
+  const ebooks = await getPublicEbooksAsync();
 
   return (
     <EbookSeriesSection

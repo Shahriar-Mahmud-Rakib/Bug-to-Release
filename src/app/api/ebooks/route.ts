@@ -16,8 +16,15 @@ function toSlug(value: string): string {
 
 export async function GET() {
   try {
+    const authed = await isAdminAuthenticated();
     const ebooks = await getAllEbooksAsync();
-    return NextResponse.json({ ebooks });
+    if (authed) {
+      return NextResponse.json({ ebooks });
+    }
+    const publicEbooks = ebooks.map(
+      ({ downloadUrl: _d, pdfName: _p, ...rest }) => rest
+    );
+    return NextResponse.json({ ebooks: publicEbooks });
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Failed to load ebooks" },

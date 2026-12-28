@@ -38,9 +38,7 @@ export async function PATCH(
           ? b.slug === updated.book_slug
           : b.id === updated.book_id
       );
-      const downloadUrl =
-        matchedBook?.downloadUrl ||
-        "/downloads/mobile-app-testing-checklist.pdf";
+      const downloadUrl = matchedBook?.downloadUrl || "/track-order";
 
       await sendPaymentVerifiedEmail({
         to: updated.email,

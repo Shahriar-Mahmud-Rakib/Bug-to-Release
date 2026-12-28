@@ -4,7 +4,7 @@ import { cacheLife } from "next/cache";
 import { BookOpen, HelpCircle, ShieldCheck, Smartphone, Globe } from "lucide-react";
 import { EbookSeriesSection } from "@/components/EbookSeriesSection";
 import { FlashSaleBanner } from "@/components/FlashSaleBanner";
-import { getAllEbooksAsync } from "@/lib/catalog";
+import { getPublicEbooksAsync } from "@/lib/catalog";
 import { getPaymentConfig } from "@/lib/config";
 import { getSaleEventAsync } from "@/lib/sale-events";
 
@@ -135,7 +135,7 @@ async function DynamicEbooksCatalog({
 }) {
   "use cache";
   cacheLife("minutes");
-  const ebooks = await getAllEbooksAsync();
+  const ebooks = await getPublicEbooksAsync();
   const book1 = ebooks[0];
 
   return (

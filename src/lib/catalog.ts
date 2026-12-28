@@ -93,6 +93,8 @@ interface SupabaseEbookRow {
   chapters: EbookItem["chapters"];
   gumroad_url?: string | null;
   download_url?: string | null;
+  drive_url?: string | null;
+  pdf_url?: string | null;
   pdf_name?: string | null;
   cover_image?: string | null;
   sort_order?: number;
@@ -117,7 +119,7 @@ function rowToEbook(r: SupabaseEbookRow): EbookItem & { pdfName?: string } {
     highlights: Array.isArray(r.highlights) ? r.highlights : [],
     chapters: Array.isArray(r.chapters) ? r.chapters : [],
     gumroadUrl: r.gumroad_url ?? undefined,
-    downloadUrl: r.download_url ?? undefined,
+    downloadUrl: r.download_url ?? r.drive_url ?? r.pdf_url ?? undefined,
     pdfName: r.pdf_name ?? undefined,
     coverImage: r.cover_image ?? undefined,
   };
@@ -137,6 +139,14 @@ export async function getAllEbooksAsync(): Promise<
     }
   }
   return ensureLocalJson<EbookItem & { pdfName?: string }>(EBOOKS_FILE, EBOOKS);
+}
+
+/**
+ * Public-safe ebook catalog without private paid PDF/Drive download URLs.
+ */
+export async function getPublicEbooksAsync(): Promise<EbookItem[]> {
+  const ebooks = await getAllEbooksAsync();
+  return ebooks.map(({ downloadUrl: _d, pdfName: _p, ...rest }) => rest);
 }
 
 export async function saveEbookAsync(

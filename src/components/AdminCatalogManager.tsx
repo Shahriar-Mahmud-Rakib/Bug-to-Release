@@ -942,7 +942,7 @@ export function AdminFreeResourcesManager({
               required
               value={downloadUrl}
               onChange={(e) => setDownloadUrl(e.target.value)}
-              placeholder="/api/files/... or /downloads/mobile-app-testing-checklist.pdf"
+              placeholder="/api/files/... or /free/mobile-app-testing-checklist.pdf"
               className="mt-3 w-full rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 font-mono text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
             />
           </div>

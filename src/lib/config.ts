@@ -43,7 +43,7 @@ export const SITE_CONFIG = {
     title: "Mobile App Testing Checklist (PDF)",
     subtitle:
       "The exact pre-release mobile QA checklist for Android & iOS — covering UI/UX, Network & Offline states, Interruptions (calls/notifications), Permissions, Performance, and Store Readiness.",
-    downloadPath: "/downloads/mobile-app-testing-checklist.pdf",
+    downloadPath: "/free/mobile-app-testing-checklist.pdf",
   },
 };
 
@@ -144,7 +144,6 @@ export const EBOOKS: EbookItem[] = [
       },
     ],
     coverImage: "/covers/the-first-bug-cover.png",
-    downloadUrl: "/downloads/the-first-bug-manual-sqa-playbook.pdf",
   },
   {
     id: "book-2",

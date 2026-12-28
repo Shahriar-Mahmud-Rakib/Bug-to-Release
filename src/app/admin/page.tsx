@@ -221,8 +221,7 @@ export default function AdminPage() {
 
   async function handleCopyDeliveryEmail(order: EbookOrder) {
     const matchedBook = ebooks.find((b) => b.id === order.book_id);
-    const rawLink =
-      matchedBook?.downloadUrl || "/downloads/mobile-app-testing-checklist.pdf";
+    const rawLink = matchedBook?.downloadUrl || "/track-order";
     const fullLink = rawLink.startsWith("http")
       ? rawLink
       : `${window.location.origin}${rawLink}`;
@@ -318,9 +317,7 @@ Bug to Release`;
 
         if (openMailto && status === "verified") {
           const matchedBook = ebooks.find((b) => b.id === order.book_id);
-          const linkPath =
-            matchedBook?.downloadUrl ||
-            "/downloads/mobile-app-testing-checklist.pdf";
+          const linkPath = matchedBook?.downloadUrl || "/track-order";
           const subject = encodeURIComponent(
             `[Bug to Release] Your E-Book Download Link — ${order.book_title}`
           );

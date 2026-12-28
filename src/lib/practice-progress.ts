@@ -3,6 +3,8 @@ export const PRACTICE_STORAGE_KEYS = {
   drills: "bugtorelease_drills_progress_v1",
   api: "bugtorelease_api_challenges_v1",
   sql: "bugtorelease_sql_challenges_v1",
+  python: "bugtorelease_python_challenges_v1",
+  github: "bugtorelease_github_verified_v1",
 } as const;
 
 export const PRACTICE_TOTALS = {
@@ -10,6 +12,7 @@ export const PRACTICE_TOTALS = {
   drills: 14, // 4 BVA + 10 HTTP
   api: 6,
   sql: 6,
+  python: 5,
 } as const;
 
 export interface PracticeProgressSummary {
@@ -17,6 +20,8 @@ export interface PracticeProgressSummary {
   drillsDone: number;
   apiDone: number;
   sqlDone: number;
+  pythonDone: number;
+  githubVerified: boolean;
   overallPercent: number;
 }
 
@@ -28,6 +33,17 @@ function readArrayCount(key: string): number {
     return Array.isArray(parsed) ? parsed.length : 0;
   } catch {
     return 0;
+  }
+}
+
+function readGithubVerified(): boolean {
+  try {
+    const raw = localStorage.getItem(PRACTICE_STORAGE_KEYS.github);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw) as { verified?: boolean };
+    return Boolean(parsed?.verified);
+  } catch {
+    return false;
   }
 }
 
@@ -48,7 +64,13 @@ export function getPracticeProgress(): PracticeProgressSummary {
     PRACTICE_TOTALS.sql,
     readArrayCount(PRACTICE_STORAGE_KEYS.sql)
   );
+  const pythonDone = Math.min(
+    PRACTICE_TOTALS.python,
+    readArrayCount(PRACTICE_STORAGE_KEYS.python)
+  );
+  const githubVerified = readGithubVerified();
 
+  // Core 4 labs determine certificate eligibility (>=80%), with Automation Track shown alongside
   const avg =
     (shopkoriDone / PRACTICE_TOTALS.shopkori +
       drillsDone / PRACTICE_TOTALS.drills +
@@ -61,7 +83,8 @@ export function getPracticeProgress(): PracticeProgressSummary {
     drillsDone,
     apiDone,
     sqlDone,
+    pythonDone,
+    githubVerified,
     overallPercent: Math.round(avg * 100),
   };
 }
-

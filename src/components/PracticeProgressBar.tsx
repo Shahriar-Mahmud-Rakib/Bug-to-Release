@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Award, ArrowRight } from "lucide-react";
+import { Award, ArrowRight, GitBranch } from "lucide-react";
 import {
   getPracticeProgress,
   PRACTICE_TOTALS,
@@ -15,6 +15,8 @@ export function PracticeProgressBar() {
     drillsDone: 0,
     apiDone: 0,
     sqlDone: 0,
+    pythonDone: 0,
+    githubVerified: false,
     overallPercent: 0,
   });
 
@@ -37,14 +39,22 @@ export function PracticeProgressBar() {
           </h2>
         </div>
 
-        <Link
-          href="/practice/certificate"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-2 text-xs font-extrabold text-[#0F172A] shadow-md transition hover:brightness-105"
-        >
-          <Award className="h-4 w-4" />
-          Certificate
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          {progress.githubVerified && (
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#10B981]/50 bg-[#10B981]/20 px-3 py-2 font-mono text-[11px] font-bold text-[#34D399]">
+              <GitBranch className="h-3.5 w-3.5" />
+              GitHub Automation Verified
+            </span>
+          )}
+          <Link
+            href="/practice/certificate"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-2 text-xs font-extrabold text-[#0F172A] shadow-md transition hover:brightness-105"
+          >
+            <Award className="h-4 w-4" />
+            Certificate
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
 
       {/* Progress Bar */}
@@ -55,8 +65,8 @@ export function PracticeProgressBar() {
         />
       </div>
 
-      {/* 4 Breakdown Pills */}
-      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 text-xs">
+      {/* Breakdown Pills */}
+      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5 text-xs">
         <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
           <p className="text-[10px] text-slate-300">ShopKori Bugs</p>
           <p className="font-mono font-bold text-white">
@@ -81,8 +91,13 @@ export function PracticeProgressBar() {
             {progress.sqlDone}/{PRACTICE_TOTALS.sql}
           </p>
         </div>
+        <div className="col-span-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 sm:col-span-1">
+          <p className="text-[10px] text-slate-300">Python SQA</p>
+          <p className="font-mono font-bold text-white">
+            {progress.pythonDone}/{PRACTICE_TOTALS.python}
+          </p>
+        </div>
       </div>
     </div>
   );
 }
-

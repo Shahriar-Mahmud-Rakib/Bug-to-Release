@@ -36,6 +36,8 @@ export function CertificateClient() {
     drillsDone: 0,
     apiDone: 0,
     sqlDone: 0,
+    pythonDone: 0,
+    githubVerified: false,
     overallPercent: 0,
   });
   const [buyerUnlocked, setBuyerUnlocked] = useState(false);

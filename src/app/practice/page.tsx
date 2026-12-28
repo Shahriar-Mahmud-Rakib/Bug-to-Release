@@ -9,6 +9,7 @@ import {
   Code2,
   Database,
   FlaskConical,
+  GitBranch,
   Send,
   Sparkles,
   Terminal,
@@ -196,6 +197,80 @@ export default function PracticeLabPage() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Book 03: Automation Track */}
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-bold text-[#0369A1]">
+              Book 03 • Release on Autopilot
+            </span>
+            <h2 className="mt-2 text-2xl font-extrabold text-[#0F172A]">
+              Book 03: Automation Track
+            </h2>
+          </div>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="flex flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-md transition-all hover:-translate-y-1">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0369A1]">
+                  <Sparkles className="h-3 w-3" />
+                  0 AI Tokens • Pyodide WASM
+                </span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#0284C7]">
+                  <Code2 className="h-5 w-5" />
+                </span>
+              </div>
+              <h3 className="mt-4 text-xl font-extrabold text-[#0F172A]">
+                In-Browser Python SQA Lab
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                Lazy-loaded Python 3 runner in WebAssembly with 5 SQA exercises:
+                email &amp; BD phone regex, SAVE10 logic, JSON parsing, and
+                pytest-style BVA assertions.
+              </p>
+            </div>
+            <Link
+              href="/practice/python-lab"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0F172A] to-[#1E293B] px-4 py-3 text-sm font-extrabold text-white shadow-md transition hover:brightness-110"
+            >
+              Open Python SQA Lab
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-md transition-all hover:-translate-y-1">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#15803D]">
+                  <Sparkles className="h-3 w-3" />
+                  0 AI Tokens • GitHub Actions CI
+                </span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#15803D]">
+                  <GitBranch className="h-5 w-5" />
+                </span>
+              </div>
+              <h3 className="mt-4 text-xl font-extrabold text-[#0F172A]">
+                GitHub Actions Playwright Verifier
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                Write Playwright E2E tests for ShopKori, push to your public
+                GitHub repo, and verify your green CI run to earn the GitHub
+                Automation Verified badge.
+              </p>
+            </div>
+            <Link
+              href="/practice/automation-repo"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#06B6D4] px-4 py-3 text-sm font-extrabold text-white shadow-md transition hover:brightness-105"
+            >
+              Verify Playwright Repo
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
 

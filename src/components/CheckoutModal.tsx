@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   X,
   CheckCircle2,
@@ -616,16 +617,28 @@ export function CheckoutModal({
                     </span>
                   </div>
 
-                  {/* Mini 3D Cover + Book Title */}
+                  {/* Mini Cover + Book Title */}
                   <div className="mt-4 flex items-center gap-4">
-                    <div className="flex h-20 w-16 shrink-0 flex-col justify-between rounded-r-lg border-l-4 border-[#F59E0B] bg-gradient-to-br from-[#0284C7] to-[#06B6D4] p-2 shadow-lg">
-                      <span className="font-mono text-[8px] font-extrabold text-[#FEF08A]">
-                        SQA
-                      </span>
-                      <span className="font-mono text-[7px] font-bold leading-tight text-white line-clamp-2">
-                        Bug to Release
-                      </span>
-                    </div>
+                    {activeBook.coverImage ? (
+                      <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-[#0B1120] shadow-lg">
+                        <Image
+                          src={activeBook.coverImage}
+                          alt={activeBook.title}
+                          fill
+                          unoptimized
+                          className="object-contain p-0.5"
+                        />
+                      </div>
+                    ) : (
+                      <div className="flex h-20 w-16 shrink-0 flex-col justify-between rounded-r-lg border-l-4 border-[#F59E0B] bg-gradient-to-br from-[#0284C7] to-[#06B6D4] p-2 shadow-lg">
+                        <span className="font-mono text-[8px] font-extrabold text-[#FEF08A]">
+                          SQA
+                        </span>
+                        <span className="font-mono text-[7px] font-bold leading-tight text-white line-clamp-2">
+                          Bug to Release
+                        </span>
+                      </div>
+                    )}
                     <div className="min-w-0">
                       <p className="font-mono text-[10px] font-semibold uppercase text-[#22D3EE]">
                         {activeBook.seriesLabel}

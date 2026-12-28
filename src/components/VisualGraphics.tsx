@@ -132,6 +132,23 @@ export function BookCoverArt({
   ];
   const gradient = gradients[editionIndex % gradients.length];
 
+  if (coverImage) {
+    return (
+      <div className="relative flex items-center justify-center overflow-hidden border-b border-[#1E293B] bg-gradient-to-br from-[#0B1120] via-[#0F172A] to-[#1E293B] px-4 py-6">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#06B6D4]/20 blur-2xl" />
+        <div className="pointer-events-none absolute -left-8 -bottom-8 h-32 w-32 rounded-full bg-[#10B981]/15 blur-2xl" />
+        <Image
+          src={coverImage}
+          alt={title}
+          width={420}
+          height={520}
+          unoptimized
+          className="relative z-10 h-56 w-auto rounded-xl object-contain drop-shadow-[0_20px_30px_rgba(6,182,212,0.22)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-64"
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="relative flex items-center justify-center overflow-hidden border-b border-[#E2E8F0] bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] px-6 py-8">
       {/* Electric Cyan & Amber ambient glow */}
@@ -147,52 +164,37 @@ export function BookCoverArt({
         <div
           className={`relative flex h-48 w-38 flex-col justify-between overflow-hidden bg-gradient-to-br ${gradient} p-4 text-white shadow-[12px_18px_32px_-8px_rgba(0,0,0,0.65)] ring-1 ring-white/15`}
         >
-          {coverImage ? (
-            <>
-              <Image
-                src={coverImage}
-                alt={title}
-                fill
-                unoptimized
-                className="object-cover"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-white/10" />
-            </>
-          ) : (
-            <>
-              {/* Glossy cover sheen */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/15" />
+          {/* Glossy cover sheen */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/15" />
 
-              <div className="relative z-10 flex items-center justify-between">
-                <span className="rounded bg-[#F59E0B] px-1.5 py-0.5 font-mono text-[9px] font-extrabold text-[#0F172A] shadow-xs">
-                  ED. 0{editionIndex + 1}
-                </span>
-                {isAvailable ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#10B981]/20 px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#34D399] ring-1 ring-[#10B981]/40">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
-                    LIVE
-                  </span>
-                ) : (
-                  <Lock className="h-3.5 w-3.5 text-cyan-200/80" />
-                )}
-              </div>
+          <div className="relative z-10 flex items-center justify-between">
+            <span className="rounded bg-[#F59E0B] px-1.5 py-0.5 font-mono text-[9px] font-extrabold text-[#0F172A] shadow-xs">
+              ED. 0{editionIndex + 1}
+            </span>
+            {isAvailable ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#10B981]/20 px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#34D399] ring-1 ring-[#10B981]/40">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                LIVE
+              </span>
+            ) : (
+              <Lock className="h-3.5 w-3.5 text-cyan-200/80" />
+            )}
+          </div>
 
-              <div className="relative z-10 space-y-1.5">
-                <p className="font-mono text-[8px] font-semibold uppercase tracking-wider text-[#22D3EE]">
-                  {seriesLabel}
-                </p>
-                <p className="line-clamp-4 text-xs font-extrabold leading-snug text-white drop-shadow-xs">
-                  {title}
-                </p>
-              </div>
+          <div className="relative z-10 space-y-1.5">
+            <p className="font-mono text-[8px] font-semibold uppercase tracking-wider text-[#22D3EE]">
+              {seriesLabel}
+            </p>
+            <p className="line-clamp-4 text-xs font-extrabold leading-snug text-white drop-shadow-xs">
+              {title}
+            </p>
+          </div>
 
-              <div className="relative z-10 flex items-center justify-between border-t border-white/20 pt-2">
-                <span className="font-mono text-[9px] font-bold text-[#FDE047]">
-                  &lt; Bug to Release /&gt;
-                </span>
-              </div>
-            </>
-          )}
+          <div className="relative z-10 flex items-center justify-between border-t border-white/20 pt-2">
+            <span className="font-mono text-[9px] font-bold text-[#FDE047]">
+              &lt; Bug to Release /&gt;
+            </span>
+          </div>
         </div>
 
         {/* Realistic Stacked Page Thickness Edge */}

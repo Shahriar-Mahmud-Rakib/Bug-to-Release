@@ -18,6 +18,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [activeHash, setActiveHash] = useState("");
   const pathname = usePathname();
 
@@ -25,13 +26,27 @@ export function Navbar() {
     const syncHash = () => {
       setActiveHash(window.location.hash || "");
     };
+    const syncScroll = () => {
+      setScrolled(window.scrollY > 8);
+    };
     syncHash();
+    syncScroll();
     window.addEventListener("hashchange", syncHash);
-    return () => window.removeEventListener("hashchange", syncHash);
+    window.addEventListener("scroll", syncScroll, { passive: true });
+    return () => {
+      window.removeEventListener("hashchange", syncHash);
+      window.removeEventListener("scroll", syncScroll);
+    };
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/20 bg-gradient-to-r from-[#0369A1] via-[#0284C7] to-[#0EA5E9] shadow-md backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-50 w-full border-b backdrop-blur-md transition-shadow duration-200 bg-gradient-to-r from-[#0369A1]/95 via-[#0284C7]/95 to-[#0EA5E9]/95 ${
+        scrolled
+          ? "border-white/30 shadow-lg shadow-sky-900/15"
+          : "border-white/20 shadow-md"
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link

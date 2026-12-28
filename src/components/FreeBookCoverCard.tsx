@@ -1,4 +1,10 @@
-import { BookOpen, FileText } from "lucide-react";
+import {
+  BookOpen,
+  CheckSquare,
+  FileText,
+  ShieldCheck,
+  Terminal,
+} from "lucide-react";
 
 export type FreeCategory =
   | "Interview Prep"
@@ -6,45 +12,86 @@ export type FreeCategory =
   | "API & DevTools"
   | "QA Guide";
 
-const CATEGORY_STYLES: Record<
-  FreeCategory,
+interface CoverPalette {
+  bgGradient: string;
+  spineColor: string;
+  badgeBg: string;
+  badgeText: string;
+  accentColor: string;
+  icon: "book" | "check" | "terminal" | "shield";
+}
+
+const PALETTES: CoverPalette[] = [
   {
-    bgGradient: string;
-    spineColor: string;
-    badgeBg: string;
-    badgeText: string;
-    accentColor: string;
-  }
-> = {
-  "Interview Prep": {
-    bgGradient: "from-[#1E1B4B] via-[#312E81] to-[#0F172A]",
-    spineColor: "bg-[#4338CA]",
+    bgGradient: "from-[#1E1B4B] via-[#3730A3] to-[#0F172A]",
+    spineColor: "bg-[#4F46E5]",
     badgeBg: "bg-[#EEF2FF]/15 border-[#818CF8]/40",
     badgeText: "text-[#C7D2FE]",
     accentColor: "text-[#A5B4FC]",
+    icon: "book",
   },
-  Checklists: {
-    bgGradient: "from-[#064E3B] via-[#065F46] to-[#0F172A]",
-    spineColor: "bg-[#059669]",
+  {
+    bgGradient: "from-[#064E3B] via-[#047857] to-[#0F172A]",
+    spineColor: "bg-[#10B981]",
     badgeBg: "bg-[#ECFDF5]/15 border-[#34D399]/40",
     badgeText: "text-[#6EE7B7]",
     accentColor: "text-[#34D399]",
+    icon: "check",
   },
-  "API & DevTools": {
-    bgGradient: "from-[#0C4A6E] via-[#075985] to-[#0F172A]",
+  {
+    bgGradient: "from-[#0C4A6E] via-[#0369A1] to-[#0F172A]",
     spineColor: "bg-[#0284C7]",
     badgeBg: "bg-[#E0F2FE]/15 border-[#38BDF8]/40",
     badgeText: "text-[#7DD3FC]",
     accentColor: "text-[#38BDF8]",
+    icon: "terminal",
   },
-  "QA Guide": {
-    bgGradient: "from-[#451A03] via-[#78350F] to-[#0F172A]",
+  {
+    bgGradient: "from-[#4C1D95] via-[#6D28D9] to-[#0F172A]",
+    spineColor: "bg-[#7C3AED]",
+    badgeBg: "bg-[#F5F3FF]/15 border-[#C4B5FD]/40",
+    badgeText: "text-[#DDD6FE]",
+    accentColor: "text-[#C4B5FD]",
+    icon: "shield",
+  },
+  {
+    bgGradient: "from-[#7C2D12] via-[#B45309] to-[#0F172A]",
     spineColor: "bg-[#D97706]",
     badgeBg: "bg-[#FEF3C7]/15 border-[#FBBF24]/40",
     badgeText: "text-[#FDE68A]",
     accentColor: "text-[#FBBF24]",
+    icon: "book",
   },
-};
+];
+
+function hashTitle(text: string): number {
+  let h = 0;
+  for (let i = 0; i < text.length; i++) {
+    h = (h * 31 + text.charCodeAt(i)) >>> 0;
+  }
+  return h;
+}
+
+function getPalette(category: FreeCategory, title: string): CoverPalette {
+  if (category === "Interview Prep") return PALETTES[0];
+  if (category === "Checklists") return PALETTES[1];
+  if (category === "API & DevTools") return PALETTES[2];
+  // QA Guide or others vary deterministically by title
+  return PALETTES[3 + (hashTitle(title) % 2)];
+}
+
+function CoverIcon({ kind }: { kind: CoverPalette["icon"] }) {
+  switch (kind) {
+    case "check":
+      return <CheckSquare className="h-5 w-5" />;
+    case "terminal":
+      return <Terminal className="h-5 w-5" />;
+    case "shield":
+      return <ShieldCheck className="h-5 w-5" />;
+    default:
+      return <BookOpen className="h-5 w-5" />;
+  }
+}
 
 interface FreeBookCoverCardProps {
   title: string;
@@ -59,7 +106,8 @@ export function FreeBookCoverCard({
   fileName,
   compact = false,
 }: FreeBookCoverCardProps) {
-  const style = CATEGORY_STYLES[category] ?? CATEGORY_STYLES["Checklists"];
+  const style = getPalette(category, title);
+  const patternId = `grid-${hashTitle(title + category)}`;
 
   return (
     <div
@@ -87,7 +135,7 @@ export function FreeBookCoverCard({
           >
             <defs>
               <pattern
-                id={`grid-${category.replace(/\W+/g, "")}`}
+                id={patternId}
                 width="24"
                 height="24"
                 patternUnits="userSpaceOnUse"
@@ -100,11 +148,7 @@ export function FreeBookCoverCard({
                 />
               </pattern>
             </defs>
-            <rect
-              width="100%"
-              height="100%"
-              fill={`url(#grid-${category.replace(/\W+/g, "")})`}
-            />
+            <rect width="100%" height="100%" fill={`url(#${patternId})`} />
           </svg>
 
           <div className="relative z-10 flex h-full flex-col justify-between space-y-5">
@@ -123,7 +167,7 @@ export function FreeBookCoverCard({
               <div
                 className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 ${style.accentColor}`}
               >
-                <BookOpen className="h-5 w-5" />
+                <CoverIcon kind={style.icon} />
               </div>
               <h3
                 className={`font-extrabold leading-snug text-white ${
@@ -155,4 +199,3 @@ export function FreeBookCoverCard({
     </div>
   );
 }
-

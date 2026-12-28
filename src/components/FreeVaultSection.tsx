@@ -54,8 +54,6 @@ function getHighlightsForResource(item: FreeResourceItem): string[] {
   ];
 }
 
-const SLOTS = [-2, -1, 0, 1, 2] as const;
-
 function getSlotClasses(offset: number): string {
   switch (offset) {
     case 0:
@@ -69,12 +67,14 @@ function getSlotClasses(offset: number): string {
     case 2:
       return "hidden md:flex z-10 translate-x-[112%] lg:translate-x-[126%] scale-[0.80] opacity-50 shadow-md border-[#E2E8F0] cursor-pointer hover:opacity-75";
     default:
-      return "";
+      return offset < 0
+        ? "z-0 -translate-x-[145%] scale-75 opacity-0 pointer-events-none border-transparent"
+        : "z-0 translate-x-[145%] scale-75 opacity-0 pointer-events-none border-transparent";
   }
 }
 
 export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [virtualIndex, setVirtualIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [modalResource, setModalResource] = useState<FreeResourceItem | null>(
     null
@@ -85,21 +85,30 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
   useEffect(() => {
     if (count <= 1 || isPaused || modalResource) return;
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % count);
+      setVirtualIndex((prev) => prev + 1);
     }, 3500);
     return () => window.clearInterval(timer);
   }, [count, isPaused, modalResource]);
 
   if (count === 0) return null;
 
-  const safeActive = ((activeIndex % count) + count) % count;
+  // Build a ring of at least 6 items so every card keeps a stable React key
+  // and physically glides across positions when virtualIndex changes.
+  const repeatFactor = count >= 6 ? 1 : Math.ceil(6 / count);
+  const ring = Array.from(
+    { length: count * repeatFactor },
+    (_, i) => resources[i % count]
+  );
+  const ringSize = ring.length;
+  const activeRingIdx = ((virtualIndex % ringSize) + ringSize) % ringSize;
+  const safeActive = ((virtualIndex % count) + count) % count;
 
   function handlePrev() {
-    setActiveIndex((prev) => (prev - 1 + count) % count);
+    setVirtualIndex((prev) => prev - 1);
   }
 
   function handleNext() {
-    setActiveIndex((prev) => (prev + 1) % count);
+    setVirtualIndex((prev) => prev + 1);
   }
 
   return (
@@ -128,31 +137,38 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
 
         {/* 5-Card Stacked Coverflow Stage */}
         <div className="relative mx-auto mt-8 flex h-[475px] w-full max-w-5xl items-center justify-center overflow-hidden sm:h-[490px]">
-          {SLOTS.map((offset) => {
-            const targetIndex =
-              (((safeActive + offset) % count) + count) % count;
-            const item = resources[targetIndex];
+          {ring.map((item, ringIdx) => {
+            let offset = ringIdx - activeRingIdx;
+            if (offset > ringSize / 2) offset -= ringSize;
+            if (offset < -ringSize / 2) offset += ringSize;
+
             const category = getFreeResourceCategory(item);
             const highlights = getHighlightsForResource(item);
             const isCenter = offset === 0;
+            const isVisible = Math.abs(offset) <= 2;
 
             return (
               <div
-                key={`slot-${offset}`}
+                key={`ring-${ringIdx}-${item.id}`}
                 onClick={() => {
-                  if (!isCenter) {
-                    setActiveIndex((prev) => prev + offset);
+                  if (!isCenter && isVisible) {
+                    setVirtualIndex((prev) => prev + offset);
                   }
                 }}
-                role={!isCenter ? "button" : undefined}
-                tabIndex={!isCenter ? 0 : undefined}
+                role={!isCenter && isVisible ? "button" : undefined}
+                tabIndex={!isCenter && isVisible ? 0 : undefined}
+                aria-hidden={!isVisible}
                 onKeyDown={(e) => {
-                  if (!isCenter && (e.key === "Enter" || e.key === " ")) {
+                  if (
+                    !isCenter &&
+                    isVisible &&
+                    (e.key === "Enter" || e.key === " ")
+                  ) {
                     e.preventDefault();
-                    setActiveIndex((prev) => prev + offset);
+                    setVirtualIndex((prev) => prev + offset);
                   }
                 }}
-                className={`absolute flex w-[275px] sm:w-[305px] flex-col justify-between rounded-3xl border bg-white p-4 transition-all duration-500 ease-out ${getSlotClasses(
+                className={`absolute flex w-[275px] sm:w-[305px] flex-col justify-between rounded-3xl border bg-white p-4 transition-all duration-500 ease-out will-change-transform ${getSlotClasses(
                   offset
                 )}`}
               >
@@ -183,10 +199,11 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
                 <div className="mt-4">
                   <button
                     type="button"
+                    tabIndex={isVisible ? 0 : -1}
                     onClick={(e) => {
                       e.stopPropagation();
                       if (!isCenter) {
-                        setActiveIndex((prev) => prev + offset);
+                        setVirtualIndex((prev) => prev + offset);
                       } else {
                         setModalResource(item);
                       }
@@ -223,7 +240,10 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => {
+                    const delta = idx - safeActive;
+                    setVirtualIndex((prev) => prev + delta);
+                  }}
                   aria-label={`Focus ${item.title}`}
                   className={`h-2 rounded-full transition-all ${
                     idx === safeActive

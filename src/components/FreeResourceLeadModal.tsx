@@ -42,6 +42,9 @@ export function getFreeResourceCategory(item: FreeResourceItem): FreeCategory {
   if (hay.includes("interview") || hay.includes("q&a")) {
     return "Interview Prep";
   }
+  if (hay.includes("checklist")) {
+    return "Checklists";
+  }
   if (
     hay.includes("api") ||
     hay.includes("postman") ||

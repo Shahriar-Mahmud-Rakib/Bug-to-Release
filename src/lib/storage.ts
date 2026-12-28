@@ -21,6 +21,7 @@ export interface EbookOrder {
   payment_method: PaymentMethod;
   transaction_id: string;
   status: OrderStatus;
+  download_count?: number;
   created_at: string;
   verified_at?: string | null;
 }
@@ -315,6 +316,102 @@ export async function updateOrderStatus(
   const idx = orders.findIndex((o) => o.id === id);
   if (idx === -1) return null;
   orders[idx] = { ...orders[idx], status, verified_at };
+  await writeLocalFile(ORDERS_FILE, orders);
+  return orders[idx];
+}
+
+export async function findVerifiedOrderForDownload(
+  idOrCode: string,
+  rawEmail: string
+): Promise<EbookOrder | null> {
+  const cleanId = idOrCode.trim().replace(/^#/, "");
+  const email = rawEmail.trim().toLowerCase();
+  if (!cleanId || !email) return null;
+
+  const isUuid =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+      cleanId
+    );
+  const isSixDigitCode = /^\d{6}$/.test(cleanId);
+
+  const supabase = getSupabaseClient(true);
+  if (supabase) {
+    let query = supabase
+      .from("ebook_orders")
+      .select("*")
+      .eq("email", email)
+      .eq("status", "verified");
+
+    if (isUuid) {
+      query = query.eq("id", cleanId);
+    } else if (isSixDigitCode) {
+      query = query.eq("order_code", cleanId);
+    } else {
+      query = query.eq("transaction_id", cleanId);
+    }
+
+    const { data, error } = await query.limit(1).maybeSingle();
+    if (!error && data) {
+      return data as EbookOrder;
+    }
+    return null;
+  }
+
+  const orders = await ensureLocalFile<EbookOrder>(ORDERS_FILE, SEED_ORDERS);
+  return (
+    orders.find((o) => {
+      if (o.email.toLowerCase() !== email || o.status !== "verified") {
+        return false;
+      }
+      return (
+        o.id === cleanId ||
+        o.order_code === cleanId ||
+        o.transaction_id === cleanId
+      );
+    }) ?? null
+  );
+}
+
+export async function incrementOrderDownloadCount(
+  id: string,
+  nextCount: number
+): Promise<void> {
+  const supabase = getSupabaseClient(true);
+  if (supabase) {
+    await supabase
+      .from("ebook_orders")
+      .update({ download_count: nextCount })
+      .eq("id", id);
+    return;
+  }
+
+  const orders = await ensureLocalFile<EbookOrder>(ORDERS_FILE, SEED_ORDERS);
+  const idx = orders.findIndex((o) => o.id === id);
+  if (idx !== -1) {
+    orders[idx] = { ...orders[idx], download_count: nextCount };
+    await writeLocalFile(ORDERS_FILE, orders);
+  }
+}
+
+export async function resetOrderDownloadCount(
+  id: string
+): Promise<EbookOrder | null> {
+  const supabase = getSupabaseClient(true);
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("ebook_orders")
+      .update({ download_count: 0 })
+      .eq("id", id)
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    return data as EbookOrder;
+  }
+
+  const orders = await ensureLocalFile<EbookOrder>(ORDERS_FILE, SEED_ORDERS);
+  const idx = orders.findIndex((o) => o.id === id);
+  if (idx === -1) return null;
+  orders[idx] = { ...orders[idx], download_count: 0 };
   await writeLocalFile(ORDERS_FILE, orders);
   return orders[idx];
 }

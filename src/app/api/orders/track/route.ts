@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { getAllEbooksAsync } from "@/lib/catalog";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { findOrderForTracking } from "@/lib/storage";
 import { isValidEmail } from "@/lib/validation";
@@ -50,15 +49,14 @@ export async function POST(request: Request) {
 
     let downloadUrl: string | null = null;
     if (order.status === "verified") {
-      const books = await getAllEbooksAsync();
-      const matchedBook = books.find((b) =>
-        order.book_slug ? b.slug === order.book_slug : b.id === order.book_id
-      );
-      downloadUrl = matchedBook?.downloadUrl || null;
+      downloadUrl = `/api/books/download?orderId=${encodeURIComponent(
+        order.id
+      )}&email=${encodeURIComponent(order.email)}`;
     }
 
     return NextResponse.json({
       order: {
+        id: order.id,
         orderCode: order.order_code || null,
         transactionId: order.transaction_id,
         email: order.email,
@@ -67,6 +65,8 @@ export async function POST(request: Request) {
         amountBdt: order.amount_bdt,
         paymentMethod: order.payment_method,
         status: order.status,
+        downloadCount: order.download_count ?? 0,
+        maxDownloads: 5,
         createdAt: order.created_at,
       },
       downloadUrl,

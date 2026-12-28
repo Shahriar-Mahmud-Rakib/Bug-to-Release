@@ -23,6 +23,7 @@ export interface EbookItem {
   chapters: BookChapter[];
   gumroadUrl?: string;
   downloadUrl?: string;
+  storagePath?: string;
   coverImage?: string;
 }
 

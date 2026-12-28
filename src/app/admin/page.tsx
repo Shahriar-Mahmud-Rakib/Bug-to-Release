@@ -271,6 +271,29 @@ Bug to Release`;
     }
   }
 
+  async function handleResetDownloads(order: EbookOrder) {
+    setUpdatingId(order.id);
+    try {
+      const res = await fetch(`/api/orders/${order.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "reset_downloads" }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { order: EbookOrder };
+        setOrders((prev) =>
+          prev.map((o) => (o.id === order.id ? data.order : o))
+        );
+        setToast(
+          `Reset download counter (0/5) for ${order.email}.`
+        );
+        setTimeout(() => setToast(""), 4000);
+      }
+    } finally {
+      setUpdatingId(null);
+    }
+  }
+
   async function handleDeleteSubscriber(sub: NewsletterSubscriber) {
     if (!window.confirm("Are you sure you want to delete this test record?")) {
       return;
@@ -1270,6 +1293,18 @@ Bug to Release`;
                             Copy Delivery Email
                           </button>
 
+                          {order.status === "verified" && (
+                            <button
+                              type="button"
+                              disabled={updatingId === order.id}
+                              onClick={() => handleResetDownloads(order)}
+                              title="Reset 5-download cap to 0/5"
+                              className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-amber-800 transition hover:bg-amber-100 disabled:opacity-50"
+                            >
+                              Reset Downloads ({order.download_count ?? 0}/5)
+                            </button>
+                          )}
+
                           <button
                             type="button"
                             disabled={updatingId === order.id}
@@ -1401,6 +1436,18 @@ Bug to Release`;
                                   <Copy className="h-3.5 w-3.5" />
                                   Copy Delivery Email
                                 </button>
+
+                                {order.status === "verified" && (
+                                  <button
+                                    type="button"
+                                    disabled={updatingId === order.id}
+                                    onClick={() => handleResetDownloads(order)}
+                                    title="Reset 5-download cap to 0/5"
+                                    className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-amber-800 transition hover:bg-amber-100 disabled:opacity-50"
+                                  >
+                                    Reset ({order.download_count ?? 0}/5)
+                                  </button>
+                                )}
 
                                 <button
                                   type="button"

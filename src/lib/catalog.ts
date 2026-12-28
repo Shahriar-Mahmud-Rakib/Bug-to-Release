@@ -95,6 +95,7 @@ interface SupabaseEbookRow {
   download_url?: string | null;
   drive_url?: string | null;
   pdf_url?: string | null;
+  storage_path?: string | null;
   pdf_name?: string | null;
   cover_image?: string | null;
   sort_order?: number;
@@ -120,6 +121,7 @@ function rowToEbook(r: SupabaseEbookRow): EbookItem & { pdfName?: string } {
     chapters: Array.isArray(r.chapters) ? r.chapters : [],
     gumroadUrl: r.gumroad_url ?? undefined,
     downloadUrl: r.download_url ?? r.drive_url ?? r.pdf_url ?? undefined,
+    storagePath: r.storage_path ?? undefined,
     pdfName: r.pdf_name ?? undefined,
     coverImage: r.cover_image ?? undefined,
   };
@@ -146,7 +148,9 @@ export async function getAllEbooksAsync(): Promise<
  */
 export async function getPublicEbooksAsync(): Promise<EbookItem[]> {
   const ebooks = await getAllEbooksAsync();
-  return ebooks.map(({ downloadUrl: _d, pdfName: _p, ...rest }) => rest);
+  return ebooks.map(
+    ({ downloadUrl: _d, storagePath: _s, pdfName: _p, ...rest }) => rest
+  );
 }
 
 export async function saveEbookAsync(

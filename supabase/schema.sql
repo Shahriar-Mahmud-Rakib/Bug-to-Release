@@ -17,6 +17,7 @@ create table if not exists public.ebook_orders (
   payment_method text not null check (payment_method in ('bKash', 'Rocket', 'Nagad')),
   transaction_id text not null,
   status text not null default 'pending' check (status in ('pending', 'verified', 'rejected')),
+  download_count integer not null default 0,
   created_at timestamptz not null default now(),
   verified_at timestamptz
 );
@@ -69,6 +70,7 @@ create table if not exists public.ebooks (
   chapters jsonb not null default '[]'::jsonb,
   gumroad_url text,
   download_url text,
+  storage_path text,
   pdf_name text,
   cover_image text,
   sort_order integer not null default 0,
@@ -118,7 +120,8 @@ create table if not exists public.sale_events (
 
 -- Safe column upgrades for existing tables
 alter table public.ebooks
-  add column if not exists cover_image text;
+  add column if not exists cover_image text,
+  add column if not exists storage_path text;
 
 alter table public.coupons
   add column if not exists expires_at timestamptz;
@@ -127,7 +130,8 @@ alter table public.ebook_orders
   add column if not exists order_code text,
   add column if not exists book_slug text,
   add column if not exists coupon_code text,
-  add column if not exists discount_amount integer not null default 0;
+  add column if not exists discount_amount integer not null default 0,
+  add column if not exists download_count integer not null default 0;
 
 create unique index if not exists idx_ebook_orders_order_code
   on public.ebook_orders (order_code)

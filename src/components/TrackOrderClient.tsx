@@ -20,6 +20,7 @@ import { isValidEmail } from "@/lib/validation";
 
 interface TrackedOrderResult {
   order: {
+    id: string;
     orderCode: string | null;
     transactionId: string;
     email: string;
@@ -28,6 +29,8 @@ interface TrackedOrderResult {
     amountBdt: number;
     paymentMethod: string;
     status: "pending" | "verified" | "rejected";
+    downloadCount: number;
+    maxDownloads: number;
     createdAt: string;
   };
   downloadUrl: string | null;
@@ -41,6 +44,8 @@ export function TrackOrderClient() {
   const [email, setEmail] = useState(initialEmail);
   const [ref, setRef] = useState(initialRef);
   const [loading, setLoading] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState("");
   const [error, setError] = useState("");
   const [result, setResult] = useState<TrackedOrderResult | null>(null);
 
@@ -92,6 +97,49 @@ export function TrackOrderClient() {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     await runLookup(email, ref);
+  }
+
+  async function handleSecureDownload() {
+    if (!result) return;
+    setDownloadError("");
+    setDownloading(true);
+    try {
+      const res = await fetch("/api/books/download-token", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderId: result.order.id,
+          email: result.order.email,
+        }),
+      });
+      const data = (await res.json()) as {
+        downloadUrl?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.downloadUrl) {
+        setDownloadError(
+          data.error || "Could not start secure download. Please try again."
+        );
+        return;
+      }
+
+      setResult((prev) =>
+        prev
+          ? {
+              ...prev,
+              order: {
+                ...prev.order,
+                downloadCount: (prev.order.downloadCount ?? 0) + 1,
+              },
+            }
+          : prev
+      );
+      window.location.assign(data.downloadUrl);
+    } catch {
+      setDownloadError("Network error while preparing your secure PDF.");
+    } finally {
+      setDownloading(false);
+    }
   }
 
   const supportEmail = SITE_CONFIG.author.email;
@@ -321,18 +369,66 @@ export function TrackOrderClient() {
                     {result.order.transactionId}
                   </span>
                 </p>
+                <p>
+                  <strong className="text-[#0F172A]">Download Quota:</strong>{" "}
+                  <span className="font-mono font-bold text-[#047857]">
+                    {Math.max(
+                      0,
+                      (result.order.maxDownloads ?? 5) -
+                        (result.order.downloadCount ?? 0)
+                    )}{" "}
+                    of {result.order.maxDownloads ?? 5} downloads left
+                  </span>
+                </p>
               </div>
 
-              <a
-                href={result.downloadUrl}
-                download
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#10B981] to-[#059669] px-5 py-4 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/25 transition hover:brightness-105"
-              >
-                <Download className="h-4 w-4" />
-                Download {result.order.bookTitle} (PDF)
-              </a>
+              {(result.order.maxDownloads ?? 5) -
+                (result.order.downloadCount ?? 0) <=
+              0 ? (
+                <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 space-y-2">
+                  <p className="font-bold">
+                    Maximum download limit (5/5) reached for this order.
+                  </p>
+                  <p>
+                    Please email{" "}
+                    <a
+                      href={gmailSupportUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold underline"
+                    >
+                      {supportEmail}
+                    </a>{" "}
+                    with your Order ID to reset your download quota.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {downloadError && (
+                    <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+                      {downloadError}
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    disabled={downloading}
+                    onClick={handleSecureDownload}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#10B981] to-[#059669] px-5 py-4 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/25 transition hover:brightness-105 disabled:opacity-60"
+                  >
+                    {downloading ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Preparing Watermarked PDF...
+                      </>
+                    ) : (
+                      <>
+                        <Download className="h-4 w-4" />
+                        Download {result.order.bookTitle} (PDF)
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>

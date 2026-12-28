@@ -541,20 +541,20 @@ export function CheckoutModal({
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
                     <label className="mb-1 block text-xs font-bold text-[#0F172A]">
-                      Full Name
+                      Full Name (in English — for Certificate &amp; Book License)
                     </label>
                     <input
                       type="text"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Your full name"
+                      placeholder="e.g., Shahriar Mahmud"
                       className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#06B6D4] focus:outline-none"
                     />
                   </div>
                   <div>
                     <label className="mb-1 block text-xs font-bold text-[#0F172A]">
-                      Mobile Number ({paymentMethod})
+                      Phone / WhatsApp Number ({paymentMethod})
                     </label>
                     <input
                       type="tel"

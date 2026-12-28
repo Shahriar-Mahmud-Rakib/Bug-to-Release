@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { getAllEbooksAsync } from "@/lib/catalog";
 import { sendPaymentVerifiedEmail } from "@/lib/mailer";
 import {
   deleteOrder,
+  resetOrderDownloadCount,
   updateOrderStatus,
   type OrderStatus,
 } from "@/lib/storage";
@@ -19,7 +19,19 @@ export async function PATCH(
 
   try {
     const { id } = await context.params;
-    const body = (await request.json()) as { status?: OrderStatus };
+    const body = (await request.json()) as {
+      status?: OrderStatus;
+      action?: "reset_downloads";
+    };
+
+    if (body.action === "reset_downloads") {
+      const resetOrder = await resetOrderDownloadCount(id);
+      if (!resetOrder) {
+        return NextResponse.json({ error: "Order not found" }, { status: 404 });
+      }
+      return NextResponse.json({ order: resetOrder });
+    }
+
     const status = body.status;
 
     if (status !== "pending" && status !== "verified" && status !== "rejected") {
@@ -32,13 +44,10 @@ export async function PATCH(
     }
 
     if (status === "verified") {
-      const books = await getAllEbooksAsync();
-      const matchedBook = books.find((b) =>
-        updated.book_slug
-          ? b.slug === updated.book_slug
-          : b.id === updated.book_id
-      );
-      const downloadUrl = matchedBook?.downloadUrl || "/track-order";
+      const refCode = updated.order_code || updated.transaction_id;
+      const downloadUrl = `/track-order?email=${encodeURIComponent(
+        updated.email
+      )}&ref=${encodeURIComponent(refCode)}`;
 
       await sendPaymentVerifiedEmail({
         to: updated.email,

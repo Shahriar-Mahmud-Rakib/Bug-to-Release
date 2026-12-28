@@ -71,6 +71,7 @@ export async function POST(request: Request) {
     });
 
     revalidatePath("/");
+    revalidatePath("/free-vault");
 
     return NextResponse.json({ resource }, { status: 201 });
   } catch (err) {

@@ -47,6 +47,7 @@ export async function PUT(
     });
 
     revalidatePath("/");
+    revalidatePath("/free-vault");
 
     return NextResponse.json({ resource });
   } catch (err) {
@@ -73,6 +74,7 @@ export async function DELETE(
     const { id } = await context.params;
     await deleteFreeResourceAsync(id);
     revalidatePath("/");
+    revalidatePath("/free-vault");
     return NextResponse.json({ deleted: true });
   } catch (err) {
     return NextResponse.json(

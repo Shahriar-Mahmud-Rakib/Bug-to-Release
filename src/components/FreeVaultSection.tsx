@@ -1,139 +1,201 @@
 "use client";
 
-import { useState } from "react";
-import { CheckCircle2, Download, FileCheck2, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  Sparkles,
+} from "lucide-react";
 import type { FreeResourceItem } from "@/lib/catalog";
+import {
+  FreeResourceLeadModal,
+  getFreeResourceCategory,
+} from "@/components/FreeResourceLeadModal";
 import { ChecklistTabletMockup } from "@/components/VisualGraphics";
-import { FreeVaultForm } from "@/components/FreeVaultForm";
 
 interface FreeVaultSectionProps {
   resources: FreeResourceItem[];
 }
 
+function getHighlightsForResource(item: FreeResourceItem): string[] {
+  const cat = getFreeResourceCategory(item);
+  if (cat === "Interview Prep") {
+    return [
+      "60+ real SQA interview questions & clear Bangla answers",
+      "Covers STLC, Test Design, Bug Reporting, API & SQL",
+      "Scenario-based problem solving for job-ready confidence",
+    ];
+  }
+  if (cat === "API & Tools") {
+    return [
+      "Practical DevTools & API verification workflows",
+      "Step-by-step assertions, status codes & payload checks",
+      "Ready-to-use templates for daily QA execution",
+    ];
+  }
+  return [
+    "Pre-release Android & iOS edge cases & network states",
+    "Call/notification interrupts, permissions & performance",
+    "Production-ready Play Store & App Store sign-off checks",
+  ];
+}
+
 export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
-  const [selectedId, setSelectedId] = useState(resources[0]?.id ?? "");
-  const [unlocked, setUnlocked] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [modalResource, setModalResource] = useState<FreeResourceItem | null>(
+    null
+  );
 
-  const selected =
-    resources.find((r) => r.id === selectedId) ?? resources[0];
+  const count = resources.length;
 
-  if (!selected) return null;
+  useEffect(() => {
+    if (count <= 1 || isPaused || modalResource) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % count);
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [count, isPaused, modalResource]);
+
+  if (count === 0) return null;
+
+  const safeIndex = activeIndex % count;
+  const active = resources[safeIndex];
+  const category = getFreeResourceCategory(active);
+  const highlights = getHighlightsForResource(active);
+
+  function handlePrev() {
+    setActiveIndex((prev) => (prev - 1 + count) % count);
+  }
+
+  function handleNext() {
+    setActiveIndex((prev) => (prev + 1) % count);
+  }
 
   return (
-    <div className="rounded-3xl border border-[#FACC15] bg-gradient-to-br from-[#FEFCE8] via-white to-[#FEF9C3]/60 p-5 sm:p-12 shadow-lg shadow-amber-500/10">
-      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-        <div className="min-w-0 space-y-5 lg:col-span-6">
+    <>
+      <div
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={() => setIsPaused(true)}
+        onTouchEnd={() => setIsPaused(false)}
+        className="relative overflow-hidden rounded-3xl border border-[#FACC15] bg-gradient-to-br from-[#FEFCE8] via-white to-[#FEF9C3]/60 p-5 sm:p-10 lg:p-12 shadow-lg shadow-amber-500/10"
+      >
+        {/* Top Row: Dynamic Count Badge + Carousel Controls */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-semibold text-[#15803D]">
               <Sparkles className="h-3.5 w-3.5" />
-              Free QA Vault ({resources.length} Free PDFs)
+              Free QA Vault ({count}{" "}
+              {count === 1 ? "Free Resource" : "Free Resources"})
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-semibold text-[#0369A1]">
-              {selected.fileName}
+              {category}
             </span>
           </div>
 
-          {resources.length > 1 && (
-            <div className="space-y-2">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                Choose a Free Resource to Preview &amp; Download:
-              </p>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {resources.map((item) => {
-                  const active = item.id === selected.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setSelectedId(item.id)}
-                      className={`rounded-xl border px-3.5 py-2.5 text-left text-xs font-bold transition ${
-                        active
-                          ? "border-[#0284C7] bg-[#E0F2FE] text-[#0F172A] shadow-xs"
-                          : "border-[#E2E8F0] bg-white text-[#334155] hover:border-[#38BDF8]"
-                      }`}
-                    >
-                      <span className="line-clamp-2">{item.title}</span>
-                    </button>
-                  );
-                })}
+          {count > 1 && (
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous free resource"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <div className="flex items-center gap-1.5 px-1">
+                {resources.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`Show ${item.title}`}
+                    className={`h-2 rounded-full transition-all ${
+                      idx === safeIndex
+                        ? "w-6 bg-[#0284C7]"
+                        : "w-2 bg-[#CBD5E1] hover:bg-[#94A3B8]"
+                    }`}
+                  />
+                ))}
               </div>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next free resource"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
             </div>
           )}
-
-          <h2 className="text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
-            {selected.title}
-          </h2>
-          <p className="text-sm leading-relaxed text-[#334155] sm:text-base">
-            {selected.subtitle}
-          </p>
-
-          <div className="grid gap-2 rounded-2xl border border-[#FDE047] bg-white/90 p-4 text-xs font-medium text-[#0F172A] sm:grid-cols-2">
-            <span className="inline-flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15803D]" />
-              100% Free Instant PDF Access
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15803D]" />
-              Real-World SQA Scenarios
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0284C7]" />
-              Bangla &amp; English QA Guides
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <FileCheck2 className="h-4 w-4 shrink-0 text-[#0284C7]" />
-              Download Any or All PDFs
-            </span>
-          </div>
         </div>
 
-        <div className="min-w-0 lg:col-span-6 space-y-6">
-          <ChecklistTabletMockup
-            fileName={selected.fileName}
-            title={selected.title}
-          />
-          <div className="rounded-2xl border border-[#FDE047] bg-white p-4 sm:p-6 shadow-md">
-            {unlocked ? (
-              <div className="rounded-xl border border-[#86EFAC] bg-[#DCFCE7] p-5 space-y-4">
-                <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#15803D]" />
-                  <div>
-                    <h4 className="text-base font-bold text-[#0F172A]">
-                      Free QA Vault Unlocked!
-                    </h4>
-                    <p className="text-xs text-[#334155]">
-                      Download whichever PDF you need below:
-                    </p>
-                  </div>
-                </div>
-                <div className="space-y-2.5">
-                  {resources.map((item) => (
-                    <a
-                      key={item.id}
-                      href={item.downloadUrl}
-                      download={item.fileName}
-                      className="flex w-full items-center justify-between gap-3 rounded-xl bg-[#15803D] px-4 py-3 text-xs font-bold text-white transition hover:brightness-110"
-                    >
-                      <span className="truncate">{item.title}</span>
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1">
-                        <Download className="h-3.5 w-3.5" />
-                        PDF
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <FreeVaultForm
-                resourceTitle={selected.title}
-                downloadPath={selected.downloadUrl}
-                fileName={selected.fileName}
-                onUnlocked={() => setUnlocked(true)}
-              />
-            )}
+        {/* Slide Content */}
+        <div
+          key={active.id}
+          className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10"
+        >
+          <div className="min-w-0 space-y-5 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-[#FDE047] bg-white px-3 py-1 font-mono text-[11px] font-semibold text-[#713F12]">
+              {active.fileName}
+            </div>
+
+            <h2 className="text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
+              {active.title}
+            </h2>
+            <p className="text-sm leading-relaxed text-[#334155] sm:text-base">
+              {active.subtitle}
+            </p>
+
+            {/* 3 Key Bullet Highlights */}
+            <ul className="space-y-2 rounded-2xl border border-[#FDE047] bg-white/90 p-4 text-xs font-medium text-[#0F172A]">
+              {highlights.map((point) => (
+                <li key={point} className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => setModalResource(active)}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0369A1] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-sky-600/20 transition hover:brightness-110"
+              >
+                <Download className="h-4 w-4" />
+                Get Free PDF
+              </button>
+
+              <Link
+                href="/free-vault"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-5 py-3.5 text-sm font-bold text-[#0F172A] transition hover:border-[#0284C7] hover:text-[#0284C7]"
+              >
+                Browse All Free Resources
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: Book-style Preview Card */}
+          <div className="min-w-0 lg:col-span-6">
+            <ChecklistTabletMockup
+              fileName={active.fileName}
+              title={active.title}
+            />
           </div>
         </div>
       </div>
-    </div>
+
+      <FreeResourceLeadModal
+        resource={modalResource}
+        onClose={() => setModalResource(null)}
+      />
+    </>
   );
 }

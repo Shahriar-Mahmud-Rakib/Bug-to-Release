@@ -120,7 +120,7 @@ export function BrandSupportPill() {
                 <ArrowRight className="h-3 w-3" />
               </Link>
               <Link
-                href="/#free-vault"
+                href="/free-vault"
                 onClick={() => setOpen(false)}
                 className="inline-flex items-center gap-1 text-[#15803D] hover:underline"
               >

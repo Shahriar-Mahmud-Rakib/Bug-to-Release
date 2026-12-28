@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { label: "Practice Lab", href: "/practice" },
   { label: "Blog", href: "/blog" },
   { label: "Track Order", href: "/track-order" },
-  { label: "Free Vault", href: "/#free-vault" },
+  { label: "Free Vault", href: "/free-vault" },
   { label: "About", href: "/#about" },
 ];
 

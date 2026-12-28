@@ -139,7 +139,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#free-vault"
+                  href="/free-vault"
                   className="text-sky-50 transition hover:text-[#FEF08A]"
                 >
                   Free QA Vault (PDF)

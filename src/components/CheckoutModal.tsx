@@ -653,6 +653,31 @@ export function CheckoutModal({
                     </div>
                   </div>
 
+                  {/* What You Unlock Ecosystem Value Box */}
+                  <div className="mt-4 rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 p-3 space-y-1.5">
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#34D399]">
+                      What You Unlock (Included Free)
+                    </p>
+                    <ul className="space-y-1 text-[11px] text-slate-200">
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#34D399]" />
+                        <span>
+                          Licensed Watermarked PDF (via Order ID)
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#34D399]" />
+                        <span>10 Daily AI QA Mentor Reviews</span>
+                      </li>
+                      <li className="flex items-start gap-1.5">
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
+                        <span>
+                          ShopKori Lab Solutions &amp; Future Updates
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+
                   {/* Apply Promo Code */}
                   <div className="mt-4 border-t border-white/10 pt-4">
                     <label className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-300">

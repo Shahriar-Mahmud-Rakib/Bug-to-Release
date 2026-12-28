@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
 import { isValidEmail } from "@/lib/validation";
+import { TrustBar } from "@/components/TrustBar";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -218,6 +219,10 @@ export function Footer() {
               )}
             </div>
           </div>
+        </div>
+
+        <div className="mt-5">
+          <TrustBar variant="footer" />
         </div>
 
         <div className="mt-4 flex flex-col items-center justify-between gap-2 border-t border-white/20 pt-2.5 text-xs text-sky-100 sm:flex-row">

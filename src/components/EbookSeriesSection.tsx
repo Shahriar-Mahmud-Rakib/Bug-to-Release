@@ -192,6 +192,36 @@ export function EbookSeriesSection({
                   <p className="mt-1.5 font-mono text-[11px] text-[#64748B]">
                     {book.pages} • {book.format}
                   </p>
+
+                  {isAvailable && (
+                    <div className="mt-3 rounded-xl border border-[#10B981]/35 bg-gradient-to-br from-[#ECFDF5] via-white to-[#EEF2FF]/70 p-3 space-y-1.5">
+                      <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#047857]">
+                        What You Unlock (Included Free with Book)
+                      </p>
+                      <ul className="space-y-1 text-[11px] font-medium text-[#0F172A]">
+                        <li className="flex items-start gap-1.5">
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                          <span>
+                            Licensed Watermarked PDF (Instant Download via Order
+                            ID)
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-1.5">
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                          <span>
+                            10 Daily AI QA Mentor Reviews (/practice/ai-mentor)
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-1.5">
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6366F1]" />
+                          <span>
+                            Full ShopKori Bug-Hunt Lab Solutions &amp; Future
+                            Book Updates
+                          </span>
+                        </li>
+                      </ul>
+                    </div>
+                  )}
                 </div>
 
                 {/* Actions */}

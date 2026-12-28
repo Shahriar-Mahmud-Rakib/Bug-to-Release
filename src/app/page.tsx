@@ -26,11 +26,13 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { FlashSaleBanner } from "@/components/FlashSaleBanner";
 import { FreeVaultSection } from "@/components/FreeVaultSection";
 import { ScrollToNewsletterButton } from "@/components/ScrollToNewsletterButton";
+import { TrustBar } from "@/components/TrustBar";
 import {
   BlogCategoryCover,
   HeroPipelineIllustration,
 } from "@/components/VisualGraphics";
 import { getAllPostsAsync } from "@/lib/blog";
+import { getTrustStats } from "@/lib/trust-stats";
 import {
   getAllFreeResourcesAsync,
   getPublicEbooksAsync,
@@ -192,6 +194,19 @@ export default function HomePage() {
 
       {/* BEFORE & AFTER VISUAL PROOF */}
       <BeforeAfterProof />
+
+      {/* LIVE TRUST BAR */}
+      <section className="border-b border-[#E2E8F0] bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+          <Suspense
+            fallback={
+              <div className="h-10 animate-pulse rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF]" />
+            }
+          >
+            <DynamicTrustBar />
+          </Suspense>
+        </div>
+      </section>
 
       {/* FEATURED 3-BOOK SQA SERIES SECTION */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
@@ -539,6 +554,13 @@ async function DynamicFlashSaleBanner() {
   cacheLife("minutes");
   const event = await getSaleEventAsync();
   return <FlashSaleBanner event={event} />;
+}
+
+async function DynamicTrustBar() {
+  "use cache";
+  cacheLife("minutes");
+  const stats = await getTrustStats();
+  return <TrustBar initialStats={stats} variant="hero" />;
 }
 
 async function DynamicEbooksSection({

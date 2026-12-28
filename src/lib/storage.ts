@@ -354,6 +354,21 @@ export async function findVerifiedOrderForDownload(
     if (!error && data) {
       return data as EbookOrder;
     }
+    if (error && error.code === "42501") {
+      const pubClient = getSupabaseClient(false);
+      if (pubClient) {
+        let pubQuery = pubClient
+          .from("ebook_orders")
+          .select("*")
+          .eq("email", email)
+          .eq("status", "verified");
+        if (isUuid) pubQuery = pubQuery.eq("id", cleanId);
+        else if (isSixDigitCode) pubQuery = pubQuery.eq("order_code", cleanId);
+        else pubQuery = pubQuery.eq("transaction_id", cleanId);
+        const { data: pubData } = await pubQuery.limit(1).maybeSingle();
+        if (pubData) return pubData as EbookOrder;
+      }
+    }
     return null;
   }
 

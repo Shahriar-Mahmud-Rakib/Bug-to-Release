@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { getAllEbooksAsync } from "@/lib/catalog";
+import { sendPaymentVerifiedEmail } from "@/lib/mailer";
 import {
   deleteOrder,
   updateOrderStatus,
@@ -27,6 +29,27 @@ export async function PATCH(
     const updated = await updateOrderStatus(id, status);
     if (!updated) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
+    }
+
+    if (status === "verified") {
+      const books = await getAllEbooksAsync();
+      const matchedBook = books.find((b) =>
+        updated.book_slug
+          ? b.slug === updated.book_slug
+          : b.id === updated.book_id
+      );
+      const downloadUrl =
+        matchedBook?.downloadUrl ||
+        "/downloads/mobile-app-testing-checklist.pdf";
+
+      await sendPaymentVerifiedEmail({
+        to: updated.email,
+        name: updated.name,
+        orderCode: updated.order_code || updated.id.slice(0, 6).toUpperCase(),
+        bookTitle: updated.book_title,
+        transactionId: updated.transaction_id,
+        downloadUrl,
+      });
     }
 
     return NextResponse.json({ order: updated });

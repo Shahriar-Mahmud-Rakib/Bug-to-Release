@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { getAllEbooksAsync } from "@/lib/catalog";
 import { incrementCouponUsage, validateCouponForAmount } from "@/lib/coupons";
+import { sendOrderVoucherEmail } from "@/lib/mailer";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { createOrder, listOrders, type PaymentMethod } from "@/lib/storage";
 import { isValidEmail } from "@/lib/validation";
@@ -158,6 +159,16 @@ export async function POST(request: Request) {
     if (appliedCouponCode) {
       await incrementCouponUsage(appliedCouponCode);
     }
+
+    await sendOrderVoucherEmail({
+      to: order.email,
+      name: order.name,
+      orderCode: order.order_code || order.id.slice(0, 6).toUpperCase(),
+      bookTitle: order.book_title,
+      amountBdt: order.amount_bdt,
+      paymentMethod: order.payment_method,
+      transactionId: order.transaction_id,
+    });
 
     return NextResponse.json(
       {

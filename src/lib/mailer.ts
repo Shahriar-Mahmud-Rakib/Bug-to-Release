@@ -71,6 +71,21 @@ export async function sendBrandEmail({
       return false;
     }
 
+    const rawText = await res.text().catch(() => "");
+    if (rawText) {
+      try {
+        const parsed = JSON.parse(rawText) as { ok?: boolean; error?: string };
+        if (parsed.ok === false) {
+          console.error(
+            `[mailer] Webhook returned error: ${parsed.error || rawText.slice(0, 200)}`
+          );
+          return false;
+        }
+      } catch {
+        // Non-JSON 200 response
+      }
+    }
+
     return true;
   } catch (err) {
     console.error(

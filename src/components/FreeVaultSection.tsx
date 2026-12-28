@@ -28,30 +28,49 @@ function getHighlightsForResource(item: FreeResourceItem): string[] {
   const cat = getFreeResourceCategory(item);
   if (cat === "Interview Prep") {
     return [
-      "60+ real SQA interview questions & clear Bangla answers",
-      "Covers STLC, Test Design, Bug Reporting, API & SQL",
-      "Scenario-based problem solving for job-ready confidence",
+      "60+ real SQA interview Q&A in Bangla",
+      "STLC, Test Design, Bug Reporting & API",
+      "Scenario-based answers for job prep",
     ];
   }
   if (cat === "API & DevTools") {
     return [
-      "Practical DevTools & API verification workflows",
-      "Step-by-step assertions, status codes & payload checks",
-      "Ready-to-use templates for daily QA execution",
+      "DevTools & API verification workflows",
+      "Status codes, assertions & payload checks",
+      "Ready-to-use daily QA templates",
     ];
   }
   if (cat === "QA Guide") {
     return [
-      "Structured SQA playbooks & practical testing workflows",
-      "Real-world examples for web, mobile & API quality",
-      "Actionable templates to ship with confidence",
+      "Structured SQA playbooks & workflows",
+      "Web, mobile & API quality examples",
+      "Actionable release sign-off templates",
     ];
   }
   return [
-    "Pre-release Android & iOS edge cases & network states",
-    "Call/notification interrupts, permissions & performance",
-    "Production-ready Play Store & App Store sign-off checks",
+    "Android & iOS pre-release edge cases",
+    "Offline, network & interrupt scenarios",
+    "Play Store & App Store sign-off checks",
   ];
+}
+
+const SLOTS = [-2, -1, 0, 1, 2] as const;
+
+function getSlotClasses(offset: number): string {
+  switch (offset) {
+    case 0:
+      return "z-30 translate-x-0 scale-100 opacity-100 shadow-2xl border-[#38BDF8] ring-2 ring-[#38BDF8]/20";
+    case -1:
+      return "z-20 -translate-x-[36%] sm:-translate-x-[58%] lg:-translate-x-[66%] scale-90 opacity-80 shadow-lg border-[#E2E8F0] cursor-pointer hover:opacity-95";
+    case 1:
+      return "z-20 translate-x-[36%] sm:translate-x-[58%] lg:translate-x-[66%] scale-90 opacity-80 shadow-lg border-[#E2E8F0] cursor-pointer hover:opacity-95";
+    case -2:
+      return "hidden md:flex z-10 -translate-x-[112%] lg:-translate-x-[126%] scale-[0.80] opacity-50 shadow-md border-[#E2E8F0] cursor-pointer hover:opacity-75";
+    case 2:
+      return "hidden md:flex z-10 translate-x-[112%] lg:translate-x-[126%] scale-[0.80] opacity-50 shadow-md border-[#E2E8F0] cursor-pointer hover:opacity-75";
+    default:
+      return "";
+  }
 }
 
 export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
@@ -67,16 +86,13 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
     if (count <= 1 || isPaused || modalResource) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % count);
-    }, 4000);
+    }, 3500);
     return () => window.clearInterval(timer);
   }, [count, isPaused, modalResource]);
 
   if (count === 0) return null;
 
-  const safeIndex = activeIndex % count;
-  const active = resources[safeIndex];
-  const category = getFreeResourceCategory(active);
-  const highlights = getHighlightsForResource(active);
+  const safeActive = ((activeIndex % count) + count) % count;
 
   function handlePrev() {
     setActiveIndex((prev) => (prev - 1 + count) % count);
@@ -93,113 +109,148 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={() => setIsPaused(true)}
         onTouchEnd={() => setIsPaused(false)}
-        className="relative overflow-hidden rounded-3xl border border-[#FACC15] bg-gradient-to-br from-[#FEFCE8] via-white to-[#FEF9C3]/60 p-5 sm:p-10 lg:p-12 shadow-lg shadow-amber-500/10"
+        className="rounded-3xl border border-[#FACC15] bg-gradient-to-b from-[#FEFCE8] via-white to-[#F0F9FF]/60 px-4 py-8 sm:px-8 sm:py-12 shadow-lg shadow-amber-500/10"
       >
-        {/* Top Row: Dynamic Count Badge + Carousel Controls */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-semibold text-[#15803D]">
-              <Sparkles className="h-3.5 w-3.5" />
-              Free QA Vault ({count}{" "}
-              {count === 1 ? "Free PDF" : "Free PDFs"})
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-semibold text-[#0369A1]">
-              {category}
-            </span>
-          </div>
-
-          {count > 1 && (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous free resource"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <div className="flex items-center gap-1.5 px-1">
-                {resources.map((item, idx) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    aria-label={`Show ${item.title}`}
-                    className={`h-2 rounded-full transition-all ${
-                      idx === safeIndex
-                        ? "w-6 bg-[#0284C7]"
-                        : "w-2 bg-[#CBD5E1] hover:bg-[#94A3B8]"
-                    }`}
-                  />
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next free resource"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          )}
+        {/* Centered Header */}
+        <div className="mx-auto max-w-2xl text-center space-y-2.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3.5 py-1 font-mono text-xs font-semibold text-[#15803D]">
+            <Sparkles className="h-3.5 w-3.5" />
+            Free QA Vault ({count} {count === 1 ? "Free PDF" : "Free PDFs"})
+          </span>
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
+            Practical SQA Guides &amp; Checklists — 100% Free
+          </h2>
+          <p className="text-xs leading-relaxed text-[#475569] sm:text-sm">
+            Click any card to focus or unlock instant PDF download. Unlock once
+            for 1-click access to every resource.
+          </p>
         </div>
 
-        {/* Slide Content */}
-        <div
-          key={active.id}
-          className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10"
-        >
-          <div className="min-w-0 space-y-5 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-[#FDE047] bg-white px-3 py-1 font-mono text-[11px] font-semibold text-[#713F12]">
-              {active.fileName}
-            </div>
+        {/* 5-Card Stacked Coverflow Stage */}
+        <div className="relative mx-auto mt-8 flex h-[475px] w-full max-w-5xl items-center justify-center overflow-hidden sm:h-[490px]">
+          {SLOTS.map((offset) => {
+            const targetIndex =
+              (((safeActive + offset) % count) + count) % count;
+            const item = resources[targetIndex];
+            const category = getFreeResourceCategory(item);
+            const highlights = getHighlightsForResource(item);
+            const isCenter = offset === 0;
 
-            <h2 className="text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
-              {active.title}
-            </h2>
-            <p className="text-sm leading-relaxed text-[#334155] sm:text-base">
-              {active.subtitle}
-            </p>
+            return (
+              <div
+                key={`slot-${offset}`}
+                onClick={() => {
+                  if (!isCenter) {
+                    setActiveIndex((prev) => prev + offset);
+                  }
+                }}
+                role={!isCenter ? "button" : undefined}
+                tabIndex={!isCenter ? 0 : undefined}
+                onKeyDown={(e) => {
+                  if (!isCenter && (e.key === "Enter" || e.key === " ")) {
+                    e.preventDefault();
+                    setActiveIndex((prev) => prev + offset);
+                  }
+                }}
+                className={`absolute flex w-[275px] sm:w-[305px] flex-col justify-between rounded-3xl border bg-white p-4 transition-all duration-500 ease-out ${getSlotClasses(
+                  offset
+                )}`}
+              >
+                {/* Top: Auto-generated 3D Mini Book Cover */}
+                <FreeBookCoverCard
+                  title={item.title}
+                  category={category}
+                  fileName={item.fileName}
+                  compact
+                />
 
-            {/* 3 Key Bullet Highlights */}
-            <ul className="space-y-2 rounded-2xl border border-[#FDE047] bg-white/90 p-4 text-xs font-medium text-[#0F172A]">
-              {highlights.map((point) => (
-                <li key={point} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" />
-                  <span>{point}</span>
-                </li>
+                {/* Middle: Title + 2-3 Short Bullet Topics */}
+                <div className="mt-3.5 space-y-2.5 px-1">
+                  <h3 className="line-clamp-2 text-sm font-extrabold leading-snug text-[#0F172A]">
+                    {item.title}
+                  </h3>
+                  <ul className="space-y-1.5 text-[11px] font-medium text-[#334155]">
+                    {highlights.map((topic) => (
+                      <li key={topic} className="flex items-start gap-1.5">
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#15803D]" />
+                        <span className="line-clamp-1">{topic}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Bottom: Full-width Get Free PDF CTA */}
+                <div className="mt-4">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (!isCenter) {
+                        setActiveIndex((prev) => prev + offset);
+                      } else {
+                        setModalResource(item);
+                      }
+                    }}
+                    className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold transition ${
+                      isCenter
+                        ? "bg-gradient-to-r from-[#0284C7] to-[#0369A1] text-white shadow-md shadow-sky-600/20 hover:brightness-110"
+                        : "bg-[#F1F5F9] text-[#334155] hover:bg-[#E2E8F0]"
+                    }`}
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Get Free PDF
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Controls + Pill Indicators + Browse All Link */}
+        <div className="mt-4 flex flex-col items-center gap-4">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous free resource"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#CBD5E1] bg-white text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+
+            <div className="flex items-center gap-1.5 px-1">
+              {resources.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`Focus ${item.title}`}
+                  className={`h-2 rounded-full transition-all ${
+                    idx === safeActive
+                      ? "w-7 bg-[#0284C7]"
+                      : "w-2 bg-[#CBD5E1] hover:bg-[#94A3B8]"
+                  }`}
+                />
               ))}
-            </ul>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => setModalResource(active)}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0369A1] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-sky-600/20 transition hover:brightness-110"
-              >
-                <Download className="h-4 w-4" />
-                Get Free PDF
-              </button>
-
-              <Link
-                href="/free-vault"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-5 py-3.5 text-sm font-bold text-[#0F172A] transition hover:border-[#0284C7] hover:text-[#0284C7]"
-              >
-                Browse All Free Resources
-                <ArrowRight className="h-4 w-4" />
-              </Link>
             </div>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next free resource"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#CBD5E1] bg-white text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
           </div>
 
-          {/* Right: Zero-Image Auto-Styled Book Cover Card */}
-          <div className="min-w-0 lg:col-span-6">
-            <FreeBookCoverCard
-              title={active.title}
-              category={category}
-              fileName={active.fileName}
-            />
-          </div>
+          <Link
+            href="/free-vault"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-5 py-2.5 text-xs font-bold text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
+          >
+            Browse All Free Resources ({count})
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
 

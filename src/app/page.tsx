@@ -195,19 +195,6 @@ export default function HomePage() {
       {/* BEFORE & AFTER VISUAL PROOF */}
       <BeforeAfterProof />
 
-      {/* LIVE TRUST BAR */}
-      <section className="border-b border-[#E2E8F0] bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-          <Suspense
-            fallback={
-              <div className="h-10 animate-pulse rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF]" />
-            }
-          >
-            <DynamicTrustBar />
-          </Suspense>
-        </div>
-      </section>
-
       {/* FEATURED 3-BOOK SQA SERIES SECTION */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -509,7 +496,7 @@ export default function HomePage() {
       <FaqAccordion />
 
       {/* FINAL CONVERSION CTA BANNER */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl border border-[#BAE6FD] bg-gradient-to-r from-[#0284C7] via-[#0369A1] to-[#0F172A] p-6 sm:p-12 shadow-xl">
           <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl space-y-3">
@@ -543,6 +530,24 @@ export default function HomePage() {
               </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* COMMUNITY & PLATFORM MOMENTUM KPI STRIP */}
+      <section className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="text-center">
+            <h2 className="text-xl font-extrabold text-[#0F172A] sm:text-2xl">
+              Community &amp; Platform Momentum
+            </h2>
+          </div>
+          <Suspense
+            fallback={
+              <div className="mx-auto h-32 max-w-5xl animate-pulse rounded-2xl border border-[#BAE6FD] bg-white" />
+            }
+          >
+            <DynamicTrustBar />
+          </Suspense>
         </div>
       </section>
     </div>

@@ -225,17 +225,17 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
 
         {/* Controls + Pill Indicators + Browse All Link */}
         <div className="mt-4 flex flex-col items-center gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous free resource"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#CBD5E1] bg-white text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#CBD5E1] bg-white text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
 
-            <div className="flex items-center gap-1.5 px-1">
+            <div className="flex items-center gap-0.5 px-1">
               {resources.map((item, idx) => (
                 <button
                   key={item.id}
@@ -245,12 +245,16 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
                     setVirtualIndex((prev) => prev + delta);
                   }}
                   aria-label={`Focus ${item.title}`}
-                  className={`h-2 rounded-full transition-all ${
-                    idx === safeActive
-                      ? "w-7 bg-[#0284C7]"
-                      : "w-2 bg-[#CBD5E1] hover:bg-[#94A3B8]"
-                  }`}
-                />
+                  className="inline-flex min-h-[40px] min-w-[28px] items-center justify-center px-1"
+                >
+                  <span
+                    className={`h-2 rounded-full transition-all ${
+                      idx === safeActive
+                        ? "w-7 bg-[#0284C7]"
+                        : "w-2 bg-[#94A3B8] hover:bg-[#64748B]"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
 
@@ -258,7 +262,7 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
               type="button"
               onClick={handleNext}
               aria-label="Next free resource"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#CBD5E1] bg-white text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#CBD5E1] bg-white text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -266,7 +270,7 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
 
           <Link
             href="/free-vault"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-5 py-2.5 text-xs font-bold text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-5 py-2.5 text-xs font-bold text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
           >
             Browse All Free Resources ({count})
             <ArrowRight className="h-3.5 w-3.5" />

@@ -56,12 +56,12 @@ export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {
         </span>
         {stats.learnersCount}+ Learners Practicing in QA Lab
       </span>
-      <span className={isFooter ? "text-sky-200" : "text-[#64748B]"}>•</span>
+      <span className={isFooter ? "text-white/80" : "text-[#475569]"}>•</span>
       <span className="font-semibold">
         {stats.freeResourcesCount} Free QA{" "}
         {stats.freeResourcesCount === 1 ? "Guide" : "Guides"} Available
       </span>
-      <span className={isFooter ? "text-sky-200" : "text-[#64748B]"}>•</span>
+      <span className={isFooter ? "text-white/80" : "text-[#475569]"}>•</span>
       <span className="font-semibold">
         {stats.totalGuidesDownloaded}+ Guides Downloaded
       </span>

@@ -167,11 +167,11 @@ export function EbookSeriesSection({
                             ৳{book.originalPriceBdt}
                           </span>
                         )}
-                        <span className="ml-1.5 font-mono text-xs text-[#64748B]">
+                        <span className="ml-1.5 font-mono text-xs text-[#475569]">
                           BDT
                         </span>
                       </div>
-                      <div className="text-right font-mono text-xs text-[#64748B]">
+                      <div className="text-right font-mono text-xs text-[#475569]">
                         <span className="font-bold text-[#0F172A]">
                           ${book.priceUsd}
                         </span>{" "}
@@ -184,12 +184,12 @@ export function EbookSeriesSection({
                         <Clock className="h-3 w-3 text-[#06B6D4]" />
                         Upcoming
                       </span>
-                      <span className="font-mono text-[11px] font-medium text-[#64748B]">
+                      <span className="font-mono text-[11px] font-medium text-[#475569]">
                         In Production
                       </span>
                     </div>
                   )}
-                  <p className="mt-1.5 font-mono text-[11px] text-[#64748B]">
+                  <p className="mt-1.5 font-mono text-[11px] text-[#475569]">
                     {book.pages} • {book.format}
                   </p>
 

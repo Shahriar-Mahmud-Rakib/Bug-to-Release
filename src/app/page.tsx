@@ -179,10 +179,10 @@ export default function HomePage() {
                   >
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-3 text-sm font-bold text-[#0F172A]">
+                  <h2 className="mt-3 text-sm font-bold text-[#0F172A]">
                     {pillar.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
+                  </h2>
+                  <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                     {pillar.desc}
                   </p>
                 </div>
@@ -451,9 +451,9 @@ export default function HomePage() {
                   className="h-full w-full object-contain rounded-2xl"
                 />
               </div>
-              <h3 className="mt-5 text-xl font-extrabold text-[#0F172A]">
+              <p className="mt-5 text-xl font-extrabold text-[#0F172A]">
                 {SITE_CONFIG.author.name}
-              </h3>
+              </p>
               <p className="mt-1 text-sm font-semibold text-[#0284C7]">
                 {SITE_CONFIG.author.role}
               </p>

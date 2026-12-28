@@ -142,7 +142,7 @@ export function BookCoverArt({
           alt={title}
           width={420}
           height={520}
-          unoptimized
+          unoptimized={!coverImage.startsWith("/")}
           className="relative z-10 h-56 w-auto rounded-xl object-contain drop-shadow-[0_20px_30px_rgba(6,182,212,0.22)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-64"
         />
       </div>

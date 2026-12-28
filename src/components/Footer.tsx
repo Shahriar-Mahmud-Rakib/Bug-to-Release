@@ -101,7 +101,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/"
-                  className="text-sky-50 transition hover:text-[#FEF08A]"
+                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
                 >
                   Home
                 </Link>
@@ -109,7 +109,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/ebooks"
-                  className="text-sky-50 transition hover:text-[#FEF08A]"
+                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
                 >
                   SQA E-Book Series
                 </Link>
@@ -117,7 +117,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/practice"
-                  className="text-sky-50 transition hover:text-[#FEF08A]"
+                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
                 >
                   Interactive QA Practice Lab
                 </Link>
@@ -125,7 +125,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/blog"
-                  className="text-sky-50 transition hover:text-[#FEF08A]"
+                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
                 >
                   Engineering &amp; QA Blog
                 </Link>
@@ -133,7 +133,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/track-order"
-                  className="text-sky-50 transition hover:text-[#FEF08A]"
+                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
                 >
                   Track Order &amp; Download
                 </Link>
@@ -141,7 +141,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/free-vault"
-                  className="text-sky-50 transition hover:text-[#FEF08A]"
+                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
                 >
                   Free QA Vault (PDF)
                 </Link>
@@ -149,7 +149,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#about"
-                  className="text-sky-50 transition hover:text-[#FEF08A]"
+                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
                 >
                   About Bug to Release
                 </Link>

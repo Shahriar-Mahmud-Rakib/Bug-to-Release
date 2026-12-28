@@ -27,11 +27,19 @@ interface FreeResourceLeadModalProps {
   onClose: () => void;
 }
 
-export function getFreeResourceCategory(
-  item: FreeResourceItem
-): "Interview Prep" | "Checklists" | "API & Tools" {
+import type { FreeCategory } from "@/components/FreeBookCoverCard";
+
+export function getFreeResourceCategory(item: FreeResourceItem): FreeCategory {
+  if (
+    item.category === "Interview Prep" ||
+    item.category === "Checklists" ||
+    item.category === "API & DevTools" ||
+    item.category === "QA Guide"
+  ) {
+    return item.category;
+  }
   const hay = `${item.title} ${item.subtitle} ${item.fileName}`.toLowerCase();
-  if (hay.includes("interview") || hay.includes("q&a") || hay.includes("কার্ড")) {
+  if (hay.includes("interview") || hay.includes("q&a")) {
     return "Interview Prep";
   }
   if (
@@ -40,7 +48,10 @@ export function getFreeResourceCategory(
     hay.includes("devtools") ||
     hay.includes("sql")
   ) {
-    return "API & Tools";
+    return "API & DevTools";
+  }
+  if (hay.includes("guide") || hay.includes("playbook")) {
+    return "QA Guide";
   }
   return "Checklists";
 }

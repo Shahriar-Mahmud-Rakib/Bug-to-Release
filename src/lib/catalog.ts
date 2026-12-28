@@ -9,12 +9,21 @@ const EBOOKS_FILE = path.join(DATA_DIR, "ebooks.json");
 const FREE_RESOURCES_FILE = path.join(DATA_DIR, "free-resources.json");
 const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
 
+export type FreeResourceCategory =
+  | "Interview Prep"
+  | "Checklists"
+  | "API & DevTools"
+  | "QA Guide";
+
 export interface FreeResourceItem {
   id: string;
   title: string;
   subtitle: string;
   downloadUrl: string;
   fileName: string;
+  category?: FreeResourceCategory;
+  highlights?: string[];
+  sortOrder?: number;
   isActive: boolean;
   createdAt: string;
 }
@@ -42,11 +51,35 @@ function getSupabaseClient(admin = false): SupabaseClient | null {
 
 const DEFAULT_FREE_RESOURCES: FreeResourceItem[] = [
   {
+    id: "60-sqa-interview-qa-bangla-guide",
+    title: "60+ SQA Interview Q&A (Bangla Guide)",
+    subtitle:
+      "৬০+ বাস্তবভিত্তিক SQA ইন্টারভিউ প্রশ্ন ও উত্তর (বাংলা গাইড) — Manual QA, STLC, Test Design, Bug Reporting, API, SQL ও Scenario-based প্রশ্নোত্তরসহ সম্পূর্ণ প্রস্তুতি।",
+    downloadUrl: "/free/60-sqa-interview-qa-bangla-guide.pdf",
+    fileName: "60-SQA-Interview-QA-Bangla-Guide-Bug-to-Release.pdf",
+    category: "Interview Prep",
+    highlights: [
+      "60+ real SQA interview questions & clear Bangla answers",
+      "Covers STLC, Test Design, Bug Reporting, API & SQL",
+      "Scenario-based problem solving for job-ready confidence",
+    ],
+    sortOrder: 1,
+    isActive: true,
+    createdAt: "2026-12-28T17:20:00.000Z",
+  },
+  {
     id: "mobile-app-testing-checklist",
     title: SITE_CONFIG.leadMagnet.title,
     subtitle: SITE_CONFIG.leadMagnet.subtitle,
     downloadUrl: SITE_CONFIG.leadMagnet.downloadPath,
     fileName: "Mobile_App_Testing_Checklist.pdf",
+    category: "Checklists",
+    highlights: [
+      "Pre-release Android & iOS edge cases & network states",
+      "Call/notification interrupts, permissions & performance",
+      "Production-ready Play Store & App Store sign-off checks",
+    ],
+    sortOrder: 2,
     isActive: true,
     createdAt: "2026-12-23T00:00:00.000Z",
   },
@@ -232,6 +265,9 @@ interface SupabaseFreeRow {
   subtitle: string;
   download_url: string;
   file_name: string;
+  category?: string | null;
+  highlights?: string[] | null;
+  sort_order?: number | null;
   is_active: boolean;
   created_at: string;
 }
@@ -243,9 +279,21 @@ function rowToFree(r: SupabaseFreeRow): FreeResourceItem {
     subtitle: r.subtitle,
     downloadUrl: r.download_url,
     fileName: r.file_name,
+    category: (r.category as FreeResourceCategory) ?? undefined,
+    highlights: Array.isArray(r.highlights) ? r.highlights : undefined,
+    sortOrder: typeof r.sort_order === "number" ? r.sort_order : undefined,
     isActive: r.is_active,
     createdAt: r.created_at,
   };
+}
+
+function sortFreeResources(items: FreeResourceItem[]): FreeResourceItem[] {
+  return [...items].sort((a, b) => {
+    const ao = a.sortOrder ?? 9999;
+    const bo = b.sortOrder ?? 9999;
+    if (ao !== bo) return ao - bo;
+    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+  });
 }
 
 export async function getAllFreeResourcesAsync(): Promise<FreeResourceItem[]> {
@@ -256,13 +304,14 @@ export async function getAllFreeResourcesAsync(): Promise<FreeResourceItem[]> {
       .select("*")
       .order("created_at", { ascending: false });
     if (!error && data && data.length > 0) {
-      return (data as SupabaseFreeRow[]).map(rowToFree);
+      return sortFreeResources((data as SupabaseFreeRow[]).map(rowToFree));
     }
   }
-  return ensureLocalJson<FreeResourceItem>(
+  const local = await ensureLocalJson<FreeResourceItem>(
     FREE_RESOURCES_FILE,
     DEFAULT_FREE_RESOURCES
   );
+  return sortFreeResources(local);
 }
 
 export async function getActiveFreeResourceAsync(): Promise<FreeResourceItem> {
@@ -279,19 +328,40 @@ export async function saveFreeResourceAsync(
     subtitle: input.subtitle,
     downloadUrl: input.downloadUrl,
     fileName: input.fileName,
+    category: input.category,
+    highlights: input.highlights,
+    sortOrder: input.sortOrder,
     isActive: input.isActive,
     createdAt: input.createdAt || new Date().toISOString(),
   };
 
   const supabase = getSupabaseClient(true);
   if (supabase) {
-    if (record.isActive) {
-      await supabase
-        .from("free_resources")
-        .update({ is_active: false })
-        .neq("id", record.id);
-    }
+    const fullRow = {
+      id: record.id,
+      title: record.title,
+      subtitle: record.subtitle,
+      download_url: record.downloadUrl,
+      file_name: record.fileName,
+      category: record.category ?? null,
+      highlights: record.highlights ?? null,
+      sort_order: record.sortOrder ?? 99,
+      is_active: record.isActive,
+      created_at: record.createdAt,
+    };
+
     const { data, error } = await supabase
+      .from("free_resources")
+      .upsert(fullRow, { onConflict: "id" })
+      .select()
+      .single();
+
+    if (!error && data) {
+      return rowToFree(data as SupabaseFreeRow);
+    }
+
+    // Graceful fallback if optional columns aren't added yet
+    const { data: baseData, error: baseError } = await supabase
       .from("free_resources")
       .upsert(
         {
@@ -307,17 +377,14 @@ export async function saveFreeResourceAsync(
       )
       .select()
       .single();
-    if (error) throw new Error(error.message);
-    return rowToFree(data as SupabaseFreeRow);
+    if (baseError) throw new Error(baseError.message);
+    return rowToFree(baseData as SupabaseFreeRow);
   }
 
-  let list = await ensureLocalJson<FreeResourceItem>(
+  const list = await ensureLocalJson<FreeResourceItem>(
     FREE_RESOURCES_FILE,
     DEFAULT_FREE_RESOURCES
   );
-  if (record.isActive) {
-    list = list.map((item) => ({ ...item, isActive: false }));
-  }
   const idx = list.findIndex((item) => item.id === record.id);
   if (idx >= 0) {
     list[idx] = record;

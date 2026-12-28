@@ -11,17 +11,20 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { FreeResourceItem } from "@/lib/catalog";
+import { FreeBookCoverCard } from "@/components/FreeBookCoverCard";
 import {
   FreeResourceLeadModal,
   getFreeResourceCategory,
 } from "@/components/FreeResourceLeadModal";
-import { ChecklistTabletMockup } from "@/components/VisualGraphics";
 
 interface FreeVaultSectionProps {
   resources: FreeResourceItem[];
 }
 
 function getHighlightsForResource(item: FreeResourceItem): string[] {
+  if (item.highlights && item.highlights.length > 0) {
+    return item.highlights.slice(0, 3);
+  }
   const cat = getFreeResourceCategory(item);
   if (cat === "Interview Prep") {
     return [
@@ -30,11 +33,18 @@ function getHighlightsForResource(item: FreeResourceItem): string[] {
       "Scenario-based problem solving for job-ready confidence",
     ];
   }
-  if (cat === "API & Tools") {
+  if (cat === "API & DevTools") {
     return [
       "Practical DevTools & API verification workflows",
       "Step-by-step assertions, status codes & payload checks",
       "Ready-to-use templates for daily QA execution",
+    ];
+  }
+  if (cat === "QA Guide") {
+    return [
+      "Structured SQA playbooks & practical testing workflows",
+      "Real-world examples for web, mobile & API quality",
+      "Actionable templates to ship with confidence",
     ];
   }
   return [
@@ -91,7 +101,7 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-semibold text-[#15803D]">
               <Sparkles className="h-3.5 w-3.5" />
               Free QA Vault ({count}{" "}
-              {count === 1 ? "Free Resource" : "Free Resources"})
+              {count === 1 ? "Free PDF" : "Free PDFs"})
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-semibold text-[#0369A1]">
               {category}
@@ -182,11 +192,12 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
             </div>
           </div>
 
-          {/* Right: Book-style Preview Card */}
+          {/* Right: Zero-Image Auto-Styled Book Cover Card */}
           <div className="min-w-0 lg:col-span-6">
-            <ChecklistTabletMockup
-              fileName={active.fileName}
+            <FreeBookCoverCard
               title={active.title}
+              category={category}
+              fileName={active.fileName}
             />
           </div>
         </div>

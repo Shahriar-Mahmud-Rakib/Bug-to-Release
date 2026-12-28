@@ -4,6 +4,7 @@ import { isAdminAuthenticated } from "@/lib/admin-auth";
 import {
   getAllFreeResourcesAsync,
   saveFreeResourceAsync,
+  type FreeResourceCategory,
 } from "@/lib/catalog";
 
 function toId(value: string): string {
@@ -46,6 +47,9 @@ export async function POST(request: Request) {
       subtitle?: string;
       downloadUrl?: string;
       fileName?: string;
+      category?: FreeResourceCategory;
+      highlights?: string[];
+      sortOrder?: number;
       isActive?: boolean;
     };
 
@@ -67,6 +71,12 @@ export async function POST(request: Request) {
       subtitle,
       downloadUrl,
       fileName,
+      category: body.category,
+      highlights: Array.isArray(body.highlights)
+        ? body.highlights.map((h) => h.trim()).filter(Boolean).slice(0, 3)
+        : undefined,
+      sortOrder:
+        typeof body.sortOrder === "number" ? body.sortOrder : undefined,
       isActive: body.isActive ?? true,
     });
 

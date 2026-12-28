@@ -4,6 +4,7 @@ import { isAdminAuthenticated } from "@/lib/admin-auth";
 import {
   deleteFreeResourceAsync,
   saveFreeResourceAsync,
+  type FreeResourceCategory,
 } from "@/lib/catalog";
 
 export async function PUT(
@@ -22,6 +23,9 @@ export async function PUT(
       subtitle?: string;
       downloadUrl?: string;
       fileName?: string;
+      category?: FreeResourceCategory;
+      highlights?: string[];
+      sortOrder?: number;
       isActive?: boolean;
     };
 
@@ -43,6 +47,12 @@ export async function PUT(
       subtitle,
       downloadUrl,
       fileName,
+      category: body.category,
+      highlights: Array.isArray(body.highlights)
+        ? body.highlights.map((h) => h.trim()).filter(Boolean).slice(0, 3)
+        : undefined,
+      sortOrder:
+        typeof body.sortOrder === "number" ? body.sortOrder : undefined,
       isActive: body.isActive ?? true,
     });
 

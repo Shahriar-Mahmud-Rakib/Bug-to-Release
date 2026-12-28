@@ -123,6 +123,11 @@ alter table public.ebooks
   add column if not exists cover_image text,
   add column if not exists storage_path text;
 
+alter table public.free_resources
+  add column if not exists category text,
+  add column if not exists highlights jsonb,
+  add column if not exists sort_order integer;
+
 alter table public.coupons
   add column if not exists expires_at timestamptz;
 

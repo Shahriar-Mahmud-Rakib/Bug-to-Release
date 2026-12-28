@@ -4,13 +4,13 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
-  BookOpen,
   Download,
   FileText,
   Search,
   Sparkles,
 } from "lucide-react";
 import type { FreeResourceItem } from "@/lib/catalog";
+import { FreeBookCoverCard } from "@/components/FreeBookCoverCard";
 import {
   FreeResourceLeadModal,
   getFreeResourceCategory,
@@ -24,7 +24,8 @@ const CATEGORIES = [
   "All",
   "Interview Prep",
   "Checklists",
-  "API & Tools",
+  "API & DevTools",
+  "QA Guide",
 ] as const;
 
 export function FreeVaultLibraryClient({
@@ -132,24 +133,14 @@ export function FreeVaultLibraryClient({
                 key={item.id}
                 className="flex flex-col overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#38BDF8] hover:shadow-lg"
               >
-                {/* Book-style Header */}
-                <div className="relative bg-gradient-to-br from-[#0F172A] to-[#1E293B] p-6 text-white">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-[#22D3EE]/30 bg-[#22D3EE]/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#22D3EE]">
-                      {cat}
-                    </span>
-                    <span className="rounded-full bg-[#10B981]/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#34D399]">
-                      FREE PDF
-                    </span>
-                  </div>
-                  <div className="mt-4 flex items-center gap-3">
-                    <div className="flex h-12 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-600 bg-slate-800/80 text-[#38BDF8] shadow-inner">
-                      <BookOpen className="h-5 w-5" />
-                    </div>
-                    <h2 className="line-clamp-2 text-lg font-extrabold leading-snug">
-                      {item.title}
-                    </h2>
-                  </div>
+                {/* Zero-Image Auto-Styled Book Cover */}
+                <div className="p-4 pb-0">
+                  <FreeBookCoverCard
+                    title={item.title}
+                    category={cat}
+                    fileName={item.fileName}
+                    compact
+                  />
                 </div>
 
                 {/* Body */}

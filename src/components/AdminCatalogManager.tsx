@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import type { EbookItem } from "@/lib/config";
-import type { FreeResourceItem } from "@/lib/catalog";
+import type { FreeResourceCategory, FreeResourceItem } from "@/lib/catalog";
 
 type EbookWithPdf = EbookItem & { pdfName?: string };
 
@@ -668,7 +668,10 @@ export function AdminFreeResourcesManager({
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const [title, setTitle] = useState("");
+  const [category, setCategory] =
+    useState<FreeResourceCategory>("Interview Prep");
   const [subtitle, setSubtitle] = useState("");
+  const [highlightsText, setHighlightsText] = useState("");
   const [fileName, setFileName] = useState("");
   const [downloadUrl, setDownloadUrl] = useState("");
   const [isActive, setIsActive] = useState(true);
@@ -676,6 +679,7 @@ export function AdminFreeResourcesManager({
   const [uploadingPdf, setUploadingPdf] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
   const pdfInputRef = useRef<HTMLInputElement>(null);
@@ -683,7 +687,9 @@ export function AdminFreeResourcesManager({
   function resetForm() {
     setEditingId(null);
     setTitle("");
+    setCategory("Interview Prep");
     setSubtitle("");
+    setHighlightsText("");
     setFileName("");
     setDownloadUrl("");
     setIsActive(true);
@@ -693,7 +699,9 @@ export function AdminFreeResourcesManager({
   function startEdit(resItem: FreeResourceItem) {
     setEditingId(resItem.id);
     setTitle(resItem.title);
+    setCategory(resItem.category || "Checklists");
     setSubtitle(resItem.subtitle);
+    setHighlightsText((resItem.highlights || []).join("\n"));
     setFileName(resItem.fileName);
     setDownloadUrl(resItem.downloadUrl);
     setIsActive(resItem.isActive);
@@ -742,12 +750,20 @@ export function AdminFreeResourcesManager({
         : "/api/free-resources";
       const method = isEdit ? "PUT" : "POST";
 
+      const parsedHighlights = highlightsText
+        .split(/\n|,/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, 3);
+
       const res = await fetch(endpoint, {
         method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title,
+          category,
           subtitle,
+          highlights: parsedHighlights.length > 0 ? parsedHighlights : undefined,
           fileName: fileName || "checklist.pdf",
           downloadUrl,
           isActive,
@@ -768,6 +784,68 @@ export function AdminFreeResourcesManager({
       setError("Network error saving free PDF.");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleToggleActive(item: FreeResourceItem) {
+    setTogglingId(item.id);
+    try {
+      const res = await fetch(`/api/free-resources/${item.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: item.title,
+          category: item.category,
+          subtitle: item.subtitle,
+          highlights: item.highlights,
+          sortOrder: item.sortOrder,
+          fileName: item.fileName,
+          downloadUrl: item.downloadUrl,
+          isActive: !item.isActive,
+        }),
+      });
+      if (res.ok) {
+        await onRefresh();
+        onToast(
+          !item.isActive
+            ? `Activated "${item.title}"`
+            : `Paused "${item.title}"`
+        );
+      }
+    } finally {
+      setTogglingId(null);
+    }
+  }
+
+  async function handleMove(index: number, direction: -1 | 1) {
+    const targetIdx = index + direction;
+    if (targetIdx < 0 || targetIdx >= resources.length) return;
+    const current = resources[index];
+    const swapWith = resources[targetIdx];
+    setTogglingId(current.id);
+    try {
+      await Promise.all([
+        fetch(`/api/free-resources/${current.id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...current,
+            sortOrder: targetIdx + 1,
+          }),
+        }),
+        fetch(`/api/free-resources/${swapWith.id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...swapWith,
+            sortOrder: index + 1,
+          }),
+        }),
+      ]);
+      await onRefresh();
+      onToast("Updated Free Vault order.");
+    } finally {
+      setTogglingId(null);
     }
   }
 
@@ -860,10 +938,10 @@ export function AdminFreeResourcesManager({
             </button>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-3">
             <div>
               <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
-                Checklist / Resource Title *
+                Title *
               </label>
               <input
                 type="text"
@@ -876,7 +954,24 @@ export function AdminFreeResourcesManager({
             </div>
             <div>
               <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
-                Display File Name Badge *
+                Category *
+              </label>
+              <select
+                value={category}
+                onChange={(e) =>
+                  setCategory(e.target.value as FreeResourceCategory)
+                }
+                className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
+              >
+                <option value="Interview Prep">Interview Prep</option>
+                <option value="Checklists">Checklists</option>
+                <option value="API & DevTools">API &amp; DevTools</option>
+                <option value="QA Guide">QA Guide</option>
+              </select>
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
+                Display File Name *
               </label>
               <input
                 type="text"
@@ -891,7 +986,7 @@ export function AdminFreeResourcesManager({
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
-              Description *
+              Subtitle / Description *
             </label>
             <textarea
               rows={2}
@@ -900,6 +995,19 @@ export function AdminFreeResourcesManager({
               onChange={(e) => setSubtitle(e.target.value)}
               placeholder="Short description shown on the Free QA Vault card..."
               className="w-full rounded-lg border border-[#CBD5E1] bg-white p-3 text-sm text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-[#0F172A]">
+              Key Highlights (Optional — up to 3, newline or comma separated)
+            </label>
+            <textarea
+              rows={2}
+              value={highlightsText}
+              onChange={(e) => setHighlightsText(e.target.value)}
+              placeholder={"60+ real SQA interview questions\nSTLC, EP/BVA & Bug Reporting\nAPI & SQL scenario answers"}
+              className="w-full rounded-lg border border-[#CBD5E1] bg-white p-3 text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
             />
           </div>
 
@@ -954,7 +1062,7 @@ export function AdminFreeResourcesManager({
               onChange={(e) => setIsActive(e.target.checked)}
               className="h-4 w-4 rounded border-[#CBD5E1] text-[#0284C7]"
             />
-            Set as Active Free QA Vault PDF on Home Page
+            Active in Free QA Vault (Homepage Carousel &amp; /free-vault)
           </label>
 
           {error && (
@@ -990,7 +1098,7 @@ export function AdminFreeResourcesManager({
 
       <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
         <div className="divide-y divide-[#E2E8F0]">
-          {resources.map((resItem) => (
+          {resources.map((resItem, idx) => (
             <div
               key={resItem.id}
               className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center hover:bg-[#F8FAFC]"
@@ -1001,10 +1109,19 @@ export function AdminFreeResourcesManager({
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    {resItem.isActive && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#15803D]">
-                        <CheckCircle2 className="h-3 w-3" />
-                        ACTIVE ON HOME
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                        resItem.isActive
+                          ? "bg-[#DCFCE7] text-[#15803D]"
+                          : "bg-slate-100 text-slate-600"
+                      }`}
+                    >
+                      <CheckCircle2 className="h-3 w-3" />
+                      {resItem.isActive ? "ACTIVE" : "PAUSED"}
+                    </span>
+                    {resItem.category && (
+                      <span className="rounded bg-[#EEF2FF] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#4338CA]">
+                        {resItem.category}
                       </span>
                     )}
                     <span className="rounded bg-[#E0F2FE] px-2 py-0.5 font-mono text-[10px] font-medium text-[#0369A1]">
@@ -1020,7 +1137,39 @@ export function AdminFreeResourcesManager({
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex flex-wrap shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  disabled={idx === 0 || togglingId === resItem.id}
+                  onClick={() => handleMove(idx, -1)}
+                  title="Move Up"
+                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 font-mono text-xs font-semibold text-[#334155] hover:border-[#0284C7] disabled:opacity-40"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  disabled={
+                    idx === resources.length - 1 || togglingId === resItem.id
+                  }
+                  onClick={() => handleMove(idx, 1)}
+                  title="Move Down"
+                  className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 font-mono text-xs font-semibold text-[#334155] hover:border-[#0284C7] disabled:opacity-40"
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  disabled={togglingId === resItem.id}
+                  onClick={() => handleToggleActive(resItem)}
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                    resItem.isActive
+                      ? "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100"
+                      : "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                  }`}
+                >
+                  {resItem.isActive ? "Pause" : "Activate"}
+                </button>
                 <a
                   href={resItem.downloadUrl}
                   target="_blank"

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { BookOpen, Download, Users } from "lucide-react";
 import type { TrustStats } from "@/lib/trust-stats";
 
 interface TrustBarProps {
@@ -16,10 +17,48 @@ const FALLBACK_STATS: TrustStats = {
   totalGuidesDownloaded: 85,
 };
 
+function useCountUp(target: number, enabled: boolean, durationMs = 1200): number {
+  const [value, setValue] = useState(enabled ? 0 : target);
+
+  useEffect(() => {
+    if (!enabled) {
+      setValue(target);
+      return;
+    }
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setValue(target);
+      return;
+    }
+
+    let rafId = 0;
+    const start = performance.now();
+
+    function tick(now: number) {
+      const progress = Math.min((now - start) / durationMs, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(target * eased));
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [target, enabled, durationMs]);
+
+  return value;
+}
+
 export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {
   const [stats, setStats] = useState<TrustStats>(
     initialStats ?? FALLBACK_STATS
   );
+  const [hasEntered, setHasEntered] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (initialStats) return;
@@ -39,33 +78,136 @@ export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {
     };
   }, [initialStats]);
 
-  const isFooter = variant === "footer";
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || variant === "footer") {
+      setHasEntered(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [variant]);
+
+  const animatedLearners = useCountUp(
+    stats.learnersCount,
+    variant === "hero" && hasEntered
+  );
+  const animatedGuides = useCountUp(
+    stats.freeResourcesCount,
+    variant === "hero" && hasEntered
+  );
+  const animatedDownloads = useCountUp(
+    stats.totalGuidesDownloaded,
+    variant === "hero" && hasEntered
+  );
+
+  if (variant === "footer") {
+    return (
+      <div
+        ref={containerRef}
+        className="flex flex-wrap items-center justify-center gap-2.5"
+      >
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-xs">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          </span>
+          {stats.learnersCount}+ Active QA Learners
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-xs">
+          <BookOpen className="h-3.5 w-3.5 text-[#FEF08A]" />
+          {stats.freeResourcesCount} Free QA Playbooks
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-xs">
+          <Download className="h-3.5 w-3.5 text-[#A7F3D0]" />
+          {stats.totalGuidesDownloaded}+ Guides Downloaded
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div
-      className={`flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-2xl border px-4 py-2.5 text-center font-mono text-[11px] sm:text-xs ${
-        isFooter
-          ? "border-white/20 bg-white/10 text-sky-50 backdrop-blur-xs"
-          : "border-[#BAE6FD] bg-[#F0F9FF]/90 text-[#0F172A] shadow-2xs"
-      }`}
+      ref={containerRef}
+      className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-3"
     >
-      <span className="inline-flex items-center gap-2 font-semibold">
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-        </span>
-        {stats.learnersCount}+ Learners Practicing in QA Lab
-      </span>
-      <span className={isFooter ? "text-white/80" : "text-[#475569]"}>•</span>
-      <span className="font-semibold">
-        {stats.freeResourcesCount} Free QA{" "}
-        {stats.freeResourcesCount === 1 ? "Guide" : "Guides"} Available
-      </span>
-      <span className={isFooter ? "text-white/80" : "text-[#475569]"}>•</span>
-      <span className="font-semibold">
-        {stats.totalGuidesDownloaded}+ Guides Downloaded
-      </span>
+      {/* Card 1: Active QA Learners */}
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#15803D]">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            LIVE
+          </span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#059669]">
+            <Users className="h-4 w-4" />
+          </span>
+        </div>
+        <p className="mt-3 font-mono text-2xl font-extrabold tabular-nums text-[#0F172A] sm:text-3xl">
+          {animatedLearners}+
+        </p>
+        <p className="mt-1 text-sm font-bold text-[#0F172A]">
+          Active QA Learners
+        </p>
+        <p className="mt-0.5 text-xs text-[#475569]">
+          Practicing real-world bugs in Lab
+        </p>
+      </div>
+
+      {/* Card 2: Free QA Playbooks */}
+      <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-[#F0F9FF]/70 p-5 shadow-sm transition-shadow hover:shadow-md">
+        <div className="flex items-center justify-between">
+          <span className="rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#0369A1]">
+            FREE VAULT
+          </span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0284C7]">
+            <BookOpen className="h-4 w-4" />
+          </span>
+        </div>
+        <p className="mt-3 font-mono text-2xl font-extrabold tabular-nums text-[#0F172A] sm:text-3xl">
+          {animatedGuides}
+        </p>
+        <p className="mt-1 text-sm font-bold text-[#0F172A]">
+          Free QA Playbooks
+        </p>
+        <p className="mt-0.5 text-xs text-[#475569]">
+          Instant Bangla &amp; English PDF guides
+        </p>
+      </div>
+
+      {/* Card 3: Guides Downloaded */}
+      <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-[#FEFCE8]/70 p-5 shadow-sm transition-shadow hover:shadow-md">
+        <div className="flex items-center justify-between">
+          <span className="rounded-full border border-[#FDE047] bg-[#FEF9C3] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#713F12]">
+            COMMUNITY
+          </span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FEF9C3] text-[#B45309]">
+            <Download className="h-4 w-4" />
+          </span>
+        </div>
+        <p className="mt-3 font-mono text-2xl font-extrabold tabular-nums text-[#0F172A] sm:text-3xl">
+          {animatedDownloads}+
+        </p>
+        <p className="mt-1 text-sm font-bold text-[#0F172A]">
+          Guides Downloaded
+        </p>
+        <p className="mt-0.5 text-xs text-[#475569]">
+          Used for interview &amp; release prep
+        </p>
+      </div>
     </div>
   );
 }
-

@@ -228,25 +228,27 @@ create policy "Public read access on book-covers"
 insert into public.ebooks (
   id, slug, series_label, title, subtitle, description, status, badge,
   price_bdt, original_price_bdt, price_usd, original_price_usd, pages, format,
-  highlights, chapters, sort_order
+  highlights, chapters, download_url, cover_image, sort_order
 ) values
 (
   'book-1',
   'practical-manual-qa-api-devtools-handbook',
   'Book 01 • Core Foundation',
-  'Practical Manual QA, API & DevTools Handbook',
-  'Master test design, browser forensics, API assertions, and bug reports developers actually thank you for.',
-  'A hands-on, zero-fluff field guide for Software QA Engineers and Business Analysts.',
+  'The First Bug: Manual SQA Playbook',
+  'Master SQA Foundations, Requirement Analysis, Test Design, DevTools, Mobile Testing, API, SQL & Job-Ready Practice.',
+  'A complete 114-page Bangla field manual for aspiring and working SQA Engineers.',
   'available',
   'Available Now',
   199,
   490,
   9.99,
   14.99,
-  '180+ Pages',
-  'PDF + Postman Collection + Notion Bug Tracker',
-  '["Test Design Techniques: BVA, Equivalence Partitioning & Decision Tables", "Chrome DevTools Forensics: Network Har, Console Errors & Payload Inspection", "Postman API Testing: Automated JavaScript Assertions & Environment Variables", "High-Signal Bug Reporting Templates with Repro Steps & Severity Matrix"]'::jsonb,
-  '[{"number":"01","title":"Requirements to Test Scenarios","topics":["Reading PRDs & Acceptance Criteria","Edge-case discovery"]}]'::jsonb,
+  '114 Pages',
+  'PDF (Bangla)',
+  '["SQA Foundations, SDLC, STLC & the 7 testing principles", "EP, BVA, Decision Table, State Transition & Risk-Based Testing", "DevTools (Console, Network, Throttling), HTTP Codes & Mobile QA", "Job-Ready Practice, CV, Interview Q&A + Bonus API, SQL & Security"]'::jsonb,
+  '[{"number":"01","title":"SQA Foundations, SDLC & STLC","topics":["QA vs QC vs Testing; Bug, Defect, Error, Failure","SDLC models, STLC & the 7 testing principles","Functional, non-functional, smoke, sanity & regression testing"]},{"number":"02","title":"Requirement Analysis & Test Design","topics":["Business rules & finding requirement gaps","EP, BVA, Decision Table & State Transition","Exploratory, risk-based & pairwise testing"]},{"number":"03","title":"Test Documentation & Bug Reporting","topics":["Test plan, scenario, test case & RTM","Severity vs Priority, bug life cycle & ready templates","Release checklist, QA report & Go/No-Go"]},{"number":"04","title":"Web, DevTools & Mobile Testing","topics":["Website testing checklist","DevTools: Console, Network, Application & throttling","HTTP status codes & mobile app checklist"]},{"number":"05","title":"Job-Ready Practice & Career","topics":["Agile/Scrum, Jira & e-commerce domain testing","Hands-on practice lab & capstone project","CV, interview Q&A & 30-60-90 day plan"]},{"number":"06","title":"Bonus: API, SQL & Security Basics","topics":["Your first API test in Postman","SELECT, WHERE, GROUP BY & JOIN","5 security ideas with an IDOR example"]}]'::jsonb,
+  '/downloads/the-first-bug-manual-sqa-playbook.pdf',
+  '/covers/the-first-bug-cover.png',
   1
 ),
 (

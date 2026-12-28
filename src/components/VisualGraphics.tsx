@@ -87,7 +87,7 @@ export function HeroPipelineIllustration() {
                 Book 01 • Available Now
               </span>
               <p className="truncate text-sm font-extrabold text-[#0F172A]">
-                Practical Manual QA, API &amp; DevTools
+                The First Bug: Manual SQA Playbook
               </p>
             </div>
             <span className="shrink-0 rounded-xl bg-[#0284C7] px-3 py-1.5 font-mono text-xs font-bold text-white shadow-xs">

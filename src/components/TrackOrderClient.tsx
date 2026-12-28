@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -48,6 +54,7 @@ export function TrackOrderClient() {
   const [downloadError, setDownloadError] = useState("");
   const [error, setError] = useState("");
   const [result, setResult] = useState<TrackedOrderResult | null>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
 
   const runLookup = useCallback(async (lookupEmail: string, lookupRef: string) => {
     setError("");
@@ -81,6 +88,12 @@ export function TrackOrderClient() {
         return;
       }
       setResult(data);
+      window.requestAnimationFrame(() => {
+        resultRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      });
     } catch {
       setError("Network error. Please try again.");
     } finally {
@@ -241,7 +254,7 @@ export function TrackOrderClient() {
 
       {/* Order Status Result Card */}
       {result && (
-        <div className="space-y-4">
+        <div ref={resultRef} className="scroll-mt-24 space-y-4">
           {result.order.status === "pending" && (
             <div className="rounded-3xl border-2 border-[#FACC15] bg-[#FEFCE8] p-6 shadow-md sm:p-8 space-y-4">
               <div className="flex items-center gap-3">

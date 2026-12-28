@@ -538,17 +538,31 @@ export function CheckoutModal({
                   </div>
                 )}
 
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-[#0F172A]">
+                    Full Name (in English — for Certificate &amp; Book License)
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="e.g., Shahriar Mahmud"
+                    className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#06B6D4] focus:outline-none"
+                  />
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2 items-end">
                   <div>
                     <label className="mb-1 block text-xs font-bold text-[#0F172A]">
-                      Full Name (in English — for Certificate &amp; Book License)
+                      Email Address (for PDF Delivery)
                     </label>
                     <input
-                      type="text"
+                      type="email"
                       required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g., Shahriar Mahmud"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
                       className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#06B6D4] focus:outline-none"
                     />
                   </div>
@@ -565,20 +579,6 @@ export function CheckoutModal({
                       className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#06B6D4] focus:outline-none"
                     />
                   </div>
-                </div>
-
-                <div>
-                  <label className="mb-1 block text-xs font-bold text-[#0F172A]">
-                    Email Address (for PDF Delivery)
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-[#64748B] focus:border-[#06B6D4] focus:outline-none"
-                  />
                 </div>
 
                 <div>

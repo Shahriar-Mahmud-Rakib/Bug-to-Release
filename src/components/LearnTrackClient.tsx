@@ -15,6 +15,7 @@ import {
   Sparkles,
   Trophy,
   Unlock,
+  X,
   XCircle,
   Zap,
 } from "lucide-react";
@@ -120,6 +121,8 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
   const [unlockingPro, setUnlockingPro] = useState(false);
   const [proError, setProError] = useState("");
   const [proSuccess, setProSuccess] = useState("");
+  const [previewProDay, setPreviewProDay] = useState<LearningDay | null>(null);
+  const [showOrderModal, setShowOrderModal] = useState(false);
 
   const fetchProgress = useCallback(async (accessToken: string) => {
     try {
@@ -349,13 +352,60 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
         </div>
       </div>
 
+      {!progress?.is_pro_unlocked && (
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#FACC15] bg-gradient-to-r from-[#FEFCE8] via-white to-[#F0F9FF] p-4 shadow-xs sm:flex-row sm:items-center sm:px-6">
+          <div className="flex items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FEF08A] text-[#854D0E]">
+              <Unlock className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-sm font-extrabold text-[#0F172A]">
+                Don&apos;t wait 5 days — Unlock All 30 Days PRO anytime!
+              </p>
+              <p className="text-xs text-[#475569]">
+                Get <strong>The First Bug (Book 01 — ৳199)</strong> to unlock
+                Days 6–30, AI Mentor (10/day), and full ShopKori solutions.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Link
+              href="/ebooks"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#0284C7]"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              Unlock All 30 Days PRO + Get Book 01
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                if (session) {
+                  setShowOrderModal(true);
+                } else {
+                  setSelectedDayNum(6);
+                  document
+                    .getElementById("learner-auth-section")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:border-[#0284C7] hover:text-[#0284C7]"
+            >
+              Already Bought? Unlock with Order ID
+            </button>
+          </div>
+        </div>
+      )}
+
       {authLoading ? (
         <div className="flex items-center justify-center rounded-3xl border border-[#E2E8F0] bg-white p-12">
           <Loader2 className="h-6 w-6 animate-spin text-[#0284C7]" />
         </div>
       ) : !session ? (
         /* AUTHENTICATION + ROADMAP PREVIEW */
-        <div className="grid items-start gap-8 lg:grid-cols-12">
+        <div
+          id="learner-auth-section"
+          className="grid items-start gap-8 lg:grid-cols-12"
+        >
           <div className="flex justify-center lg:col-span-5">
             <LearnerAuthCard redirectPath="/practice?tab=track" />
           </div>
@@ -419,13 +469,20 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
                   const unlocked = isDayUnlockedByProgress(d.day_number);
                   const active = selectedDayNum === d.day_number;
                   const isProDay = d.is_pro || d.day_number >= 6;
+                  const isProLocked = isProDay && !(progress?.is_pro_unlocked ?? false);
 
                   return (
                     <button
                       key={d.day_number}
                       type="button"
-                      disabled={!unlocked}
-                      onClick={() => handleSelectDay(d.day_number)}
+                      disabled={!unlocked && !isProLocked}
+                      onClick={() => {
+                        if (isProLocked) {
+                          setPreviewProDay(d);
+                        } else {
+                          handleSelectDay(d.day_number);
+                        }
+                      }}
                       className={`flex w-full items-center justify-between gap-2.5 rounded-2xl border px-3.5 py-3 text-left transition ${
                         active
                           ? "border-[#0284C7] bg-[#E0F2FE]/60 ring-2 ring-[#0284C7]/20"
@@ -433,6 +490,8 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
                           ? "border-[#86EFAC] bg-[#ECFDF5]/60 hover:bg-[#DCFCE7]/70"
                           : unlocked
                           ? "border-[#CBD5E1] bg-white hover:border-[#38BDF8]"
+                          : isProLocked
+                          ? "border-[#FDE68A] bg-[#FEFCE8]/50 hover:border-[#F59E0B]"
                           : "cursor-not-allowed border-[#E2E8F0] bg-[#F8FAFC] opacity-65"
                       }`}
                     >
@@ -783,6 +842,158 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
                 </form>
               </div>
             ) : null}
+          </div>
+        </div>
+      )}
+
+      {/* PRO Day Preview Modal */}
+      {previewProDay && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
+          onClick={() => setPreviewProDay(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-3xl border border-[#FACC15] bg-white p-6 shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF9C3] px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-[#854D0E]">
+                  <Lock className="h-3 w-3" />
+                  Day {previewProDay.day_number} • {previewProDay.category} • PRO
+                </span>
+                <h3 className="mt-2 text-lg font-extrabold text-[#0F172A]">
+                  {previewProDay.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                  {previewProDay.subtitle}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewProDay(null)}
+                className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                aria-label="Close preview"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-xs text-[#334155]">
+              Unlock all <strong>Days 6–30</strong> immediately with{" "}
+              <strong>The First Bug: Manual SQA Playbook (৳199)</strong>—plus
+              10/day AI Mentor checks &amp; ShopKori lab solutions.
+            </div>
+
+            <div className="flex flex-col gap-2.5">
+              <Link
+                href="/ebooks"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#0284C7]"
+              >
+                <BookOpen className="h-4 w-4" />
+                Get Book 01 to Unlock Now
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setPreviewProDay(null);
+                  setShowOrderModal(true);
+                }}
+                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-bold text-[#0F172A] transition hover:border-[#0284C7] hover:text-[#0284C7]"
+              >
+                <Unlock className="h-4 w-4" />
+                Verify Existing Order ID
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Order ID Unlock Modal */}
+      {showOrderModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
+          onClick={() => setShowOrderModal(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0284C7]">
+                  Book 01 Buyer Verification
+                </span>
+                <h3 className="mt-1 text-lg font-extrabold text-[#0F172A]">
+                  Unlock Days 6–30 with Order ID
+                </h3>
+                <p className="mt-1 text-xs text-[#475569]">
+                  Enter the email and 6-digit Order ID (or TrxID) used when
+                  purchasing <strong>The First Bug</strong>.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowOrderModal(false)}
+                className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                aria-label="Close modal"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleUnlockPro} className="space-y-3">
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#0F172A]">
+                  Purchase Email Address
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={proEmail}
+                  onChange={(e) => setProEmail(e.target.value)}
+                  placeholder="buyer@example.com"
+                  className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-bold text-[#0F172A]">
+                  6-Digit Order ID or TrxID
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={proOrderRef}
+                  onChange={(e) => setProOrderRef(e.target.value)}
+                  placeholder="e.g., 496574"
+                  className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-mono text-sm text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
+                />
+              </div>
+
+              {proError && (
+                <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+                  {proError}
+                </p>
+              )}
+              {proSuccess && (
+                <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700">
+                  {proSuccess}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={unlockingPro}
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#0284C7] disabled:opacity-60"
+              >
+                {unlockingPro ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Unlock className="h-4 w-4" />
+                )}
+                Verify Order &amp; Unlock Pro
+              </button>
+            </form>
           </div>
         </div>
       )}

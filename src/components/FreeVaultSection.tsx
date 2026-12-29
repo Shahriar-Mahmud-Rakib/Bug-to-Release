@@ -59,22 +59,33 @@ function getSlotClasses(offset: number): string {
     case 0:
       return "z-30 translate-x-0 scale-100 opacity-100 shadow-2xl border-[#38BDF8] ring-2 ring-[#38BDF8]/20";
     case -1:
-      return "z-20 -translate-x-[36%] sm:-translate-x-[58%] lg:-translate-x-[66%] scale-90 opacity-80 shadow-lg border-[#E2E8F0] cursor-pointer hover:opacity-95";
+      return "z-20 -translate-x-[30%] sm:-translate-x-[58%] lg:-translate-x-[72%] scale-[0.88] opacity-85 shadow-lg border-[#E2E8F0] cursor-pointer hover:opacity-100";
     case 1:
-      return "z-20 translate-x-[36%] sm:translate-x-[58%] lg:translate-x-[66%] scale-90 opacity-80 shadow-lg border-[#E2E8F0] cursor-pointer hover:opacity-95";
+      return "z-20 translate-x-[30%] sm:translate-x-[58%] lg:translate-x-[72%] scale-[0.88] opacity-85 shadow-lg border-[#E2E8F0] cursor-pointer hover:opacity-100";
     case -2:
-      return "hidden md:flex z-10 -translate-x-[112%] lg:-translate-x-[126%] scale-[0.80] opacity-50 shadow-md border-[#E2E8F0] cursor-pointer hover:opacity-75";
+      return "hidden md:flex z-10 -translate-x-[112%] lg:-translate-x-[134%] scale-[0.78] opacity-60 shadow-md border-[#E2E8F0] cursor-pointer hover:opacity-80";
     case 2:
-      return "hidden md:flex z-10 translate-x-[112%] lg:translate-x-[126%] scale-[0.80] opacity-50 shadow-md border-[#E2E8F0] cursor-pointer hover:opacity-75";
+      return "hidden md:flex z-10 translate-x-[112%] lg:translate-x-[134%] scale-[0.78] opacity-60 shadow-md border-[#E2E8F0] cursor-pointer hover:opacity-80";
     default:
       return offset < 0
-        ? "z-0 -translate-x-[145%] scale-75 opacity-0 pointer-events-none border-transparent"
-        : "z-0 translate-x-[145%] scale-75 opacity-0 pointer-events-none border-transparent";
+        ? "z-0 -translate-x-[150%] scale-75 opacity-0 pointer-events-none border-transparent"
+        : "z-0 translate-x-[150%] scale-75 opacity-0 pointer-events-none border-transparent";
   }
 }
 
+function getCircularOffset(idx: number, activeIdx: number, count: number): number {
+  let offset = idx - activeIdx;
+  if (count <= 1) return 0;
+  const half = count / 2;
+  if (offset > half) offset -= count;
+  if (offset < -half) offset += count;
+  // For even counts (e.g. 4), map -2 -> +2 or keep within [-1, 0, 1, 2]
+  if (count === 4 && offset === -2) offset = 2;
+  return offset;
+}
+
 export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
-  const [virtualIndex, setVirtualIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [modalResource, setModalResource] = useState<FreeResourceItem | null>(
     null
@@ -85,30 +96,21 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
   useEffect(() => {
     if (count <= 1 || isPaused || modalResource) return;
     const timer = window.setInterval(() => {
-      setVirtualIndex((prev) => prev + 1);
+      setActiveIndex((prev) => (prev + 1) % count);
     }, 3500);
     return () => window.clearInterval(timer);
   }, [count, isPaused, modalResource]);
 
   if (count === 0) return null;
 
-  // Build a ring of at least 6 items so every card keeps a stable React key
-  // and physically glides across positions when virtualIndex changes.
-  const repeatFactor = count >= 6 ? 1 : Math.ceil(6 / count);
-  const ring = Array.from(
-    { length: count * repeatFactor },
-    (_, i) => resources[i % count]
-  );
-  const ringSize = ring.length;
-  const activeRingIdx = ((virtualIndex % ringSize) + ringSize) % ringSize;
-  const safeActive = ((virtualIndex % count) + count) % count;
+  const safeActive = ((activeIndex % count) + count) % count;
 
   function handlePrev() {
-    setVirtualIndex((prev) => prev - 1);
+    setActiveIndex((prev) => (prev - 1 + count) % count);
   }
 
   function handleNext() {
-    setVirtualIndex((prev) => prev + 1);
+    setActiveIndex((prev) => (prev + 1) % count);
   }
 
   return (
@@ -135,13 +137,10 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
           </p>
         </div>
 
-        {/* 5-Card Stacked Coverflow Stage */}
-        <div className="relative mx-auto mt-8 flex h-[475px] w-full max-w-5xl items-center justify-center overflow-hidden sm:h-[490px]">
-          {ring.map((item, ringIdx) => {
-            let offset = ringIdx - activeRingIdx;
-            if (offset > ringSize / 2) offset -= ringSize;
-            if (offset < -ringSize / 2) offset += ringSize;
-
+        {/* Coverflow Stage: shows exact count (3 when 3, 4 when 4, max 5 when 5+) */}
+        <div className="relative mx-auto mt-8 flex h-[470px] w-full max-w-6xl items-center justify-center overflow-hidden sm:h-[490px]">
+          {resources.map((item, idx) => {
+            const offset = getCircularOffset(idx, safeActive, count);
             const category = getFreeResourceCategory(item);
             const highlights = getHighlightsForResource(item);
             const isCenter = offset === 0;
@@ -149,10 +148,10 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
 
             return (
               <div
-                key={`ring-${ringIdx}-${item.id}`}
+                key={item.id}
                 onClick={() => {
                   if (!isCenter && isVisible) {
-                    setVirtualIndex((prev) => prev + offset);
+                    setActiveIndex(idx);
                   }
                 }}
                 role={!isCenter && isVisible ? "button" : undefined}
@@ -165,10 +164,10 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
                     (e.key === "Enter" || e.key === " ")
                   ) {
                     e.preventDefault();
-                    setVirtualIndex((prev) => prev + offset);
+                    setActiveIndex(idx);
                   }
                 }}
-                className={`absolute flex w-[275px] sm:w-[305px] flex-col justify-between rounded-3xl border bg-white p-4 transition-all duration-500 ease-out will-change-transform ${getSlotClasses(
+                className={`absolute flex h-[430px] w-[270px] sm:h-[445px] sm:w-[305px] flex-col justify-between rounded-3xl border bg-white p-4 transition-all duration-500 ease-out will-change-transform ${getSlotClasses(
                   offset
                 )}`}
               >
@@ -180,12 +179,12 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
                   compact
                 />
 
-                {/* Middle: Title + 2-3 Short Bullet Topics */}
-                <div className="mt-3.5 space-y-2.5 px-1">
-                  <h3 className="line-clamp-2 text-sm font-extrabold leading-snug text-[#0F172A]">
+                {/* Middle: Aligned Title (2 lines) + 3 Short Bullet Topics */}
+                <div className="mt-3 flex flex-1 flex-col justify-between px-0.5">
+                  <h3 className="min-h-[2.5rem] line-clamp-2 break-words text-sm font-extrabold leading-snug text-[#0F172A]">
                     {item.title}
                   </h3>
-                  <ul className="space-y-1.5 text-[11px] font-medium text-[#334155]">
+                  <ul className="mt-2 space-y-1.5 text-[11px] font-medium text-[#334155]">
                     {highlights.map((topic) => (
                       <li key={topic} className="flex items-start gap-1.5">
                         <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#15803D]" />
@@ -196,22 +195,23 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
                 </div>
 
                 {/* Bottom: Full-width Get Free PDF CTA */}
-                <div className="mt-4">
+                <div className="mt-3.5">
                   <button
                     type="button"
                     tabIndex={isVisible ? 0 : -1}
                     onClick={(e) => {
                       e.stopPropagation();
                       if (!isCenter) {
-                        setVirtualIndex((prev) => prev + offset);
+                        setActiveIndex(idx);
                       } else {
                         setModalResource(item);
                       }
                     }}
-                    className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold transition ${isCenter
-                      ? "bg-gradient-to-r from-[#0284C7] to-[#0369A1] text-white shadow-md shadow-sky-600/20 hover:brightness-110"
-                      : "bg-[#F1F5F9] text-[#334155] hover:bg-[#E2E8F0]"
-                      }`}
+                    className={`flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
+                      isCenter
+                        ? "bg-gradient-to-r from-[#0284C7] to-[#0369A1] text-white shadow-md shadow-sky-600/20 hover:brightness-110"
+                        : "bg-[#F1F5F9] text-[#334155] hover:bg-[#E2E8F0]"
+                    }`}
                   >
                     <Download className="h-3.5 w-3.5" />
                     Get Free PDF
@@ -239,18 +239,16 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => {
-                    const delta = idx - safeActive;
-                    setVirtualIndex((prev) => prev + delta);
-                  }}
+                  onClick={() => setActiveIndex(idx)}
                   aria-label={`Focus ${item.title}`}
                   className="inline-flex min-h-[40px] min-w-[28px] items-center justify-center px-1"
                 >
                   <span
-                    className={`h-2 rounded-full transition-all ${idx === safeActive
-                      ? "w-7 bg-[#0284C7]"
-                      : "w-2 bg-[#94A3B8] hover:bg-[#64748B]"
-                      }`}
+                    className={`h-2 rounded-full transition-all ${
+                      idx === safeActive
+                        ? "w-7 bg-[#0284C7]"
+                        : "w-2 bg-[#94A3B8] hover:bg-[#64748B]"
+                    }`}
                   />
                 </button>
               ))}

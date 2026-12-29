@@ -144,23 +144,24 @@ export function FreeVaultLibraryClient({
                 </div>
 
                 {/* Body */}
-                <div className="flex flex-1 flex-col justify-between p-6 space-y-5">
-                  <div className="space-y-3">
-                    <p className="text-sm leading-relaxed text-[#334155]">
+                <div className="flex flex-1 flex-col justify-between p-5 space-y-4">
+                  <div className="space-y-2.5">
+                    <h2 className="min-h-[3rem] line-clamp-2 break-words text-base font-extrabold leading-snug text-[#0F172A]">
+                      {item.title}
+                    </h2>
+                    <p className="line-clamp-3 text-xs leading-relaxed text-[#334155] sm:text-sm">
                       {item.subtitle}
                     </p>
-                    <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-mono text-[11px] text-[#64748B]">
-                      <FileText className="h-3.5 w-3.5 text-[#0284C7]" />
-                      <span className="truncate max-w-[220px]">
-                        {item.fileName}
-                      </span>
+                    <div className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-mono text-[11px] text-[#475569]">
+                      <FileText className="h-3.5 w-3.5 shrink-0 text-[#0284C7]" />
+                      <span className="truncate">{item.fileName}</span>
                     </div>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => setModalResource(item)}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0369A1] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:brightness-110"
+                    className="mt-auto flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0369A1] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:brightness-110"
                   >
                     <Download className="h-4 w-4" />
                     Get Free PDF

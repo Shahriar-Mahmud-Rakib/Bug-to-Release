@@ -47,19 +47,19 @@ const PALETTES: CoverPalette[] = [
     icon: "terminal",
   },
   {
-    bgGradient: "from-[#4C1D95] via-[#6D28D9] to-[#0F172A]",
-    spineColor: "bg-[#7C3AED]",
-    badgeBg: "bg-[#F5F3FF]/15 border-[#C4B5FD]/40",
-    badgeText: "text-[#DDD6FE]",
-    accentColor: "text-[#C4B5FD]",
-    icon: "shield",
-  },
-  {
     bgGradient: "from-[#7C2D12] via-[#B45309] to-[#0F172A]",
     spineColor: "bg-[#D97706]",
     badgeBg: "bg-[#FEF3C7]/15 border-[#FBBF24]/40",
     badgeText: "text-[#FDE68A]",
     accentColor: "text-[#FBBF24]",
+    icon: "shield",
+  },
+  {
+    bgGradient: "from-[#4C1D95] via-[#6D28D9] to-[#0F172A]",
+    spineColor: "bg-[#7C3AED]",
+    badgeBg: "bg-[#F5F3FF]/15 border-[#C4B5FD]/40",
+    badgeText: "text-[#DDD6FE]",
+    accentColor: "text-[#C4B5FD]",
     icon: "book",
   },
 ];
@@ -72,24 +72,23 @@ function hashTitle(text: string): number {
   return h;
 }
 
-function getPalette(category: FreeCategory, title: string): CoverPalette {
+function getPalette(category: FreeCategory): CoverPalette {
   if (category === "Interview Prep") return PALETTES[0];
   if (category === "Checklists") return PALETTES[1];
   if (category === "API & DevTools") return PALETTES[2];
-  // QA Guide or others vary deterministically by title
-  return PALETTES[3 + (hashTitle(title) % 2)];
+  return PALETTES[3];
 }
 
 function CoverIcon({ kind }: { kind: CoverPalette["icon"] }) {
   switch (kind) {
     case "check":
-      return <CheckSquare className="h-5 w-5" />;
+      return <CheckSquare className="h-4 w-4" />;
     case "terminal":
-      return <Terminal className="h-5 w-5" />;
+      return <Terminal className="h-4 w-4" />;
     case "shield":
-      return <ShieldCheck className="h-5 w-5" />;
+      return <ShieldCheck className="h-4 w-4" />;
     default:
-      return <BookOpen className="h-5 w-5" />;
+      return <BookOpen className="h-4 w-4" />;
   }
 }
 
@@ -106,27 +105,27 @@ export function FreeBookCoverCard({
   fileName,
   compact = false,
 }: FreeBookCoverCardProps) {
-  const style = getPalette(category, title);
+  const style = getPalette(category);
   const patternId = `grid-${hashTitle(title + category)}`;
 
   return (
     <div
-      className={`relative mx-auto w-full ${
+      className={`relative mx-auto w-full min-w-0 ${
         compact ? "max-w-full" : "max-w-[330px]"
       }`}
     >
-      <div className="relative flex overflow-hidden rounded-2xl border border-slate-700/80 shadow-xl">
+      <div className="relative flex w-full overflow-hidden rounded-2xl border border-slate-700/80 shadow-xl">
         {/* Book Spine */}
         <div
-          className={`w-3.5 shrink-0 ${style.spineColor} shadow-inner`}
+          className={`w-3 shrink-0 ${style.spineColor} shadow-inner`}
           aria-hidden="true"
         />
 
         {/* Cover Face */}
         <div
-          className={`relative flex-1 bg-gradient-to-br ${style.bgGradient} ${
-            compact ? "p-5" : "p-6 sm:p-7"
-          } text-white`}
+          className={`relative flex min-w-0 flex-1 flex-col justify-between bg-gradient-to-br ${
+            style.bgGradient
+          } ${compact ? "min-h-[188px] p-4" : "p-6 sm:p-7"} text-white`}
         >
           {/* Subtle SVG grid pattern */}
           <svg
@@ -151,39 +150,42 @@ export function FreeBookCoverCard({
             <rect width="100%" height="100%" fill={`url(#${patternId})`} />
           </svg>
 
-          <div className="relative z-10 flex h-full flex-col justify-between space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="relative z-10 flex flex-1 flex-col justify-between gap-3">
+            {/* Top Badges Row */}
+            <div className="flex items-center justify-between gap-2">
               <span
-                className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${style.badgeBg} ${style.badgeText}`}
+                className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider ${style.badgeBg} ${style.badgeText}`}
               >
                 {category}
               </span>
-              <span className="rounded-full bg-[#10B981] px-2.5 py-0.5 font-mono text-[10px] font-extrabold tracking-wide text-white shadow-xs">
+              <span className="shrink-0 rounded-full bg-[#10B981] px-2 py-0.5 font-mono text-[9px] font-extrabold tracking-wide text-white shadow-xs">
                 FREE PDF
               </span>
             </div>
 
-            <div className="space-y-3">
+            {/* Icon + Wrapped Title */}
+            <div className="min-w-0 space-y-2">
               <div
-                className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 ${style.accentColor}`}
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 ${style.accentColor}`}
               >
                 <CoverIcon kind={style.icon} />
               </div>
               <h3
-                className={`font-extrabold leading-snug text-white ${
-                  compact ? "line-clamp-2 text-lg" : "text-xl sm:text-2xl"
+                className={`break-words font-extrabold leading-snug text-white ${
+                  compact ? "line-clamp-3 text-sm sm:text-base" : "text-xl sm:text-2xl"
                 }`}
               >
                 {title}
               </h3>
             </div>
 
-            <div className="flex items-center justify-between gap-2 border-t border-white/15 pt-3">
-              <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-[10px] text-slate-300">
+            {/* Bottom Filename + Brand */}
+            <div className="flex min-w-0 items-center justify-between gap-2 border-t border-white/15 pt-2.5">
+              <span className="inline-flex min-w-0 flex-1 items-center gap-1 font-mono text-[9px] text-slate-300">
                 <FileText className="h-3 w-3 shrink-0" />
                 <span className="truncate">{fileName}</span>
               </span>
-              <span className="shrink-0 font-mono text-[10px] font-bold text-slate-300">
+              <span className="shrink-0 font-mono text-[9px] font-bold text-slate-300">
                 &lt; BTR /&gt;
               </span>
             </div>

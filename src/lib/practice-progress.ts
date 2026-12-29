@@ -6,7 +6,46 @@ export const PRACTICE_STORAGE_KEYS = {
   python: "bugtorelease_python_challenges_v1",
   github: "bugtorelease_github_verified_v1",
   sessionId: "bugtorelease_lab_session_id_v1",
+  labProfile: "bugtorelease_lab_profile_v1",
 } as const;
+
+export interface LabProfile {
+  email: string;
+  fullName: string;
+}
+
+export function getLabProfile(): LabProfile | null {
+  try {
+    const raw = localStorage.getItem(PRACTICE_STORAGE_KEYS.labProfile);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<LabProfile>;
+    if (!parsed?.email) return null;
+    return {
+      email: String(parsed.email).trim().toLowerCase(),
+      fullName: String(parsed.fullName || "").trim(),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function setLabProfile(profile: LabProfile | null): void {
+  try {
+    if (!profile) {
+      localStorage.removeItem(PRACTICE_STORAGE_KEYS.labProfile);
+    } else {
+      localStorage.setItem(
+        PRACTICE_STORAGE_KEYS.labProfile,
+        JSON.stringify({
+          email: profile.email.trim().toLowerCase(),
+          fullName: profile.fullName.trim(),
+        })
+      );
+    }
+  } catch {
+    // ignore
+  }
+}
 
 export function getOrCreateLabSessionId(): string {
   try {

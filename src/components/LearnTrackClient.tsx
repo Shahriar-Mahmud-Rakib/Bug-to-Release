@@ -339,14 +339,16 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20"
-              >
-                <LogOut className="h-3.5 w-3.5" />
-                Sign Out
-              </button>
+              <div className="flex flex-col items-end gap-1">
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  Sign Out ({session.user.email})
+                </button>
+              </div>
             </div>
           ) : null}
         </div>

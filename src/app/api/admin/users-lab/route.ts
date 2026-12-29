@@ -5,6 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import type { UserLearningProgress } from "@/lib/learn-storage";
 import type { LabProgressRecord } from "@/app/api/practice/sync/route";
+import { listOrders } from "@/lib/storage";
 
 export type PlatformUserSegment = "free_lab" | "free_track" | "paid_track";
 
@@ -59,12 +60,18 @@ export async function GET() {
   let progressRows: UserLearningProgress[] = [];
   let labRows: LabProgressRecord[] = [];
   const authNameByUserId = new Map<string, string>();
-  const authUsersList: Array<{
-    id: string;
-    email: string;
-    fullName: string | null;
-    lastSignInAt: string;
-  }> = [];
+
+  const [orders] = await Promise.all([listOrders()]);
+  const verifiedBookEmails = new Set(
+    orders
+      .filter(
+        (o) =>
+          o.status === "verified" &&
+          (o.book_slug === "the-first-bug" ||
+            o.book_title.toLowerCase().includes("first bug"))
+      )
+      .map((o) => o.email.trim().toLowerCase())
+  );
 
   if (supabase) {
     const [progRes, labRes, authRes] = await Promise.all([
@@ -105,14 +112,6 @@ export async function GET() {
           (u.user_metadata?.name as string | undefined)?.trim() ||
           null;
         if (metaName) authNameByUserId.set(u.id, metaName);
-        if (u.email) {
-          authUsersList.push({
-            id: u.id,
-            email: u.email.trim().toLowerCase(),
-            fullName: metaName,
-            lastSignInAt: u.last_sign_in_at || u.created_at,
-          });
-        }
       }
     }
   } else {
@@ -126,7 +125,7 @@ export async function GET() {
 
   const labByUserId = new Map<string, LabProgressRecord>();
   const labByEmail = new Map<string, LabProgressRecord>();
-  const guestLabs: LabProgressRecord[] = [];
+  const freeLabRows: LabProgressRecord[] = [];
 
   for (const lab of labRows) {
     if (lab.user_id) {
@@ -134,17 +133,35 @@ export async function GET() {
     } else if (lab.email) {
       labByEmail.set(lab.email.trim().toLowerCase(), lab);
     } else {
-      guestLabs.push(lab);
+      freeLabRows.push(lab);
     }
   }
 
   const mergedByUserId = new Map<string, PlatformUserRow>();
+  const matchedEmails = new Set<string>();
 
   for (const p of progressRows) {
     const email = (p.email || "").trim().toLowerCase() || null;
+    if (email) matchedEmails.add(email);
+
     const matchedLab =
       labByUserId.get(p.user_id) ||
       (email ? labByEmail.get(email) : undefined);
+
+    const isPaid =
+      Boolean(p.is_pro_unlocked) ||
+      (email ? verifiedBookEmails.has(email) : false);
+
+    // Sync paid status back to user_learning_progress if verified order exists
+    if (isPaid && !p.is_pro_unlocked && supabase) {
+      void supabase
+        .from("user_learning_progress")
+        .update({
+          is_pro_unlocked: true,
+          unlocked_day: Math.max(p.unlocked_day || 1, 6),
+        })
+        .eq("user_id", p.user_id);
+    }
 
     const displayName =
       authNameByUserId.get(p.user_id) ||
@@ -164,8 +181,10 @@ export async function GET() {
       sessionId: matchedLab?.session_id ?? null,
       name: displayName,
       email,
-      segment: p.is_pro_unlocked ? "paid_track" : "free_track",
-      unlockedDay: p.unlocked_day || 1,
+      segment: isPaid ? "paid_track" : "free_track",
+      unlockedDay: isPaid
+        ? Math.max(p.unlocked_day || 1, 6)
+        : p.unlocked_day || 1,
       completedDaysCount: Array.isArray(p.completed_days)
         ? p.completed_days.length
         : 0,
@@ -173,36 +192,36 @@ export async function GET() {
       streak: p.streak_count || 0,
       labPercent: matchedLab?.overall_percent ?? 0,
       labChallengesDone: matchedLab?.completed_challenges ?? 0,
-      isProUnlocked: Boolean(p.is_pro_unlocked),
+      isProUnlocked: isPaid,
       lastActiveAt,
-    });
-  }
-
-  // Include signed-up auth users who haven't opened /learn yet
-  for (const au of authUsersList) {
-    if (mergedByUserId.has(au.id)) continue;
-    const matchedLab = labByUserId.get(au.id) || labByEmail.get(au.email);
-    mergedByUserId.set(au.id, {
-      id: au.id,
-      userId: au.id,
-      sessionId: matchedLab?.session_id ?? null,
-      name: au.fullName || au.email.split("@")[0],
-      email: au.email,
-      segment: "free_track",
-      unlockedDay: 1,
-      completedDaysCount: 0,
-      xp: 0,
-      streak: 0,
-      labPercent: matchedLab?.overall_percent ?? 0,
-      labChallengesDone: matchedLab?.completed_challenges ?? 0,
-      isProUnlocked: false,
-      lastActiveAt: matchedLab?.last_active_at || au.lastSignInAt,
     });
   }
 
   const rows: PlatformUserRow[] = [...mergedByUserId.values()];
 
-  for (const gl of guestLabs) {
+  // Add Free Practice Lab users (email-saved or guest) who haven't joined 30-Day Track
+  for (const [email, lab] of labByEmail.entries()) {
+    if (matchedEmails.has(email)) continue;
+    const isPaid = verifiedBookEmails.has(email);
+    rows.push({
+      id: lab.session_id,
+      userId: null,
+      sessionId: lab.session_id,
+      name: lab.full_name || email.split("@")[0],
+      email,
+      segment: isPaid ? "paid_track" : "free_lab",
+      unlockedDay: isPaid ? 6 : 0,
+      completedDaysCount: 0,
+      xp: 0,
+      streak: 0,
+      labPercent: lab.overall_percent || 0,
+      labChallengesDone: lab.completed_challenges || 0,
+      isProUnlocked: isPaid,
+      lastActiveAt: lab.last_active_at,
+    });
+  }
+
+  for (const gl of freeLabRows) {
     rows.push({
       id: gl.session_id,
       userId: null,
@@ -285,7 +304,6 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ ok: true, isProUnlocked });
     }
 
-    // Create row if user exists in auth but hasn't initialized progress yet
     const { data: userLookup } = await supabase.auth.admin.getUserById(userId);
     const email = userLookup?.user?.email?.trim().toLowerCase() || "";
     const { error: insertErr } = await supabase
@@ -310,7 +328,6 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ ok: true, isProUnlocked });
   }
 
-  // Local JSON fallback
   const filePath = path.join(process.cwd(), "data", "learning-progress.json");
   const local = await readJsonArray<UserLearningProgress>(filePath);
   const idx = local.findIndex((r) => r.user_id === userId);
@@ -324,4 +341,3 @@ export async function PATCH(request: Request) {
   }
   return NextResponse.json({ ok: true, isProUnlocked });
 }
-

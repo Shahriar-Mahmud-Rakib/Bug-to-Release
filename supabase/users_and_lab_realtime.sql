@@ -1,4 +1,4 @@
--- Real-Time Practice Lab & Users Tracking Schema
+-- Real-Time Practice Lab & Users Tracking Schema + Permissions
 -- Run this once in Supabase SQL Editor
 
 CREATE TABLE IF NOT EXISTS public.lab_progress (
@@ -24,16 +24,35 @@ CREATE INDEX IF NOT EXISTS idx_lab_progress_last_active
 CREATE INDEX IF NOT EXISTS idx_lab_progress_email
   ON public.lab_progress (email);
 
+-- Grant table permissions to Supabase roles (fixes "permission denied for table")
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON TABLE public.lab_progress TO service_role;
+GRANT SELECT, INSERT, UPDATE ON TABLE public.lab_progress TO anon, authenticated;
+
+GRANT ALL ON TABLE public.user_learning_progress TO service_role;
+GRANT SELECT, INSERT, UPDATE ON TABLE public.user_learning_progress TO authenticated;
+
+GRANT ALL ON TABLE public.learning_days TO service_role;
+GRANT SELECT ON TABLE public.learning_days TO anon, authenticated;
+
 ALTER TABLE public.lab_progress ENABLE ROW LEVEL SECURITY;
 
 DO $$
 BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM pg_policies
-    WHERE schemaname = 'public' AND tablename = 'lab_progress' AND policyname = 'Allow public upsert lab_progress'
+    WHERE schemaname = 'public' AND tablename = 'lab_progress' AND policyname = 'Allow public insert lab_progress'
   ) THEN
-    CREATE POLICY "Allow public upsert lab_progress"
+    CREATE POLICY "Allow public insert lab_progress"
       ON public.lab_progress FOR INSERT WITH CHECK (true);
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'lab_progress' AND policyname = 'Allow public update lab_progress'
+  ) THEN
+    CREATE POLICY "Allow public update lab_progress"
+      ON public.lab_progress FOR UPDATE USING (true) WITH CHECK (true);
   END IF;
 END $$;
 
@@ -59,4 +78,3 @@ BEGIN
     END;
   END IF;
 END $$;
-

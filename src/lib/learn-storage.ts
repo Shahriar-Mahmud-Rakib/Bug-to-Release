@@ -101,7 +101,7 @@ export async function listLearningDaysAsync(): Promise<LearningDay[]> {
       .order("day_number", { ascending: true });
 
     if (!error && data) {
-      if (data.length === 0) {
+      if (data.length < INITIAL_LEARNING_DAYS.length) {
         await supabase
           .from("learning_days")
           .upsert(INITIAL_LEARNING_DAYS, { onConflict: "day_number" });
@@ -111,7 +111,12 @@ export async function listLearningDaysAsync(): Promise<LearningDay[]> {
     }
   }
 
-  return readLocal<LearningDay[]>(DAYS_FILE, INITIAL_LEARNING_DAYS);
+  const local = await readLocal<LearningDay[]>(DAYS_FILE, INITIAL_LEARNING_DAYS);
+  if (local.length < INITIAL_LEARNING_DAYS.length) {
+    await writeLocal(DAYS_FILE, INITIAL_LEARNING_DAYS);
+    return INITIAL_LEARNING_DAYS;
+  }
+  return local;
 }
 
 export async function saveLearningDayAsync(

@@ -35,6 +35,19 @@ interface EvalFeedback {
   tip: string;
 }
 
+const LAB_TOOL_LINKS: Record<number, { href: string; label: string }> = {
+  4: { href: "/practice/drills", label: "Open EP/BVA Drills" },
+  5: { href: "/practice/shopkori", label: "Open ShopKori Sandbox" },
+  6: { href: "/practice/shopkori", label: "Open ShopKori Sandbox" },
+  13: { href: "/practice/shopkori", label: "Open ShopKori Sandbox" },
+  14: { href: "/practice/shopkori", label: "Open ShopKori Sandbox" },
+  21: { href: "/practice/api-sandbox", label: "Open API Playground" },
+  22: { href: "/practice/api-sandbox", label: "Open API Playground" },
+  23: { href: "/practice/sql-lab", label: "Open SQLite Lab" },
+  24: { href: "/practice/sql-lab", label: "Open SQLite Lab" },
+  30: { href: "/practice/shopkori", label: "Open ShopKori Sandbox" },
+};
+
 function LessonRenderer({ content }: { content: string }) {
   const lines = content.split("\n");
   return (
@@ -659,13 +672,25 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
                   onSubmit={handleTaskSubmit}
                   className="rounded-3xl border border-[#BAE6FD] bg-gradient-to-br from-white to-[#F0F9FF]/60 p-6 shadow-sm space-y-4"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#10B981] font-mono text-xs font-bold text-white">
-                      3
-                    </span>
-                    <h3 className="text-base font-extrabold text-[#0F172A]">
-                      Hands-On Daily Practice Task (AI-Evaluated)
-                    </h3>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#10B981] font-mono text-xs font-bold text-white">
+                        3
+                      </span>
+                      <h3 className="text-base font-extrabold text-[#0F172A]">
+                        Hands-On Daily Practice Task (AI-Evaluated)
+                      </h3>
+                    </div>
+                    {LAB_TOOL_LINKS[activeDay.day_number] && (
+                      <Link
+                        href={LAB_TOOL_LINKS[activeDay.day_number].href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#0284C7]/30 bg-white px-3 py-1.5 text-xs font-bold text-[#0284C7] shadow-xs transition hover:border-[#0284C7] hover:bg-[#E0F2FE]"
+                      >
+                        {LAB_TOOL_LINKS[activeDay.day_number].label} ↗
+                      </Link>
+                    )}
                   </div>
 
                   <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 text-sm font-medium text-[#0F172A]">

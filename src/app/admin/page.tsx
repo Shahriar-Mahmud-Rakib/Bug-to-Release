@@ -52,6 +52,7 @@ import {
 } from "@/components/AdminCatalogManager";
 import { AdminEventsAndCouponsManager } from "@/components/AdminEventsAndCouponsManager";
 import { AdminLearningManager } from "@/components/AdminLearningManager";
+import { AdminUsersLabManager } from "@/components/AdminUsersLabManager";
 import { isValidEmail } from "@/lib/validation";
 
 type AdminSection =
@@ -60,6 +61,7 @@ type AdminSection =
   | "ebooks"
   | "coupons"
   | "free-pdfs"
+  | "users-lab"
   | "learning"
   | "blog"
   | "audience";
@@ -102,6 +104,7 @@ export default function AdminPage() {
     certificatesCount: 0,
     learningDaysCount: 30,
   });
+  const [usersLabCount, setUsersLabCount] = useState<number>(0);
   const [loadingData, setLoadingData] = useState(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [toast, setToast] = useState("");
@@ -163,7 +166,10 @@ export default function AdminPage() {
           certificatesCount: number;
           learningDaysCount: number;
         };
-        if (d.learners) setOverviewStats(d);
+        if (d.learners) {
+          setOverviewStats(d);
+          setUsersLabCount((prev) => Math.max(prev, d.learners.total));
+        }
       }
     } finally {
       setLoadingData(false);
@@ -616,6 +622,12 @@ Bug to Release`;
       count: freeResources.length,
     },
     {
+      id: "users-lab",
+      label: "Users & Lab",
+      icon: GraduationCap,
+      count: usersLabCount,
+    },
+    {
       id: "learning",
       label: "Learning Track",
       icon: BookOpen,
@@ -962,17 +974,17 @@ Bug to Release`;
                 {/* Row 2 */}
                 <button
                   type="button"
-                  onClick={() => setActiveSection("learning")}
+                  onClick={() => setActiveSection("users-lab")}
                   className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
                 >
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF2FF]">
                     <GraduationCap className="h-5 w-5 text-[#4F46E5]" />
                   </div>
                   <p className="mt-4 text-xs font-medium text-[#64748B]">
-                    Registered Learners
+                    Users &amp; Lab
                   </p>
                   <p className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
-                    {overviewStats.learners.total}
+                    {usersLabCount || overviewStats.learners.total}
                   </p>
                   <p className="mt-1 text-[11px] text-[#64748B]">
                     {overviewStats.learners.free} Free • {overviewStats.learners.pro} PRO
@@ -1471,6 +1483,11 @@ Bug to Release`;
                 setTimeout(() => setToast(""), 4000);
               }}
             />
+          )}
+
+          {/* USERS & LAB ANALYTICS SECTION */}
+          {activeSection === "users-lab" && (
+            <AdminUsersLabManager onCountChange={setUsersLabCount} />
           )}
 
           {/* LEARNING TRACK SECTION */}

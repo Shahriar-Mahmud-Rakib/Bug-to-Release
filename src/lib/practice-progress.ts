@@ -5,7 +5,44 @@ export const PRACTICE_STORAGE_KEYS = {
   sql: "bugtorelease_sql_challenges_v1",
   python: "bugtorelease_python_challenges_v1",
   github: "bugtorelease_github_verified_v1",
+  sessionId: "bugtorelease_lab_session_id_v1",
 } as const;
+
+export function getOrCreateLabSessionId(): string {
+  try {
+    const existing = localStorage.getItem(PRACTICE_STORAGE_KEYS.sessionId);
+    if (existing && existing.trim()) return existing.trim();
+    const generated = `LAB-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+    localStorage.setItem(PRACTICE_STORAGE_KEYS.sessionId, generated);
+    return generated;
+  } catch {
+    return "LAB-GUEST";
+  }
+}
+
+export async function syncPracticeProgressToServer(user?: {
+  id?: string | null;
+  email?: string | null;
+  fullName?: string | null;
+}): Promise<void> {
+  try {
+    const sessionId = getOrCreateLabSessionId();
+    const summary = getPracticeProgress();
+    await fetch("/api/practice/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sessionId,
+        userId: user?.id ?? null,
+        email: user?.email ?? null,
+        fullName: user?.fullName ?? null,
+        summary,
+      }),
+    });
+  } catch {
+    // Non-blocking background telemetry
+  }
+}
 
 export const PRACTICE_TOTALS = {
   shopkori: 8,

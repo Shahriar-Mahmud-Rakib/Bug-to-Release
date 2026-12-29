@@ -7,6 +7,7 @@ import { AuthModal } from "@/components/AuthModal";
 import {
   getPracticeProgress,
   PRACTICE_TOTALS,
+  syncPracticeProgressToServer,
   type PracticeProgressSummary,
 } from "@/lib/practice-progress";
 import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
@@ -28,13 +29,38 @@ export function PracticeProgressBar() {
   useEffect(() => {
     setProgress(getPracticeProgress());
     const supabase = getSupabaseBrowserClient();
-    if (!supabase) return;
+    if (!supabase) {
+      void syncPracticeProgressToServer();
+      return;
+    }
     supabase.auth.getSession().then(({ data }) => {
-      setSignedInEmail(data.session?.user?.email ?? null);
+      const user = data.session?.user;
+      setSignedInEmail(user?.email ?? null);
+      void syncPracticeProgressToServer(
+        user
+          ? {
+              id: user.id,
+              email: user.email ?? null,
+              fullName:
+                (user.user_metadata?.full_name as string | undefined) ?? null,
+            }
+          : undefined
+      );
     });
     const { data: listener } = supabase.auth.onAuthStateChange(
       (_event, session) => {
-        setSignedInEmail(session?.user?.email ?? null);
+        const user = session?.user;
+        setSignedInEmail(user?.email ?? null);
+        void syncPracticeProgressToServer(
+          user
+            ? {
+                id: user.id,
+                email: user.email ?? null,
+                fullName:
+                  (user.user_metadata?.full_name as string | undefined) ?? null,
+              }
+            : undefined
+        );
       }
     );
     return () => listener.subscription.unsubscribe();

@@ -147,16 +147,8 @@ export function AdminUsersLabManager({
   const filteredUsers = useMemo(() => {
     const q = search.trim().toLowerCase();
     return users.filter((u) => {
-      if (filterTab !== "all") {
-        if (filterTab === "free_lab") {
-          const isLabActive =
-            u.segment === "free_lab" ||
-            u.labChallengesDone > 0 ||
-            u.labPercent > 0;
-          if (!isLabActive) return false;
-        } else if (u.segment !== filterTab) {
-          return false;
-        }
+      if (filterTab !== "all" && u.segment !== filterTab) {
+        return false;
       }
       if (!q) return true;
       return (
@@ -418,7 +410,9 @@ export function AdminUsersLabManager({
                       {row.segment === "paid_track" ? (
                         <span className="inline-flex items-center gap-1 rounded-full border border-[#FACC15] bg-[#FEFCE8] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#854D0E]">
                           <Crown className="h-3 w-3" />
-                          30-Day Paid • Day {Math.min(30, row.unlockedDay)}/30
+                          {row.readyToStart
+                            ? "Verified Buyer • Ready to Start"
+                            : `30-Day Paid • Day ${Math.min(30, row.unlockedDay)}/30`}
                         </span>
                       ) : row.segment === "free_track" ? (
                         <span className="inline-flex items-center gap-1 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#15803D]">

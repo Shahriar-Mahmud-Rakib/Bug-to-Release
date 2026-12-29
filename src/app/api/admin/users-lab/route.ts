@@ -23,6 +23,7 @@ export interface PlatformUserRow {
   labPercent: number;
   labChallengesDone: number;
   isProUnlocked: boolean;
+  readyToStart?: boolean;
   lastActiveAt: string;
 }
 
@@ -61,17 +62,23 @@ export async function GET() {
   let labRows: LabProgressRecord[] = [];
   const authNameByUserId = new Map<string, string>();
 
-  const [orders] = await Promise.all([listOrders()]);
-  const verifiedBookEmails = new Set(
-    orders
-      .filter(
-        (o) =>
-          o.status === "verified" &&
-          (o.book_slug === "the-first-bug" ||
-            o.book_title.toLowerCase().includes("first bug"))
-      )
-      .map((o) => o.email.trim().toLowerCase())
-  );
+  const orders = await listOrders();
+  const verifiedOrdersByEmail = new Map<
+    string,
+    { name: string; created_at: string; order_code?: string }
+  >();
+  for (const o of orders) {
+    if (o.status !== "verified") continue;
+    const email = o.email.trim().toLowerCase();
+    if (!email) continue;
+    if (!verifiedOrdersByEmail.has(email)) {
+      verifiedOrdersByEmail.set(email, {
+        name: o.name,
+        created_at: o.created_at,
+        order_code: o.order_code,
+      });
+    }
+  }
 
   if (supabase) {
     const [progRes, labRes, authRes] = await Promise.all([
@@ -125,7 +132,7 @@ export async function GET() {
 
   const labByUserId = new Map<string, LabProgressRecord>();
   const labByEmail = new Map<string, LabProgressRecord>();
-  const freeLabRows: LabProgressRecord[] = [];
+  const guestLabRows: LabProgressRecord[] = [];
 
   for (const lab of labRows) {
     if (lab.user_id) {
@@ -133,31 +140,31 @@ export async function GET() {
     } else if (lab.email) {
       labByEmail.set(lab.email.trim().toLowerCase(), lab);
     } else {
-      freeLabRows.push(lab);
+      guestLabRows.push(lab);
     }
   }
 
-  const mergedByUserId = new Map<string, PlatformUserRow>();
-  const matchedEmails = new Set<string>();
+  const rows: PlatformUserRow[] = [];
+  const seenEmails = new Set<string>();
 
+  // Priority 1 & 2: Registered 30-Day Track learners (Paid if is_pro_unlocked OR verified order)
   for (const p of progressRows) {
     const email = (p.email || "").trim().toLowerCase() || null;
-    if (email) matchedEmails.add(email);
+    if (email) seenEmails.add(email);
 
     const matchedLab =
       labByUserId.get(p.user_id) ||
       (email ? labByEmail.get(email) : undefined);
+    const verifiedOrder = email ? verifiedOrdersByEmail.get(email) : undefined;
 
-    const isPaid =
-      Boolean(p.is_pro_unlocked) ||
-      (email ? verifiedBookEmails.has(email) : false);
+    const isPaid = Boolean(p.is_pro_unlocked) || Boolean(verifiedOrder);
 
-    // Sync paid status back to user_learning_progress if verified order exists
     if (isPaid && !p.is_pro_unlocked && supabase) {
       void supabase
         .from("user_learning_progress")
         .update({
           is_pro_unlocked: true,
+          pro_order_code: verifiedOrder?.order_code ?? p.pro_order_code ?? null,
           unlocked_day: Math.max(p.unlocked_day || 1, 6),
         })
         .eq("user_id", p.user_id);
@@ -165,6 +172,7 @@ export async function GET() {
 
     const displayName =
       authNameByUserId.get(p.user_id) ||
+      verifiedOrder?.name ||
       matchedLab?.full_name ||
       (email ? email.split("@")[0] : `Learner ${p.user_id.slice(0, 6)}`);
 
@@ -175,7 +183,7 @@ export async function GET() {
         ? matchedLab.last_active_at
         : p.updated_at;
 
-    mergedByUserId.set(p.user_id, {
+    rows.push({
       id: p.user_id,
       userId: p.user_id,
       sessionId: matchedLab?.session_id ?? null,
@@ -193,35 +201,60 @@ export async function GET() {
       labPercent: matchedLab?.overall_percent ?? 0,
       labChallengesDone: matchedLab?.completed_challenges ?? 0,
       isProUnlocked: isPaid,
+      readyToStart: false,
       lastActiveAt,
     });
   }
 
-  const rows: PlatformUserRow[] = [...mergedByUserId.values()];
+  // Verified book buyers who haven't signed into /practice?tab=track yet -> Priority 1 (Paid)
+  for (const [email, orderInfo] of verifiedOrdersByEmail.entries()) {
+    if (seenEmails.has(email)) continue;
+    seenEmails.add(email);
 
-  // Add Free Practice Lab users (email-saved or guest) who haven't joined 30-Day Track
+    const matchedLab = labByEmail.get(email);
+    rows.push({
+      id: `buyer:${email}`,
+      userId: null,
+      sessionId: matchedLab?.session_id ?? null,
+      name: orderInfo.name || matchedLab?.full_name || email.split("@")[0],
+      email,
+      segment: "paid_track",
+      unlockedDay: 6,
+      completedDaysCount: 0,
+      xp: 0,
+      streak: 0,
+      labPercent: matchedLab?.overall_percent ?? 0,
+      labChallengesDone: matchedLab?.completed_challenges ?? 0,
+      isProUnlocked: true,
+      readyToStart: true,
+      lastActiveAt: matchedLab?.last_active_at || orderInfo.created_at,
+    });
+  }
+
+  // Priority 3: Free Practice Lab Only (email-saved or anonymous guest lab sessions not in 30-Day Track)
   for (const [email, lab] of labByEmail.entries()) {
-    if (matchedEmails.has(email)) continue;
-    const isPaid = verifiedBookEmails.has(email);
+    if (seenEmails.has(email)) continue;
+    seenEmails.add(email);
     rows.push({
       id: lab.session_id,
       userId: null,
       sessionId: lab.session_id,
       name: lab.full_name || email.split("@")[0],
       email,
-      segment: isPaid ? "paid_track" : "free_lab",
-      unlockedDay: isPaid ? 6 : 0,
+      segment: "free_lab",
+      unlockedDay: 0,
       completedDaysCount: 0,
       xp: 0,
       streak: 0,
       labPercent: lab.overall_percent || 0,
       labChallengesDone: lab.completed_challenges || 0,
-      isProUnlocked: isPaid,
+      isProUnlocked: false,
+      readyToStart: false,
       lastActiveAt: lab.last_active_at,
     });
   }
 
-  for (const gl of freeLabRows) {
+  for (const gl of guestLabRows) {
     rows.push({
       id: gl.session_id,
       userId: null,
@@ -236,6 +269,7 @@ export async function GET() {
       labPercent: gl.overall_percent || 0,
       labChallengesDone: gl.completed_challenges || 0,
       isProUnlocked: false,
+      readyToStart: false,
       lastActiveAt: gl.last_active_at,
     });
   }
@@ -245,13 +279,16 @@ export async function GET() {
       new Date(b.lastActiveAt).getTime() - new Date(a.lastActiveAt).getTime()
   );
 
+  // Strictly mutually exclusive counts (sum === totalPlatformUsers)
+  const freeLabUsers = rows.filter((r) => r.segment === "free_lab").length;
+  const freeTrackUsers = rows.filter((r) => r.segment === "free_track").length;
+  const paidTrackUsers = rows.filter((r) => r.segment === "paid_track").length;
+
   const kpis = {
-    totalPlatformUsers: rows.length,
-    freeLabUsers: rows.filter(
-      (r) => r.segment === "free_lab" || r.labChallengesDone > 0 || r.labPercent > 0
-    ).length,
-    freeTrackUsers: rows.filter((r) => r.segment === "free_track").length,
-    paidTrackUsers: rows.filter((r) => r.segment === "paid_track").length,
+    totalPlatformUsers: freeLabUsers + freeTrackUsers + paidTrackUsers,
+    freeLabUsers,
+    freeTrackUsers,
+    paidTrackUsers,
   };
 
   return NextResponse.json({ kpis, users: rows });

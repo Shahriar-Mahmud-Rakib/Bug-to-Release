@@ -357,7 +357,7 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
         /* AUTHENTICATION + ROADMAP PREVIEW */
         <div className="grid items-start gap-8 lg:grid-cols-12">
           <div className="flex justify-center lg:col-span-5">
-            <LearnerAuthCard redirectPath="/learn" />
+            <LearnerAuthCard redirectPath="/practice?tab=track" />
           </div>
 
           {/* Curriculum Preview */}

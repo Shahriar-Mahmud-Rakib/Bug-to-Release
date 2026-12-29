@@ -11,7 +11,7 @@ interface LearnerAuthCardProps {
 }
 
 export function LearnerAuthCard({
-  redirectPath = "/learn",
+  redirectPath = "/practice?tab=track",
   onSuccess,
   compact = false,
 }: LearnerAuthCardProps) {

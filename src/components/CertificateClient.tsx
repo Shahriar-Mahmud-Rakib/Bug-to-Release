@@ -231,7 +231,7 @@ export function CertificateClient() {
               distinction on their certificate.
             </p>
             <Link
-              href="/learn"
+              href="/practice?tab=track"
               className="inline-flex items-center gap-2 rounded-xl border border-[#0284C7] bg-white px-4 py-2.5 text-xs font-bold text-[#0284C7] hover:bg-[#E0F2FE]"
             >
               Open 30-Day Track

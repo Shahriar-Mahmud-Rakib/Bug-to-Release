@@ -335,8 +335,8 @@ export function AdminUsersLabManager({
       </div>
 
       {/* Filter Tabs + Search */}
-      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs lg:flex-row lg:items-center">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-3.5 shadow-xs lg:flex-row lg:items-center">
+        <div className="flex flex-wrap items-center gap-1.5 xl:flex-nowrap">
           {(
             [
               { id: "all", label: `All Users (${users.length})` },
@@ -358,7 +358,7 @@ export function AdminUsersLabManager({
               key={t.id}
               type="button"
               onClick={() => setFilterTab(t.id)}
-              className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+              className={`whitespace-nowrap rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition ${
                 filterTab === t.id
                   ? "bg-[#0F172A] text-white"
                   : "bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0]"
@@ -370,7 +370,7 @@ export function AdminUsersLabManager({
           <button
             type="button"
             onClick={() => setActiveOnly((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+            className={`inline-flex whitespace-nowrap items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition ${
               activeOnly
                 ? "border-[#10B981] bg-[#DCFCE7] text-[#15803D]"
                 : "border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F8FAFC]"
@@ -385,14 +385,14 @@ export function AdminUsersLabManager({
           </button>
         </div>
 
-        <div className="relative w-full lg:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]" />
+        <div className="relative w-full shrink-0 lg:w-48 xl:w-52">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search name, email, or session..."
-            className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2 pl-8 pr-3 text-xs text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:bg-white focus:outline-none"
+            placeholder="Search name or email..."
+            className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pl-8 pr-2.5 text-xs text-[#0F172A] placeholder-[#64748B] focus:border-[#0284C7] focus:bg-white focus:outline-none"
           />
         </div>
       </div>

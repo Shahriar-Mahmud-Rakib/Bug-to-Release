@@ -15,6 +15,7 @@ import {
   Sparkles,
   Trophy,
   Unlock,
+  UserCheck,
   X,
   XCircle,
   Zap,
@@ -343,37 +344,42 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
           </div>
 
           {session && progress ? (
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2 rounded-2xl border border-amber-400/30 bg-amber-500/15 px-4 py-2.5">
-                <Flame className="h-5 w-5 text-amber-400" />
+            <div className="flex flex-wrap items-center gap-2.5 lg:flex-nowrap lg:shrink-0">
+              <div className="flex shrink-0 items-center gap-2 rounded-2xl border border-amber-400/30 bg-amber-500/15 px-3.5 py-2">
+                <Flame className="h-4 w-4 text-amber-400" />
                 <div>
-                  <p className="font-mono text-base font-extrabold leading-none text-white">
+                  <p className="font-mono text-sm font-extrabold leading-none text-white">
                     {progress.streak_count}
                   </p>
-                  <p className="text-[10px] font-semibold text-amber-200">
+                  <p className="whitespace-nowrap text-[10px] font-semibold text-amber-200">
                     Day Streak
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 rounded-2xl border border-cyan-400/30 bg-cyan-500/15 px-4 py-2.5">
-                <Zap className="h-5 w-5 text-cyan-300" />
+              <div className="flex shrink-0 items-center gap-2 rounded-2xl border border-cyan-400/30 bg-cyan-500/15 px-3.5 py-2">
+                <Zap className="h-4 w-4 text-cyan-300" />
                 <div>
-                  <p className="font-mono text-base font-extrabold leading-none text-white">
+                  <p className="font-mono text-sm font-extrabold leading-none text-white">
                     {progress.total_xp} XP
                   </p>
-                  <p className="text-[10px] font-semibold text-cyan-200">
+                  <p className="whitespace-nowrap text-[10px] font-semibold text-cyan-200">
                     {progress.completed_days.length}/{days.length} Done
                   </p>
                 </div>
               </div>
-              <div className="flex flex-col items-end gap-1">
+              <div className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 font-mono text-[11px] font-semibold text-white">
+                <UserCheck className="h-3.5 w-3.5 shrink-0 text-[#34D399]" />
+                <span className="max-w-[160px] truncate">
+                  {session.user.email}
+                </span>
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20"
+                  title="Sign out of 30-Day SQA Mastery Track"
+                  className="ml-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg bg-white/10 px-2 py-1 text-[10px] font-bold text-slate-200 transition hover:bg-rose-500/80 hover:text-white"
                 >
-                  <LogOut className="h-3.5 w-3.5" />
-                  Sign Out ({session.user.email})
+                  <LogOut className="h-3 w-3" />
+                  Sign Out
                 </button>
               </div>
             </div>

@@ -28,7 +28,7 @@ export async function syncPracticeProgressToServer(user?: {
   try {
     const sessionId = getOrCreateLabSessionId();
     const summary = getPracticeProgress();
-    await fetch("/api/practice/sync", {
+    await fetch("/api/lab/sync", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

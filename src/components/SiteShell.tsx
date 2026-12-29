@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BrandSupportPill } from "@/components/BrandSupportPill";
+import { LabAutoSync } from "@/components/LabAutoSync";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -17,6 +18,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <>
       <Navbar />
+      <LabAutoSync />
       <main className="flex-1">{children}</main>
       <Footer />
       <BrandSupportPill />

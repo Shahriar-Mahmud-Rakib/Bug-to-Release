@@ -112,7 +112,7 @@ export default function AdminPage() {
   const fetchAllData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [ordRes, ebRes, cpnRes, saleRes, freeRes, blogRes, subRes, leadRes, statsRes] =
+      const [ordRes, ebRes, cpnRes, saleRes, freeRes, blogRes, subRes, leadRes, statsRes, usersLabRes] =
         await Promise.all([
           fetch("/api/orders", { cache: "no-store" }),
           fetch("/api/ebooks", { cache: "no-store" }),
@@ -123,6 +123,7 @@ export default function AdminPage() {
           fetch("/api/subscribers", { cache: "no-store" }),
           fetch("/api/leads", { cache: "no-store" }),
           fetch("/api/admin/overview-stats", { cache: "no-store" }),
+          fetch("/api/admin/users-lab", { cache: "no-store" }),
         ]);
       if (ordRes.ok) {
         const d = (await ordRes.json()) as { orders: EbookOrder[] };
@@ -168,7 +169,14 @@ export default function AdminPage() {
         };
         if (d.learners) {
           setOverviewStats(d);
-          setUsersLabCount((prev) => Math.max(prev, d.learners.total));
+        }
+      }
+      if (usersLabRes.ok) {
+        const d = (await usersLabRes.json()) as {
+          kpis?: { totalPlatformUsers: number };
+        };
+        if (d.kpis) {
+          setUsersLabCount(d.kpis.totalPlatformUsers);
         }
       }
     } finally {

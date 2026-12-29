@@ -79,13 +79,13 @@ export function AdminUsersLabManager({
     void fetchUsersLab();
   }, [fetchUsersLab]);
 
-  // Supabase Realtime subscription on user_learning_progress, lab_progress, ebook_orders
+  // Supabase Realtime subscription + 10s background sync fallback
   useEffect(() => {
+    const fallbackTimer = setInterval(() => void fetchUsersLab(), 10000);
     const supabase = getSupabaseBrowserClient();
     if (!supabase) {
       setRealtimeStatus("polling");
-      const timer = setInterval(() => void fetchUsersLab(), 15000);
-      return () => clearInterval(timer);
+      return () => clearInterval(fallbackTimer);
     }
 
     const channel = supabase
@@ -114,6 +114,7 @@ export function AdminUsersLabManager({
       });
 
     return () => {
+      clearInterval(fallbackTimer);
       void supabase.removeChannel(channel);
     };
   }, [fetchUsersLab]);

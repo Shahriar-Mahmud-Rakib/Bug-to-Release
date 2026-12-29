@@ -83,6 +83,23 @@ const DEFAULT_FREE_RESOURCES: FreeResourceItem[] = [
     isActive: true,
     createdAt: "2026-12-23T00:00:00.000Z",
   },
+  {
+    id: "sqa-test-case-design-cheat-sheet",
+    title: "SQA Test Case Design Cheat Sheet (EP, BVA & Decision Table)",
+    subtitle:
+      "Equivalence Partitioning (EP), Boundary Value Analysis (BVA) এবং Decision Table টেস্টিংয়ের বাস্তব ই-কমার্স উদাহরণ ও শর্টকাট চিট-শিট (৮ পাতার প্র্যাকটিক্যাল গাইড)।",
+    downloadUrl: "/free/SQA-Test-Case-Design-Cheat-Sheet.pdf",
+    fileName: "SQA-Test-Case-Design-Cheat-Sheet.pdf",
+    category: "QA Guide",
+    highlights: [
+      "Equivalence Partitioning (EP) & 6-Point BVA Formula",
+      "Real E-Commerce Decision Table Rules & Combo Strategy",
+      "Quick Interview Matrix & ShopKori Lab Challenge",
+    ],
+    sortOrder: 3,
+    isActive: true,
+    createdAt: "2026-12-29T11:00:00.000Z",
+  },
 ];
 
 async function ensureLocalJson<T>(filePath: string, seed: T[]): Promise<T[]> {

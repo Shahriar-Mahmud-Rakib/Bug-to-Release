@@ -208,11 +208,10 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
                         setModalResource(item);
                       }
                     }}
-                    className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold transition ${
-                      isCenter
-                        ? "bg-gradient-to-r from-[#0284C7] to-[#0369A1] text-white shadow-md shadow-sky-600/20 hover:brightness-110"
-                        : "bg-[#F1F5F9] text-[#334155] hover:bg-[#E2E8F0]"
-                    }`}
+                    className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold transition ${isCenter
+                      ? "bg-gradient-to-r from-[#0284C7] to-[#0369A1] text-white shadow-md shadow-sky-600/20 hover:brightness-110"
+                      : "bg-[#F1F5F9] text-[#334155] hover:bg-[#E2E8F0]"
+                      }`}
                   >
                     <Download className="h-3.5 w-3.5" />
                     Get Free PDF
@@ -248,11 +247,10 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
                   className="inline-flex min-h-[40px] min-w-[28px] items-center justify-center px-1"
                 >
                   <span
-                    className={`h-2 rounded-full transition-all ${
-                      idx === safeActive
-                        ? "w-7 bg-[#0284C7]"
-                        : "w-2 bg-[#94A3B8] hover:bg-[#64748B]"
-                    }`}
+                    className={`h-2 rounded-full transition-all ${idx === safeActive
+                      ? "w-7 bg-[#0284C7]"
+                      : "w-2 bg-[#94A3B8] hover:bg-[#64748B]"
+                      }`}
                   />
                 </button>
               ))}

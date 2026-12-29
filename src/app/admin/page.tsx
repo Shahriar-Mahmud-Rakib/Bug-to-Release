@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import {
+  Award,
   BookOpen,
   CheckCircle2,
   Clock,
@@ -14,6 +15,7 @@ import {
   Eye,
   EyeOff,
   FileText,
+  GraduationCap,
   LayoutDashboard,
   Loader2,
   Lock,
@@ -91,6 +93,15 @@ export default function AdminPage() {
   const [leads, setLeads] = useState<ResourceLead[]>([]);
   const [coupons, setCoupons] = useState<CouponItem[]>([]);
   const [saleEvent, setSaleEvent] = useState<SaleEventConfig | null>(null);
+  const [overviewStats, setOverviewStats] = useState<{
+    learners: { total: number; free: number; pro: number };
+    certificatesCount: number;
+    learningDaysCount: number;
+  }>({
+    learners: { total: 0, free: 0, pro: 0 },
+    certificatesCount: 0,
+    learningDaysCount: 30,
+  });
   const [loadingData, setLoadingData] = useState(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [toast, setToast] = useState("");
@@ -98,7 +109,7 @@ export default function AdminPage() {
   const fetchAllData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [ordRes, ebRes, cpnRes, saleRes, freeRes, blogRes, subRes, leadRes] =
+      const [ordRes, ebRes, cpnRes, saleRes, freeRes, blogRes, subRes, leadRes, statsRes] =
         await Promise.all([
           fetch("/api/orders", { cache: "no-store" }),
           fetch("/api/ebooks", { cache: "no-store" }),
@@ -108,6 +119,7 @@ export default function AdminPage() {
           fetch("/api/blog", { cache: "no-store" }),
           fetch("/api/subscribers", { cache: "no-store" }),
           fetch("/api/leads", { cache: "no-store" }),
+          fetch("/api/admin/overview-stats", { cache: "no-store" }),
         ]);
       if (ordRes.ok) {
         const d = (await ordRes.json()) as { orders: EbookOrder[] };
@@ -144,6 +156,14 @@ export default function AdminPage() {
       if (leadRes.ok) {
         const d = (await leadRes.json()) as { leads: ResourceLead[] };
         setLeads(d.leads || []);
+      }
+      if (statsRes.ok) {
+        const d = (await statsRes.json()) as {
+          learners: { total: number; free: number; pro: number };
+          certificatesCount: number;
+          learningDaysCount: number;
+        };
+        if (d.learners) setOverviewStats(d);
       }
     } finally {
       setLoadingData(false);
@@ -824,82 +844,6 @@ Bug to Release`;
           {/* OVERVIEW SECTION */}
           {activeSection === "overview" && (
             <div className="space-y-8">
-              {/* Top Summary KPI Cards (Overview Only) */}
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#64748B]">
-                      Verified Revenue (BDT)
-                    </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#DCFCE7] text-[#15803D]">
-                      <DollarSign className="h-4 w-4" />
-                    </span>
-                  </div>
-                  <p className="mt-2 font-mono text-2xl font-extrabold text-[#15803D]">
-                    ৳{verifiedRevenue}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOrderStatusFilter("pending");
-                    setActiveSection("orders");
-                  }}
-                  className="rounded-2xl border border-[#FDE047] bg-[#FEFCE8] p-5 text-left shadow-xs transition hover:shadow-sm"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#713F12]">
-                      Pending Verifications
-                    </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[#B45309]">
-                      <Clock className="h-4 w-4" />
-                    </span>
-                  </div>
-                  <p className="mt-2 font-mono text-2xl font-extrabold text-[#0F172A]">
-                    {pendingCount}
-                  </p>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOrderStatusFilter("all");
-                    setActiveSection("orders");
-                  }}
-                  className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#64748B]">
-                      Total Orders
-                    </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0284C7]">
-                      <ShoppingBag className="h-4 w-4" />
-                    </span>
-                  </div>
-                  <p className="mt-2 font-mono text-2xl font-extrabold text-[#0F172A]">
-                    {orders.length}
-                  </p>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveSection("audience")}
-                  className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#64748B]">
-                      Free Vault &amp; Newsletter Subscribers
-                    </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0369A1]">
-                      <Users className="h-4 w-4" />
-                    </span>
-                  </div>
-                  <p className="mt-2 font-mono text-2xl font-extrabold text-[#0F172A]">
-                    {audienceTotal}
-                  </p>
-                </button>
-              </div>
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
                   <div className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#15803D]">
@@ -927,11 +871,59 @@ Bug to Release`;
                 </div>
               </div>
 
-              {/* KPI Grid */}
+              {/* Unified 8-Card KPI Grid */}
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {/* Row 1 */}
                 <button
                   type="button"
-                  onClick={() => setActiveSection("orders")}
+                  onClick={() => {
+                    setOrderStatusFilter("verified");
+                    setActiveSection("orders");
+                  }}
+                  className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#86EFAC]"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DCFCE7]">
+                    <DollarSign className="h-5 w-5 text-[#15803D]" />
+                  </div>
+                  <p className="mt-4 text-xs font-medium text-[#64748B]">
+                    Verified Revenue (BDT)
+                  </p>
+                  <p className="mt-1 font-mono text-2xl font-extrabold text-[#15803D]">
+                    ৳{verifiedRevenue}
+                  </p>
+                  <p className="mt-1 text-[11px] text-[#64748B]">
+                    {verifiedCount} verified e-book sales
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOrderStatusFilter("pending");
+                    setActiveSection("orders");
+                  }}
+                  className="rounded-2xl border border-[#FACC15] bg-[#FEFCE8] p-5 text-left shadow-xs transition hover:brightness-98"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white">
+                    <Clock className="h-5 w-5 text-[#B45309]" />
+                  </div>
+                  <p className="mt-4 text-xs font-medium text-[#713F12]">
+                    Pending Verifications
+                  </p>
+                  <p className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
+                    {pendingCount}
+                  </p>
+                  <p className="mt-1 text-[11px] text-[#713F12]">
+                    bKash / Rocket TrxIDs awaiting check
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOrderStatusFilter("all");
+                    setActiveSection("orders");
+                  }}
                   className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
                 >
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE]">
@@ -940,47 +932,13 @@ Bug to Release`;
                   <p className="mt-4 text-xs font-medium text-[#64748B]">
                     E-Book Orders
                   </p>
-                  <p className="mt-1 text-2xl font-extrabold text-[#0F172A]">
+                  <p className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
                     {orders.length}
                   </p>
                   <p className="mt-1 text-[11px] text-[#64748B]">
                     {verifiedCount} verified • {pendingCount} pending
                   </p>
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveSection("orders")}
-                  className="rounded-2xl border border-[#FACC15] bg-[#FEFCE8] p-5 text-left shadow-xs transition hover:brightness-98"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white">
-                    <ShieldCheck className="h-5 w-5 text-[#713F12]" />
-                  </div>
-                  <p className="mt-4 text-xs font-medium text-[#713F12]">
-                    Pending Verification
-                  </p>
-                  <p className="mt-1 text-2xl font-extrabold text-[#0F172A]">
-                    {pendingCount}
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#713F12]">
-                    bKash / Rocket TrxIDs awaiting check
-                  </p>
-                </button>
-
-                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DCFCE7]">
-                    <CheckCircle2 className="h-5 w-5 text-[#15803D]" />
-                  </div>
-                  <p className="mt-4 text-xs font-medium text-[#64748B]">
-                    Verified Revenue
-                  </p>
-                  <p className="mt-1 text-2xl font-extrabold text-[#15803D]">
-                    ৳{verifiedRevenue}
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#64748B]">
-                    Completed e-book sales (BDT)
-                  </p>
-                </div>
 
                 <button
                   type="button"
@@ -993,7 +951,7 @@ Bug to Release`;
                   <p className="mt-4 text-xs font-medium text-[#64748B]">
                     E-Books Catalog
                   </p>
-                  <p className="mt-1 text-2xl font-extrabold text-[#0F172A]">
+                  <p className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
                     {ebooks.length}
                   </p>
                   <p className="mt-1 text-[11px] text-[#64748B]">
@@ -1001,41 +959,42 @@ Bug to Release`;
                   </p>
                 </button>
 
+                {/* Row 2 */}
                 <button
                   type="button"
-                  onClick={() => setActiveSection("free-pdfs")}
+                  onClick={() => setActiveSection("learning")}
+                  className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF2FF]">
+                    <GraduationCap className="h-5 w-5 text-[#4F46E5]" />
+                  </div>
+                  <p className="mt-4 text-xs font-medium text-[#64748B]">
+                    Registered Learners
+                  </p>
+                  <p className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
+                    {overviewStats.learners.total}
+                  </p>
+                  <p className="mt-1 text-[11px] text-[#64748B]">
+                    {overviewStats.learners.free} Free • {overviewStats.learners.pro} PRO
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSection("learning")}
                   className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
                 >
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DCFCE7]">
-                    <Sparkles className="h-5 w-5 text-[#15803D]" />
+                    <Award className="h-5 w-5 text-[#15803D]" />
                   </div>
                   <p className="mt-4 text-xs font-medium text-[#64748B]">
-                    Free Vault PDFs
+                    Certificates Issued
                   </p>
-                  <p className="mt-1 text-2xl font-extrabold text-[#0F172A]">
-                    {freeResources.length}
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#64748B]">
-                    Active lead magnet checklists
-                  </p>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveSection("blog")}
-                  className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE]">
-                    <FileText className="h-5 w-5 text-[#0369A1]" />
-                  </div>
-                  <p className="mt-4 text-xs font-medium text-[#64748B]">
-                    Published Blog Posts
-                  </p>
-                  <p className="mt-1 text-2xl font-extrabold text-[#0F172A]">
-                    {blogPosts.length}
+                  <p className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
+                    {overviewStats.certificatesCount}
                   </p>
                   <p className="mt-1 text-[11px] text-[#64748B]">
-                    MDX &amp; dynamic SQA articles
+                    Verified Practice Lab graduates
                   </p>
                 </button>
 
@@ -1045,35 +1004,35 @@ Bug to Release`;
                   className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
                 >
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE]">
-                    <Mail className="h-5 w-5 text-[#0284C7]" />
+                    <Users className="h-5 w-5 text-[#0369A1]" />
                   </div>
                   <p className="mt-4 text-xs font-medium text-[#64748B]">
-                    Newsletter Subscribers
+                    Free Vault &amp; Leads
                   </p>
-                  <p className="mt-1 text-2xl font-extrabold text-[#0F172A]">
-                    {subscribers.length}
+                  <p className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
+                    {audienceTotal}
                   </p>
                   <p className="mt-1 text-[11px] text-[#64748B]">
-                    Footer &amp; blog signups
+                    {freeResources.length} Free PDFs • {subscribers.length} subs • {leads.length} leads
                   </p>
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => setActiveSection("audience")}
+                  onClick={() => setActiveSection("learning")}
                   className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF9C3]">
-                    <Users className="h-5 w-5 text-[#713F12]" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE]">
+                    <FileText className="h-5 w-5 text-[#0284C7]" />
                   </div>
                   <p className="mt-4 text-xs font-medium text-[#64748B]">
-                    Free Vault &amp; Waitlist Leads
+                    30-Day Track &amp; Blog Posts
                   </p>
-                  <p className="mt-1 text-2xl font-extrabold text-[#0F172A]">
-                    {leads.length}
+                  <p className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
+                    {overviewStats.learningDaysCount} / {blogPosts.length}
                   </p>
                   <p className="mt-1 text-[11px] text-[#64748B]">
-                    Checklist &amp; bundle waitlist leads
+                    {overviewStats.learningDaysCount} Track Days • {blogPosts.length} Blog Posts
                   </p>
                 </button>
               </div>

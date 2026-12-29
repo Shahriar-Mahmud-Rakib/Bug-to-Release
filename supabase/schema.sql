@@ -118,6 +118,51 @@ create table if not exists public.sale_events (
   updated_at timestamptz not null default now()
 );
 
+-- Interactive SQA Mastery Track (/learn)
+create table if not exists public.learning_days (
+  day_number integer primary key,
+  title text not null,
+  subtitle text not null default '',
+  category text not null default 'Manual QA',
+  lesson_content text not null,
+  mcq_question text not null,
+  mcq_options jsonb not null default '[]'::jsonb,
+  mcq_correct_index integer not null default 0,
+  mcq_explanation text not null,
+  practical_prompt text not null,
+  evaluation_rubric text not null,
+  is_pro boolean not null default false,
+  xp_reward integer not null default 50,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.user_learning_progress (
+  user_id uuid primary key,
+  email text not null,
+  unlocked_day integer not null default 1,
+  completed_days jsonb not null default '[]'::jsonb,
+  streak_count integer not null default 0,
+  total_xp integer not null default 0,
+  is_pro_unlocked boolean not null default false,
+  pro_order_code text,
+  last_completed_date text,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.daily_task_submissions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null,
+  day_number integer not null,
+  mcq_selected_index integer,
+  mcq_correct boolean not null default false,
+  practical_answer text not null,
+  passed boolean not null default false,
+  score integer not null default 0,
+  feedback_bn_en text not null,
+  tip text not null default '',
+  created_at timestamptz not null default now()
+);
+
 -- Safe column upgrades for existing tables
 alter table public.ebooks
   add column if not exists cover_image text,

@@ -24,6 +24,21 @@ export const metadata: Metadata = {
 
 const MODULES = [
   {
+    href: "/learn",
+    badge: "Duolingo-Style • Days 1–5 Free",
+    badgeTone: "border-[#FACC15] bg-[#FEFCE8] text-[#854D0E]",
+    title: "30-Day Interactive SQA Mastery Track",
+    desc: "Learn SQA day-by-day with 5-minute Bangla + English micro-lessons, interactive MCQs, and AI-evaluated practical tasks with XP & streaks.",
+    highlights: [
+      "Per-user XP, streaks & progressive day unlocking",
+      "Days 1–5 100% Free; Days 6+ unlocked via Book 01",
+      "AI Mentor feedback on every daily practice task",
+    ],
+    cta: "Start 30-Day Track",
+    icon: Sparkles,
+    accent: "from-[#4F46E5] to-[#0284C7] text-white",
+  },
+  {
     href: "/practice/shopkori",
     badge: "0 AI Tokens • Sandbox",
     badgeTone: "border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]",

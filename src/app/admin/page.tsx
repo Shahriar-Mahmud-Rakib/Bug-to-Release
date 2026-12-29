@@ -49,6 +49,7 @@ import {
   AdminFreeResourcesManager,
 } from "@/components/AdminCatalogManager";
 import { AdminEventsAndCouponsManager } from "@/components/AdminEventsAndCouponsManager";
+import { AdminLearningManager } from "@/components/AdminLearningManager";
 import { isValidEmail } from "@/lib/validation";
 
 type AdminSection =
@@ -57,6 +58,7 @@ type AdminSection =
   | "ebooks"
   | "coupons"
   | "free-pdfs"
+  | "learning"
   | "blog"
   | "audience";
 
@@ -592,6 +594,11 @@ Bug to Release`;
       label: "Free PDFs",
       icon: Sparkles,
       count: freeResources.length,
+    },
+    {
+      id: "learning",
+      label: "Learning Track",
+      icon: BookOpen,
     },
     {
       id: "blog",
@@ -1500,6 +1507,16 @@ Bug to Release`;
             <AdminFreeResourcesManager
               resources={filteredResources}
               onRefresh={fetchAllData}
+              onToast={(msg) => {
+                setToast(msg);
+                setTimeout(() => setToast(""), 4000);
+              }}
+            />
+          )}
+
+          {/* LEARNING TRACK SECTION */}
+          {activeSection === "learning" && (
+            <AdminLearningManager
               onToast={(msg) => {
                 setToast(msg);
                 setTimeout(() => setToast(""), 4000);

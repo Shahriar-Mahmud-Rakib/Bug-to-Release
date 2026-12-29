@@ -196,17 +196,17 @@ export function PracticeHubClient({
       ) : (
         <>
           {/* Hero Banner + Sandboxes */}
-          <section className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
-            <div className="max-w-3xl space-y-2.5">
+          <section className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+            <div className="max-w-5xl space-y-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#06B6D4]/40 bg-[#06B6D4]/15 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#22D3EE]">
                 <FlaskConical className="h-3 w-3" />
                 100% Free Interactive SQA Lab
               </span>
-              <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+              <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-[34px] lg:whitespace-nowrap">
                 Practice Real Software QA —{" "}
                 <span className="text-[#22D3EE]">Zero Theory Fluff</span>
               </h1>
-              <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
+              <p className="max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-sm">
                 Built alongside{" "}
                 <strong className="text-white">
                   The First Bug: Manual SQA Playbook

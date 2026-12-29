@@ -23,8 +23,22 @@ export interface PlatformUserRow {
   labPercent: number;
   labChallengesDone: number;
   isProUnlocked: boolean;
+  isOnline: boolean;
   readyToStart?: boolean;
   lastActiveAt: string;
+}
+
+const TEN_MINUTES_MS = 10 * 60 * 1000;
+
+function computeIsOnline(
+  explicitFlag: boolean | undefined,
+  lastActiveAt: string
+): boolean {
+  const ts = new Date(lastActiveAt).getTime();
+  if (Number.isNaN(ts)) return false;
+  const isRecent = Date.now() - ts <= TEN_MINUTES_MS;
+  if (explicitFlag === false) return false;
+  return isRecent;
 }
 
 function getSupabaseAdmin() {
@@ -176,12 +190,22 @@ export async function GET() {
       matchedLab?.full_name ||
       (email ? email.split("@")[0] : `Learner ${p.user_id.slice(0, 6)}`);
 
+    const progressWithPresence = p as UserLearningProgress & {
+      is_online?: boolean;
+      last_active_at?: string;
+    };
+    const trackLastActive = progressWithPresence.last_active_at || p.updated_at;
     const lastActiveAt =
       matchedLab &&
       new Date(matchedLab.last_active_at).getTime() >
-        new Date(p.updated_at).getTime()
+        new Date(trackLastActive).getTime()
         ? matchedLab.last_active_at
-        : p.updated_at;
+        : trackLastActive;
+
+    const onlineFlag =
+      progressWithPresence.is_online !== undefined
+        ? progressWithPresence.is_online
+        : matchedLab?.is_online;
 
     rows.push({
       id: p.user_id,
@@ -201,6 +225,7 @@ export async function GET() {
       labPercent: matchedLab?.overall_percent ?? 0,
       labChallengesDone: matchedLab?.completed_challenges ?? 0,
       isProUnlocked: isPaid,
+      isOnline: computeIsOnline(onlineFlag, lastActiveAt),
       readyToStart: false,
       lastActiveAt,
     });
@@ -212,6 +237,7 @@ export async function GET() {
     seenEmails.add(email);
 
     const matchedLab = labByEmail.get(email);
+    const buyerLastActive = matchedLab?.last_active_at || orderInfo.created_at;
     rows.push({
       id: `buyer:${email}`,
       userId: null,
@@ -226,8 +252,11 @@ export async function GET() {
       labPercent: matchedLab?.overall_percent ?? 0,
       labChallengesDone: matchedLab?.completed_challenges ?? 0,
       isProUnlocked: true,
+      isOnline: matchedLab
+        ? computeIsOnline(matchedLab.is_online, buyerLastActive)
+        : false,
       readyToStart: true,
-      lastActiveAt: matchedLab?.last_active_at || orderInfo.created_at,
+      lastActiveAt: buyerLastActive,
     });
   }
 
@@ -249,6 +278,7 @@ export async function GET() {
       labPercent: lab.overall_percent || 0,
       labChallengesDone: lab.completed_challenges || 0,
       isProUnlocked: false,
+      isOnline: computeIsOnline(lab.is_online, lab.last_active_at),
       readyToStart: false,
       lastActiveAt: lab.last_active_at,
     });
@@ -269,6 +299,7 @@ export async function GET() {
       labPercent: gl.overall_percent || 0,
       labChallengesDone: gl.completed_challenges || 0,
       isProUnlocked: false,
+      isOnline: computeIsOnline(gl.is_online, gl.last_active_at),
       readyToStart: false,
       lastActiveAt: gl.last_active_at,
     });
@@ -283,12 +314,14 @@ export async function GET() {
   const freeLabUsers = rows.filter((r) => r.segment === "free_lab").length;
   const freeTrackUsers = rows.filter((r) => r.segment === "free_track").length;
   const paidTrackUsers = rows.filter((r) => r.segment === "paid_track").length;
+  const onlineNow = rows.filter((r) => r.isOnline).length;
 
   const kpis = {
     totalPlatformUsers: freeLabUsers + freeTrackUsers + paidTrackUsers,
     freeLabUsers,
     freeTrackUsers,
     paidTrackUsers,
+    onlineNow,
   };
 
   return NextResponse.json({ kpis, users: rows });

@@ -29,6 +29,7 @@ export function LabAutoSync() {
     };
 
     syncWithLabProfile();
+    const heartbeat = setInterval(syncWithLabProfile, 120_000);
 
     // Intercept localStorage.setItem for any bugtorelease_* progress key
     const origSetItem = window.localStorage.setItem.bind(window.localStorage);
@@ -43,6 +44,7 @@ export function LabAutoSync() {
     };
 
     return () => {
+      clearInterval(heartbeat);
       window.localStorage.setItem = origSetItem;
       if (timerRef.current) clearTimeout(timerRef.current);
     };

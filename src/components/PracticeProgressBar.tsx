@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import {
   getLabProfile,
+  getOrCreateLabSessionId,
   getPracticeProgress,
   PRACTICE_TOTALS,
   setLabProfile,
@@ -75,6 +76,12 @@ export function PracticeProgressBar() {
   }
 
   function handleSignOutLab() {
+    const sid = getOrCreateLabSessionId();
+    void fetch("/api/presence", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ target: "lab", sessionId: sid, isOnline: false }),
+    }).catch(() => {});
     setLabProfile(null);
     setLabProfileState(null);
     setNameInput("");

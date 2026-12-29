@@ -180,6 +180,22 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
     };
   }, [fetchProgress]);
 
+  // Presence heartbeat for 30-Day Track
+  useEffect(() => {
+    const uid = session?.user?.id;
+    if (!uid) return;
+    const ping = () => {
+      void fetch("/api/presence", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target: "track", userId: uid, isOnline: true }),
+      }).catch(() => {});
+    };
+    ping();
+    const timer = setInterval(ping, 120_000);
+    return () => clearInterval(timer);
+  }, [session?.user?.id]);
+
   function handleSelectDay(dayNum: number) {
     setSelectedDayNum(dayNum);
     setMcqSelected(null);
@@ -190,6 +206,17 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
   }
 
   async function handleSignOut() {
+    if (session?.user?.id) {
+      await fetch("/api/presence", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          target: "track",
+          userId: session.user.id,
+          isOnline: false,
+        }),
+      }).catch(() => {});
+    }
     const supabase = getSupabaseBrowserClient();
     if (!supabase) return;
     await supabase.auth.signOut();

@@ -14,9 +14,17 @@ CREATE TABLE IF NOT EXISTS public.lab_progress (
   sql_done integer NOT NULL DEFAULT 0,
   python_done integer NOT NULL DEFAULT 0,
   github_verified boolean NOT NULL DEFAULT false,
+  is_online boolean NOT NULL DEFAULT true,
   last_active_at timestamptz NOT NULL DEFAULT now(),
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE public.lab_progress
+  ADD COLUMN IF NOT EXISTS is_online boolean NOT NULL DEFAULT true;
+
+ALTER TABLE public.user_learning_progress
+  ADD COLUMN IF NOT EXISTS is_online boolean NOT NULL DEFAULT true,
+  ADD COLUMN IF NOT EXISTS last_active_at timestamptz NOT NULL DEFAULT now();
 
 CREATE INDEX IF NOT EXISTS idx_lab_progress_last_active
   ON public.lab_progress (last_active_at DESC);

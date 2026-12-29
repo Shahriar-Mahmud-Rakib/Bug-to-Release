@@ -45,10 +45,12 @@ export function AdminUsersLabManager({
     freeLabUsers: 0,
     freeTrackUsers: 0,
     paidTrackUsers: 0,
+    onlineNow: 0,
   });
   const [loading, setLoading] = useState(true);
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [filterTab, setFilterTab] = useState<FilterTab>("all");
+  const [activeOnly, setActiveOnly] = useState(false);
   const [search, setSearch] = useState("");
   const [realtimeStatus, setRealtimeStatus] = useState<
     "connecting" | "live" | "polling"
@@ -150,6 +152,9 @@ export function AdminUsersLabManager({
       if (filterTab !== "all" && u.segment !== filterTab) {
         return false;
       }
+      if (activeOnly && !u.isOnline) {
+        return false;
+      }
       if (!q) return true;
       return (
         u.name.toLowerCase().includes(q) ||
@@ -157,7 +162,7 @@ export function AdminUsersLabManager({
         (u.sessionId || "").toLowerCase().includes(q)
       );
     });
-  }, [users, filterTab, search]);
+  }, [users, filterTab, activeOnly, search]);
 
   function exportUsersCsv() {
     const headers = [
@@ -205,17 +210,23 @@ export function AdminUsersLabManager({
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#15803D]">
-            <span
-              className={`h-2 w-2 rounded-full ${
-                realtimeStatus === "live"
-                  ? "animate-pulse bg-[#10B981]"
-                  : "bg-[#F59E0B]"
-              }`}
-            />
-            {realtimeStatus === "live"
-              ? "Live Supabase Realtime Connected"
-              : "Live Sync Active"}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#15803D]">
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  realtimeStatus === "live"
+                    ? "animate-pulse bg-[#10B981]"
+                    : "bg-[#F59E0B]"
+                }`}
+              />
+              {realtimeStatus === "live"
+                ? "Live Supabase Realtime Connected"
+                : "Live Sync Active"}
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#15803D]">
+              <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+              Online Now: {kpis.onlineNow}
+            </span>
           </div>
           <h1 className="mt-1 text-2xl font-extrabold text-[#0F172A]">
             Users &amp; Practice Lab Analytics
@@ -356,6 +367,22 @@ export function AdminUsersLabManager({
               {t.label}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setActiveOnly((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+              activeOnly
+                ? "border-[#10B981] bg-[#DCFCE7] text-[#15803D]"
+                : "border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F8FAFC]"
+            }`}
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${
+                activeOnly ? "bg-[#10B981]" : "bg-slate-400"
+              }`}
+            />
+            Active Only
+          </button>
         </div>
 
         <div className="relative w-full lg:w-72">
@@ -377,6 +404,7 @@ export function AdminUsersLabManager({
             <thead className="bg-[#F8FAFC] font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
               <tr>
                 <th className="px-4 py-3">User / Session</th>
+                <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Segment</th>
                 <th className="px-4 py-3">Practice Lab</th>
                 <th className="px-4 py-3">30-Day XP &amp; Streak</th>
@@ -387,13 +415,13 @@ export function AdminUsersLabManager({
             <tbody className="divide-y divide-[#E2E8F0]">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-[#64748B]">
+                  <td colSpan={7} className="py-12 text-center text-[#64748B]">
                     <Loader2 className="mx-auto h-5 w-5 animate-spin text-[#0284C7]" />
                   </td>
                 </tr>
               ) : filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-[#64748B]">
+                  <td colSpan={7} className="py-12 text-center text-[#64748B]">
                     No users or lab sessions match your filter yet.
                   </td>
                 </tr>
@@ -405,6 +433,19 @@ export function AdminUsersLabManager({
                       <p className="font-mono text-[11px] text-[#64748B]">
                         {row.email || row.sessionId || "Guest Session"}
                       </p>
+                    </td>
+                    <td className="px-4 py-3.5">
+                      {row.isOnline ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#15803D]">
+                          <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+                          Active
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#64748B]">
+                          <span className="h-2 w-2 rounded-full bg-slate-400" />
+                          Inactive
+                        </span>
+                      )}
                     </td>
                     <td className="px-4 py-3.5">
                       {row.segment === "paid_track" ? (

@@ -19,6 +19,7 @@ export interface LabProgressRecord {
   sql_done: number;
   python_done: number;
   github_verified: boolean;
+  is_online?: boolean;
   last_active_at: string;
 }
 
@@ -114,6 +115,7 @@ export async function POST(request: Request) {
     sql_done: sqlDone,
     python_done: pythonDone,
     github_verified: Boolean(s.githubVerified),
+    is_online: true,
     last_active_at: new Date().toISOString(),
   };
 

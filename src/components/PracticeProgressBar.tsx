@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Award, ArrowRight, GitBranch } from "lucide-react";
+import { Award, ArrowRight, GitBranch, UserCheck } from "lucide-react";
+import { AuthModal } from "@/components/AuthModal";
 import {
   getPracticeProgress,
   PRACTICE_TOTALS,
   type PracticeProgressSummary,
 } from "@/lib/practice-progress";
+import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
 
 export function PracticeProgressBar() {
   const [progress, setProgress] = useState<PracticeProgressSummary>({
@@ -20,11 +22,26 @@ export function PracticeProgressBar() {
     overallPercent: 0,
   });
 
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
+
   useEffect(() => {
     setProgress(getPracticeProgress());
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => {
+      setSignedInEmail(data.session?.user?.email ?? null);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        setSignedInEmail(session?.user?.email ?? null);
+      }
+    );
+    return () => listener.subscription.unsubscribe();
   }, []);
 
   return (
+    <>
     <div className="rounded-3xl border border-[#06B6D4]/40 bg-white/10 p-5 sm:p-6 text-white backdrop-blur-xs">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -35,11 +52,26 @@ export function PracticeProgressBar() {
             {progress.overallPercent}% Complete
             {progress.overallPercent >= 80
               ? " — Certificate Unlocked!"
-              : " (Reach 80% or verify Book 01 to earn certificate)"}
+              : " (Reach 80% to earn your skill-verified certificate)"}
           </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {signedInEmail ? (
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 py-2 font-mono text-[11px] font-semibold text-white">
+              <UserCheck className="h-3.5 w-3.5 text-[#34D399]" />
+              {signedInEmail}
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setAuthModalOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-bold text-white transition hover:bg-white/20"
+            >
+              <UserCheck className="h-3.5 w-3.5 text-[#22D3EE]" />
+              Save Progress
+            </button>
+          )}
           {progress.githubVerified && (
             <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#10B981]/50 bg-[#10B981]/20 px-3 py-2 font-mono text-[11px] font-bold text-[#34D399]">
               <GitBranch className="h-3.5 w-3.5" />
@@ -99,5 +131,11 @@ export function PracticeProgressBar() {
         </div>
       </div>
     </div>
+    <AuthModal
+      open={authModalOpen}
+      onClose={() => setAuthModalOpen(false)}
+      redirectPath="/practice"
+    />
+    </>
   );
 }

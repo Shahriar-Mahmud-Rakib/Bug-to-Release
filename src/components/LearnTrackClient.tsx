@@ -8,11 +8,9 @@ import {
   BookOpen,
   CheckCircle2,
   Flame,
-  KeyRound,
   Loader2,
   Lock,
   LogOut,
-  Mail,
   Send,
   Sparkles,
   Trophy,
@@ -23,6 +21,7 @@ import {
 import type { Session } from "@supabase/supabase-js";
 import type { LearningDay } from "@/lib/learn-seed";
 import type { UserLearningProgress } from "@/lib/learn-storage";
+import { LearnerAuthCard } from "@/components/LearnerAuthCard";
 import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
 
 interface LearnTrackClientProps {
@@ -93,15 +92,6 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
   const [days, setDays] = useState<LearningDay[]>(initialDays);
   const [progress, setProgress] = useState<UserLearningProgress | null>(null);
   const [selectedDayNum, setSelectedDayNum] = useState<number>(1);
-
-  // Auth form states
-  const [authMode, setAuthMode] = useState<"magic" | "password">("password");
-  const [authEmail, setAuthEmail] = useState("");
-  const [authPassword, setAuthPassword] = useState("");
-  const [isSignUp, setIsSignUp] = useState(false);
-  const [authMsg, setAuthMsg] = useState("");
-  const [authErr, setAuthErr] = useState("");
-  const [authSubmitting, setAuthSubmitting] = useState(false);
 
   // Daily interactive states
   const [mcqSelected, setMcqSelected] = useState<number | null>(null);
@@ -181,69 +171,6 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
     setEvalResult(null);
     setTaskError("");
     setJustCompletedDay(null);
-  }
-
-  async function handleAuthSubmit(e: FormEvent) {
-    e.preventDefault();
-    const supabase = getSupabaseBrowserClient();
-    if (!supabase) {
-      setAuthErr("Supabase Auth is not configured.");
-      return;
-    }
-    setAuthErr("");
-    setAuthMsg("");
-    setAuthSubmitting(true);
-
-    try {
-      if (authMode === "magic") {
-        const { error } = await supabase.auth.signInWithOtp({
-          email: authEmail.trim(),
-          options: {
-            emailRedirectTo: `${window.location.origin}/learn`,
-          },
-        });
-        if (error) setAuthErr(error.message);
-        else
-          setAuthMsg(
-            "Magic login link sent! Check your email inbox and click the link to continue."
-          );
-      } else if (isSignUp) {
-        const { data, error } = await supabase.auth.signUp({
-          email: authEmail.trim(),
-          password: authPassword,
-          options: {
-            emailRedirectTo: `${window.location.origin}/learn`,
-          },
-        });
-        if (error) setAuthErr(error.message);
-        else if (data.session) {
-          setSession(data.session);
-        } else {
-          setAuthMsg(
-            "Account created! Please check your email to confirm, or sign in."
-          );
-        }
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: authEmail.trim(),
-          password: authPassword,
-        });
-        if (error) setAuthErr(error.message);
-      }
-    } finally {
-      setAuthSubmitting(false);
-    }
-  }
-
-  async function handleGoogleLogin() {
-    const supabase = getSupabaseBrowserClient();
-    if (!supabase) return;
-    await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/learn`,
-      },
-    });
   }
 
   async function handleSignOut() {
@@ -415,138 +342,9 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
         </div>
       ) : !session ? (
         /* AUTHENTICATION + ROADMAP PREVIEW */
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="rounded-3xl border border-[#BAE6FD] bg-white p-6 shadow-md sm:p-8 lg:col-span-5 space-y-5">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E0F2FE] px-3 py-1 font-mono text-[11px] font-bold text-[#0369A1]">
-                <KeyRound className="h-3.5 w-3.5" />
-                Free Learner Account
-              </span>
-              <h2 className="mt-3 text-xl font-extrabold text-[#0F172A]">
-                Sign In to Start Day 1
-              </h2>
-              <p className="mt-1 text-xs text-[#475569]">
-                Your XP, streak, and unlocked days are saved to your personal
-                account across devices.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleGoogleLogin}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm font-bold text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:bg-[#F8FAFC]"
-            >
-              Continue with Google
-            </button>
-
-            <div className="relative flex items-center justify-center">
-              <span className="h-px w-full bg-[#E2E8F0]" />
-              <span className="bg-white px-3 font-mono text-[10px] font-semibold uppercase text-[#64748B]">
-                or email
-              </span>
-            </div>
-
-            <div className="flex rounded-xl bg-[#F1F5F9] p-1 text-xs font-bold">
-              <button
-                type="button"
-                onClick={() => setAuthMode("password")}
-                className={`flex-1 rounded-lg py-2 transition ${
-                  authMode === "password"
-                    ? "bg-white text-[#0F172A] shadow-2xs"
-                    : "text-[#475569]"
-                }`}
-              >
-                Email &amp; Password
-              </button>
-              <button
-                type="button"
-                onClick={() => setAuthMode("magic")}
-                className={`flex-1 rounded-lg py-2 transition ${
-                  authMode === "magic"
-                    ? "bg-white text-[#0F172A] shadow-2xs"
-                    : "text-[#475569]"
-                }`}
-              >
-                Magic Link
-              </button>
-            </div>
-
-            <form onSubmit={handleAuthSubmit} className="space-y-3.5">
-              <div>
-                <label className="mb-1 block text-xs font-bold text-[#0F172A]">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={authEmail}
-                  onChange={(e) => setAuthEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
-                />
-              </div>
-
-              {authMode === "password" && (
-                <div>
-                  <label className="mb-1 block text-xs font-bold text-[#0F172A]">
-                    Password
-                  </label>
-                  <input
-                    type="password"
-                    required
-                    minLength={6}
-                    value={authPassword}
-                    onChange={(e) => setAuthPassword(e.target.value)}
-                    placeholder="Minimum 6 characters"
-                    className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
-                  />
-                </div>
-              )}
-
-              {authErr && (
-                <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
-                  {authErr}
-                </p>
-              )}
-              {authMsg && (
-                <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700">
-                  {authMsg}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={authSubmitting}
-                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0369A1] px-4 py-3 text-sm font-bold text-white shadow-md transition hover:brightness-110 disabled:opacity-60"
-              >
-                {authSubmitting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <Mail className="h-4 w-4" />
-                )}
-                {authMode === "magic"
-                  ? "Send Magic Login Link"
-                  : isSignUp
-                  ? "Create Free Account"
-                  : "Sign In & Start Learning"}
-              </button>
-
-              {authMode === "password" && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsSignUp((v) => !v);
-                    setAuthErr("");
-                    setAuthMsg("");
-                  }}
-                  className="w-full text-center text-xs font-semibold text-[#0284C7] hover:underline"
-                >
-                  {isSignUp
-                    ? "Already have an account? Sign In"
-                    : "New learner? Create a free account"}
-                </button>
-              )}
-            </form>
+        <div className="grid items-start gap-8 lg:grid-cols-12">
+          <div className="flex justify-center lg:col-span-5">
+            <LearnerAuthCard redirectPath="/learn" />
           </div>
 
           {/* Curriculum Preview */}

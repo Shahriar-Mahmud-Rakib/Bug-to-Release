@@ -163,6 +163,15 @@ create table if not exists public.daily_task_submissions (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.certificates (
+  code text primary key,
+  full_name text not null,
+  email text not null,
+  tier text not null default 'Practice Lab',
+  practice_percent integer not null default 80,
+  issued_at timestamptz not null default now()
+);
+
 -- Safe column upgrades for existing tables
 alter table public.ebooks
   add column if not exists cover_image text,

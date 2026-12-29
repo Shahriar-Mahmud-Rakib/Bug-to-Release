@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -54,7 +55,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-white text-[#334155] selection:bg-[#E0F2FE] selection:text-[#0369A1]"
       >
-        <SiteShell>{children}</SiteShell>
+        <Suspense fallback={<div className="min-h-screen bg-white">{children}</div>}>
+          <SiteShell>{children}</SiteShell>
+        </Suspense>
       </body>
     </html>
   );

@@ -72,7 +72,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Links */}
-        <nav className="hidden items-center gap-1 rounded-full bg-white/10 p-1 backdrop-blur-sm md:flex">
+        <nav className="hidden items-center gap-0.5 rounded-full bg-white/10 p-1 backdrop-blur-sm lg:flex">
           {NAV_LINKS.map((link) => {
             const isActive =
               link.href === "/"
@@ -94,7 +94,7 @@ export function Navbar() {
                     setActiveHash("");
                   }
                 }}
-                className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition ${
                   isActive
                     ? "bg-white text-[#0369A1] font-semibold shadow-sm"
                     : "text-white/90 hover:bg-white/15 hover:text-white"
@@ -107,10 +107,10 @@ export function Navbar() {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden items-center md:flex">
+        <div className="hidden items-center lg:flex">
           <Link
             href="/ebooks"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#FEF08A] px-4 py-2 text-sm font-bold text-[#0F172A] shadow-sm transition hover:bg-[#FDE047]"
+            className="inline-flex whitespace-nowrap items-center gap-2 rounded-xl bg-[#FEF08A] px-3.5 py-2 text-sm font-bold text-[#0F172A] shadow-sm transition hover:bg-[#FDE047]"
           >
             <BookOpen className="h-4 w-4 text-[#0369A1]" />
             Get the QA Playbook
@@ -121,7 +121,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-xl border border-white/25 bg-white/15 p-2 text-white hover:bg-white/25 md:hidden"
+          className="inline-flex items-center justify-center rounded-xl border border-white/25 bg-white/15 p-2 text-white hover:bg-white/25 lg:hidden"
           aria-label="Toggle navigation menu"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -130,7 +130,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {open && (
-        <div className="border-t border-white/20 bg-[#0369A1] px-4 py-4 md:hidden">
+        <div className="border-t border-white/20 bg-[#0369A1] px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-1.5">
             {NAV_LINKS.map((link) => {
               const isActive =

@@ -105,6 +105,19 @@ export default function AdminPage() {
     learningDaysCount: 30,
   });
   const [usersLabCount, setUsersLabCount] = useState<number>(0);
+  const [usersLabKpis, setUsersLabKpis] = useState<{
+    totalPlatformUsers: number;
+    freeLabUsers: number;
+    freeTrackUsers: number;
+    paidTrackUsers: number;
+    onlineNow: number;
+  }>({
+    totalPlatformUsers: 0,
+    freeLabUsers: 0,
+    freeTrackUsers: 0,
+    paidTrackUsers: 0,
+    onlineNow: 0,
+  });
   const [loadingData, setLoadingData] = useState(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [toast, setToast] = useState("");
@@ -173,9 +186,16 @@ export default function AdminPage() {
       }
       if (usersLabRes.ok) {
         const d = (await usersLabRes.json()) as {
-          kpis?: { totalPlatformUsers: number };
+          kpis?: {
+            totalPlatformUsers: number;
+            freeLabUsers: number;
+            freeTrackUsers: number;
+            paidTrackUsers: number;
+            onlineNow: number;
+          };
         };
         if (d.kpis) {
+          setUsersLabKpis(d.kpis);
           setUsersLabCount(d.kpis.totalPlatformUsers);
         }
       }
@@ -891,8 +911,8 @@ Bug to Release`;
                 </div>
               </div>
 
-              {/* Unified 8-Card KPI Grid */}
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {/* Unified 10-Card KPI Grid */}
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 {/* Row 1 */}
                 <button
                   type="button"
@@ -979,7 +999,6 @@ Bug to Release`;
                   </p>
                 </button>
 
-                {/* Row 2 */}
                 <button
                   type="button"
                   onClick={() => setActiveSection("users-lab")}
@@ -992,16 +1011,17 @@ Bug to Release`;
                     Users &amp; Lab
                   </p>
                   <p className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
-                    {usersLabCount || overviewStats.learners.total}
+                    {usersLabKpis.totalPlatformUsers || usersLabCount}
                   </p>
                   <p className="mt-1 text-[11px] text-[#64748B]">
-                    {overviewStats.learners.free} Free • {overviewStats.learners.pro} PRO
+                    {usersLabKpis.freeLabUsers} Lab • {usersLabKpis.freeTrackUsers} Free • {usersLabKpis.paidTrackUsers} Paid
                   </p>
                 </button>
 
+                {/* Row 2 */}
                 <button
                   type="button"
-                  onClick={() => setActiveSection("learning")}
+                  onClick={() => setActiveSection("users-lab")}
                   className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
                 >
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DCFCE7]">
@@ -1020,6 +1040,25 @@ Bug to Release`;
 
                 <button
                   type="button"
+                  onClick={() => setActiveSection("free-pdfs")}
+                  className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DCFCE7]">
+                    <Sparkles className="h-5 w-5 text-[#15803D]" />
+                  </div>
+                  <p className="mt-4 text-xs font-medium text-[#64748B]">
+                    Free Vault PDFs
+                  </p>
+                  <p className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
+                    {freeResources.length}
+                  </p>
+                  <p className="mt-1 text-[11px] text-[#64748B]">
+                    Active checklists &amp; guides
+                  </p>
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => setActiveSection("audience")}
                   className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
                 >
@@ -1027,13 +1066,13 @@ Bug to Release`;
                     <Users className="h-5 w-5 text-[#0369A1]" />
                   </div>
                   <p className="mt-4 text-xs font-medium text-[#64748B]">
-                    Free Vault &amp; Leads
+                    Subscribers &amp; Leads
                   </p>
                   <p className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
                     {audienceTotal}
                   </p>
                   <p className="mt-1 text-[11px] text-[#64748B]">
-                    {freeResources.length} Free PDFs • {subscribers.length} subs • {leads.length} leads
+                    {subscribers.length} subs • {leads.length} leads
                   </p>
                 </button>
 
@@ -1042,17 +1081,36 @@ Bug to Release`;
                   onClick={() => setActiveSection("learning")}
                   className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
                 >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF9C3]">
+                    <BookOpen className="h-5 w-5 text-[#854D0E]" />
+                  </div>
+                  <p className="mt-4 text-xs font-medium text-[#64748B]">
+                    30-Day Track
+                  </p>
+                  <p className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
+                    {overviewStats.learningDaysCount}
+                  </p>
+                  <p className="mt-1 text-[11px] text-[#64748B]">
+                    Curriculum days (1–5 Free, 6–30 PRO)
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSection("blog")}
+                  className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#38BDF8]"
+                >
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E0F2FE]">
                     <FileText className="h-5 w-5 text-[#0284C7]" />
                   </div>
                   <p className="mt-4 text-xs font-medium text-[#64748B]">
-                    30-Day Track &amp; Blog Posts
+                    Blog Posts
                   </p>
                   <p className="mt-1 font-mono text-2xl font-extrabold text-[#0F172A]">
-                    {overviewStats.learningDaysCount} / {blogPosts.length}
+                    {blogPosts.length}
                   </p>
                   <p className="mt-1 text-[11px] text-[#64748B]">
-                    {overviewStats.learningDaysCount} Track Days • {blogPosts.length} Blog Posts
+                    Published SQA articles
                   </p>
                 </button>
               </div>

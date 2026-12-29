@@ -90,13 +90,13 @@ export function PracticeProgressBar() {
 
   return (
     <>
-      <div className="rounded-3xl border border-[#06B6D4]/40 bg-white/10 p-5 sm:p-6 text-white backdrop-blur-xs">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-2xl border border-[#06B6D4]/40 bg-white/10 p-4 sm:p-5 text-white backdrop-blur-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#22D3EE]">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#22D3EE]">
               Your Overall Lab Progress
             </span>
-            <h2 className="mt-0.5 text-lg font-extrabold text-white">
+            <h2 className="mt-0.5 text-base font-extrabold text-white sm:text-lg">
               {progress.overallPercent}% Complete
               {progress.overallPercent >= 80
                 ? " — Certificate Unlocked!"
@@ -146,40 +146,40 @@ export function PracticeProgressBar() {
           </div>
         </div>
 
-        <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-white/15">
+        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/15">
           <div
             className="h-full rounded-full bg-gradient-to-r from-[#06B6D4] via-[#22D3EE] to-[#10B981] transition-all duration-500"
             style={{ width: `${Math.min(100, Math.max(3, progress.overallPercent))}%` }}
           />
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-5">
-          <div className="rounded-xl bg-white/10 px-3 py-2">
-            <p className="text-[11px] text-slate-300">ShopKori Bugs</p>
+        <div className="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-5">
+          <div className="rounded-xl bg-white/10 px-2.5 py-1.5">
+            <p className="text-[10px] text-slate-300">ShopKori Bugs</p>
             <p className="font-mono font-bold text-white">
               {progress.shopkoriDone}/{PRACTICE_TOTALS.shopkori}
             </p>
           </div>
-          <div className="rounded-xl bg-white/10 px-3 py-2">
-            <p className="text-[11px] text-slate-300">EP/BVA &amp; HTTP</p>
+          <div className="rounded-xl bg-white/10 px-2.5 py-1.5">
+            <p className="text-[10px] text-slate-300">EP/BVA &amp; HTTP</p>
             <p className="font-mono font-bold text-white">
               {progress.drillsDone}/{PRACTICE_TOTALS.drills}
             </p>
           </div>
-          <div className="rounded-xl bg-white/10 px-3 py-2">
-            <p className="text-[11px] text-slate-300">API Playground</p>
+          <div className="rounded-xl bg-white/10 px-2.5 py-1.5">
+            <p className="text-[10px] text-slate-300">API Playground</p>
             <p className="font-mono font-bold text-white">
               {progress.apiDone}/{PRACTICE_TOTALS.api}
             </p>
           </div>
-          <div className="rounded-xl bg-white/10 px-3 py-2">
-            <p className="text-[11px] text-slate-300">SQLite Lab</p>
+          <div className="rounded-xl bg-white/10 px-2.5 py-1.5">
+            <p className="text-[10px] text-slate-300">SQLite Lab</p>
             <p className="font-mono font-bold text-white">
               {progress.sqlDone}/{PRACTICE_TOTALS.sql}
             </p>
           </div>
-          <div className="col-span-2 rounded-xl bg-white/10 px-3 py-2 sm:col-span-1">
-            <p className="text-[11px] text-slate-300">Python SQA</p>
+          <div className="col-span-2 rounded-xl bg-white/10 px-2.5 py-1.5 sm:col-span-1">
+            <p className="text-[10px] text-slate-300">Python SQA</p>
             <p className="font-mono font-bold text-white">
               {progress.pythonDone}/{PRACTICE_TOTALS.python}
             </p>

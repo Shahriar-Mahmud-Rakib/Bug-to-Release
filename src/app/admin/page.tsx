@@ -677,80 +677,78 @@ Bug to Release`;
   const activeNav = navItems.find((n) => n.id === activeSection) || navItems[0];
 
   const SidebarContent = () => (
-    <div className="flex h-full flex-col justify-between">
-      <div>
-        {/* Brand Header */}
-        <div className="flex items-center gap-3 border-b border-[#E2E8F0] px-5 py-4">
-          <div className="h-9 w-9 overflow-hidden rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] p-0.5">
-            <Image
-              src="/logo.png"
-              alt="Bug to Release"
-              width={36}
-              height={36}
-              className="h-full w-full object-contain rounded-lg"
-            />
-          </div>
-          <div className="min-w-0">
-            <p className="truncate font-mono text-sm font-bold text-[#0F172A]">
-              Bug to Release
-            </p>
-            <p className="text-[11px] font-medium text-[#64748B]">
-              Admin Console
-            </p>
-          </div>
+    <div className="flex h-full flex-col overflow-hidden">
+      {/* Brand Header */}
+      <div className="flex shrink-0 items-center gap-3 border-b border-[#E2E8F0] px-5 py-4">
+        <div className="h-9 w-9 overflow-hidden rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] p-0.5">
+          <Image
+            src="/logo.png"
+            alt="Bug to Release"
+            width={36}
+            height={36}
+            className="h-full w-full object-contain rounded-lg"
+          />
         </div>
-
-        {/* Workspace Menu */}
-        <div className="px-3 py-5">
-          <p className="px-3 font-mono text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
-            Workspace
+        <div className="min-w-0">
+          <p className="truncate font-mono text-sm font-bold text-[#0F172A]">
+            Bug to Release
           </p>
-          <nav className="mt-2.5 space-y-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveSection(item.id);
-                    setMobileNavOpen(false);
-                  }}
-                  className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-                    isActive
-                      ? "bg-[#E0F2FE] text-[#0369A1] font-semibold shadow-2xs"
-                      : "text-[#334155] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Icon
-                      className={`h-4 w-4 ${
-                        isActive ? "text-[#0284C7]" : "text-[#64748B]"
-                      }`}
-                    />
-                    <span>{item.label}</span>
-                  </span>
-                  {typeof item.count === "number" && (
-                    <span
-                      className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ${
-                        isActive
-                          ? "bg-[#0284C7] text-white"
-                          : "bg-[#F1F5F9] text-[#475569]"
-                      }`}
-                    >
-                      {item.count}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
+          <p className="text-[11px] font-medium text-[#64748B]">
+            Admin Console
+          </p>
         </div>
       </div>
 
-      {/* Sidebar Footer */}
-      <div className="border-t border-[#E2E8F0] p-4 space-y-2.5">
+      {/* Workspace Menu (independently scrollable if viewport is short) */}
+      <div className="flex-1 overflow-y-auto px-3 py-4">
+        <p className="px-3 font-mono text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+          Workspace
+        </p>
+        <nav className="mt-2.5 space-y-1">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveSection(item.id);
+                  setMobileNavOpen(false);
+                }}
+                className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition ${
+                  isActive
+                    ? "bg-[#E0F2FE] text-[#0369A1] font-semibold shadow-2xs"
+                    : "text-[#334155] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                }`}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Icon
+                    className={`h-4 w-4 ${
+                      isActive ? "text-[#0284C7]" : "text-[#64748B]"
+                    }`}
+                  />
+                  <span>{item.label}</span>
+                </span>
+                {typeof item.count === "number" && (
+                  <span
+                    className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ${
+                      isActive
+                        ? "bg-[#0284C7] text-white"
+                        : "bg-[#F1F5F9] text-[#475569]"
+                    }`}
+                  >
+                    {item.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* Sidebar Footer — always pinned at bottom */}
+      <div className="shrink-0 border-t border-[#E2E8F0] bg-white p-4 space-y-2">
         <div className="flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs">
           <Database className="h-3.5 w-3.5 shrink-0 text-[#0284C7]" />
           <span className="truncate font-mono text-[11px] text-[#334155]">
@@ -779,10 +777,10 @@ Bug to Release`;
   );
 
   return (
-    <div className="flex min-h-screen overflow-x-hidden bg-[#F8FAFC]">
+    <div className="flex min-h-screen overflow-x-clip bg-[#F8FAFC]">
       {/* Desktop Left Sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-[#E2E8F0] bg-white lg:block">
-        <div className="sticky top-0 h-screen overflow-y-auto">
+        <div className="sticky top-0 h-screen">
           <SidebarContent />
         </div>
       </aside>

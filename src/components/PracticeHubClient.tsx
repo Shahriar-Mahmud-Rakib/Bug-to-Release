@@ -154,14 +154,14 @@ export function PracticeHubClient({
             <div
               role="tablist"
               aria-label="Practice Lab Mode Switcher"
-              className="inline-flex w-full max-w-xl flex-col gap-1 rounded-2xl border border-white/15 bg-white/10 p-1 backdrop-blur-md sm:w-auto sm:flex-row"
+              className="inline-flex w-full max-w-xl flex-row gap-1 rounded-2xl border border-white/15 bg-white/10 p-1 backdrop-blur-md sm:w-auto"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === "lab"}
                 onClick={() => handleSelectTab("lab")}
-                className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition-all whitespace-nowrap sm:text-sm ${
+                className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-[11px] font-extrabold transition-all whitespace-nowrap sm:flex-none sm:gap-2 sm:px-4 sm:text-sm ${
                   activeTab === "lab"
                     ? "bg-white text-[#0F172A] shadow-lg ring-2 ring-[#22D3EE]/50"
                     : "text-slate-200 hover:bg-white/10 hover:text-white"
@@ -175,14 +175,14 @@ export function PracticeHubClient({
                 role="tab"
                 aria-selected={activeTab === "track"}
                 onClick={() => handleSelectTab("track")}
-                className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition-all whitespace-nowrap sm:text-sm ${
+                className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-[11px] font-extrabold transition-all whitespace-nowrap sm:flex-none sm:gap-2 sm:px-4 sm:text-sm ${
                   activeTab === "track"
                     ? "bg-gradient-to-r from-[#22D3EE] to-[#38BDF8] text-[#0F172A] shadow-lg ring-2 ring-white/40"
                     : "text-slate-200 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <span>🎯</span>
-                <span>30-Day SQA Mastery Track</span>
+                <span>30-Day Mastery Track</span>
               </button>
             </div>
           </div>

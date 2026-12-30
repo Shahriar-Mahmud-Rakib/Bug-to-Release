@@ -53,7 +53,7 @@ const LAB_TOOL_LINKS: Record<number, { href: string; label: string }> = {
 function LessonRenderer({ content }: { content: string }) {
   const lines = content.split("\n");
   return (
-    <div className="space-y-2.5 text-sm leading-relaxed text-[#334155]">
+    <div className="space-y-2.5 break-words text-sm leading-relaxed text-[#334155]">
       {lines.map((line, i) => {
         const trimmed = line.trim();
         if (!trimmed) return <div key={i} className="h-1" />;
@@ -325,16 +325,16 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
     !(progress?.is_pro_unlocked ?? false);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 overflow-x-clip sm:space-y-8">
       {/* Top Track Banner */}
-      <div className="rounded-3xl border border-[#E2E8F0] bg-gradient-to-br from-[#0F172A] via-[#0F172A] to-[#1E1B4B] p-6 text-white shadow-xl sm:p-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/15 px-3 py-1 font-mono text-xs font-bold text-[#38BDF8]">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-gradient-to-br from-[#0F172A] via-[#0F172A] to-[#1E1B4B] p-4 text-white shadow-xl sm:rounded-3xl sm:p-6 lg:p-8">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+          <div className="min-w-0 space-y-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/15 px-3 py-1 font-mono text-[11px] font-bold text-[#38BDF8] sm:text-xs">
               <Sparkles className="h-3.5 w-3.5" />
               30-Day SQA Mastery Track
             </span>
-            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h1 className="text-xl font-extrabold tracking-tight sm:text-2xl lg:text-3xl">
               Learn SQA Step-by-Step with AI Feedback
             </h1>
             <p className="max-w-2xl text-xs leading-relaxed text-slate-300 sm:text-sm">
@@ -344,8 +344,8 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
           </div>
 
           {session && progress ? (
-            <div className="flex flex-wrap items-center gap-2.5 lg:flex-nowrap lg:shrink-0">
-              <div className="flex shrink-0 items-center gap-2 rounded-2xl border border-amber-400/30 bg-amber-500/15 px-3.5 py-2">
+            <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap lg:shrink-0">
+              <div className="flex shrink-0 items-center gap-2 rounded-2xl border border-amber-400/30 bg-amber-500/15 px-3 py-2">
                 <Flame className="h-4 w-4 text-amber-400" />
                 <div>
                   <p className="font-mono text-sm font-extrabold leading-none text-white">
@@ -356,7 +356,7 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
                   </p>
                 </div>
               </div>
-              <div className="flex shrink-0 items-center gap-2 rounded-2xl border border-cyan-400/30 bg-cyan-500/15 px-3.5 py-2">
+              <div className="flex shrink-0 items-center gap-2 rounded-2xl border border-cyan-400/30 bg-cyan-500/15 px-3 py-2">
                 <Zap className="h-4 w-4 text-cyan-300" />
                 <div>
                   <p className="font-mono text-sm font-extrabold leading-none text-white">
@@ -367,9 +367,9 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
                   </p>
                 </div>
               </div>
-              <div className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 font-mono text-[11px] font-semibold text-white">
+              <div className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-white">
                 <UserCheck className="h-3.5 w-3.5 shrink-0 text-[#34D399]" />
-                <span className="max-w-[160px] truncate">
+                <span className="max-w-[130px] truncate sm:max-w-[160px]">
                   {session.user.email}
                 </span>
                 <button
@@ -388,12 +388,12 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
       </div>
 
       {!progress?.is_pro_unlocked && (
-        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#FACC15] bg-gradient-to-r from-[#FEFCE8] via-white to-[#F0F9FF] p-4 shadow-xs sm:flex-row sm:items-center sm:px-6">
-          <div className="flex items-start gap-3">
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#FACC15] bg-gradient-to-r from-[#FEFCE8] via-white to-[#F0F9FF] p-4 shadow-xs sm:flex-row sm:items-center sm:px-6">
+          <div className="flex min-w-0 items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FEF08A] text-[#854D0E]">
               <Unlock className="h-5 w-5" />
             </span>
-            <div>
+            <div className="min-w-0">
               <p className="text-sm font-extrabold text-[#0F172A]">
                 Don&apos;t wait 5 days — Unlock All 30 Days PRO anytime!
               </p>
@@ -403,13 +403,13 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:shrink-0 sm:flex-row sm:items-center">
             <Link
               href="/ebooks"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#0284C7]"
+              className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-4 py-2 text-center text-xs font-extrabold text-white shadow-xs transition hover:bg-[#0284C7] sm:w-auto"
             >
-              <BookOpen className="h-3.5 w-3.5" />
-              Unlock All 30 Days PRO + Get Book 01
+              <BookOpen className="h-3.5 w-3.5 shrink-0" />
+              <span>Unlock All 30 Days PRO + Get Book 01</span>
             </Link>
             <button
               type="button"
@@ -423,7 +423,7 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
                     ?.scrollIntoView({ behavior: "smooth" });
                 }
               }}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A] transition hover:border-[#0284C7] hover:text-[#0284C7]"
+              className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-center text-xs font-bold text-[#0F172A] transition hover:border-[#0284C7] hover:text-[#0284C7] sm:w-auto"
             >
               Already Bought? Unlock with Order ID
             </button>
@@ -439,18 +439,18 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
         /* AUTHENTICATION + ROADMAP PREVIEW */
         <div
           id="learner-auth-section"
-          className="grid items-start gap-8 lg:grid-cols-12"
+          className="grid items-start gap-6 lg:grid-cols-12 lg:gap-8"
         >
-          <div className="flex justify-center lg:col-span-5">
+          <div className="flex min-w-0 justify-center lg:col-span-5">
             <LearnerAuthCard redirectPath="/practice?tab=track" />
           </div>
 
           {/* Curriculum Preview */}
-          <div className="rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8 lg:col-span-7 space-y-4">
-            <h2 className="text-lg font-extrabold text-[#0F172A]">
+          <div className="min-w-0 space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:rounded-3xl sm:p-6 lg:col-span-7 lg:p-8">
+            <h2 className="text-base font-extrabold text-[#0F172A] sm:text-lg">
               Curriculum Roadmap (Days 1–{days.length})
             </h2>
-            <div className="space-y-2.5">
+            <div className="max-h-[420px] space-y-2.5 overflow-y-auto pr-1 lg:max-h-none lg:overflow-visible lg:pr-0">
               {days.map((d) => (
                 <div
                   key={d.day_number}
@@ -487,8 +487,8 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
         /* LOGGED-IN DUOLINGO-STYLE WORKSPACE */
         <div className="grid gap-6 lg:grid-cols-12">
           {/* LEFT: Sequential Day Roadmap */}
-          <aside className="lg:col-span-4 space-y-3">
-            <div className="rounded-3xl border border-[#E2E8F0] bg-white p-4 shadow-sm space-y-2.5">
+          <aside className="min-w-0 space-y-3 lg:col-span-4">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-3.5 shadow-sm space-y-2.5 sm:rounded-3xl sm:p-4">
               <div className="flex items-center justify-between px-1 pb-1">
                 <h2 className="font-mono text-xs font-extrabold uppercase tracking-wider text-[#0F172A]">
                   Your Roadmap
@@ -498,7 +498,7 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
                 </span>
               </div>
 
-              <div className="space-y-2">
+              <div className="max-h-[260px] space-y-2 overflow-y-auto pr-1 lg:max-h-none lg:overflow-visible lg:pr-0">
                 {days.map((d) => {
                   const completed = isDayCompleted(d.day_number);
                   const unlocked = isDayUnlockedByProgress(d.day_number);
@@ -574,7 +574,7 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
           </aside>
 
           {/* RIGHT: 3-Step Daily Learning Flow OR Pro Conversion Gate */}
-          <div className="lg:col-span-8">
+          <div className="min-w-0 lg:col-span-8">
             {needsProGate ? (
               <div className="rounded-3xl border-2 border-[#F59E0B] bg-gradient-to-br from-[#FEFCE8] via-white to-[#F0F9FF] p-6 shadow-xl sm:p-8 space-y-6">
                 <div className="flex items-start gap-3">

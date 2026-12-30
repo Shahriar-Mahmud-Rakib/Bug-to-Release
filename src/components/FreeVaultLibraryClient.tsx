@@ -92,7 +92,7 @@ export function FreeVaultLibraryClient({
                 onClick={() => setSelectedCategory(cat)}
                 className={`rounded-full px-4 py-2 text-xs font-bold transition ${
                   active
-                    ? "bg-[#0284C7] text-white shadow-sm"
+                    ? "bg-[#0369A1] text-white shadow-sm"
                     : "border border-[#E2E8F0] bg-white text-[#334155] hover:border-[#38BDF8] hover:text-[#0284C7]"
                 }`}
               >

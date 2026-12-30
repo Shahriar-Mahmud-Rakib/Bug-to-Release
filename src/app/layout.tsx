@@ -22,6 +22,16 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://bug-to-release.vercel.app"
+  ),
+  alternates: {
+    canonical: "./",
+  },
+  openGraph: {
+    type: "website",
+    images: ["/logo.png"],
+  },
   title: {
     default: `${SITE_CONFIG.brandName} — Practical SQA Playbooks, Guides & E-Books`,
     template: `%s | ${SITE_CONFIG.brandName}`,

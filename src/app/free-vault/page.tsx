@@ -4,7 +4,7 @@ import { FreeVaultLibraryClient } from "@/components/FreeVaultLibraryClient";
 import { getAllFreeResourcesAsync } from "@/lib/catalog";
 
 export const metadata: Metadata = {
-  title: "Free QA Vault | Bug to Release",
+  title: "Free QA Vault",
   description:
     "Download free SQA checklists, Bangla interview Q&A guides, and DevTools playbooks from Bug to Release.",
 };

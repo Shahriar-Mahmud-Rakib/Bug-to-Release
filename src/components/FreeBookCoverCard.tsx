@@ -158,7 +158,7 @@ export function FreeBookCoverCard({
               >
                 {category}
               </span>
-              <span className="shrink-0 rounded-full bg-[#10B981] px-2 py-0.5 font-mono text-[9px] font-extrabold tracking-wide text-white shadow-xs">
+              <span className="shrink-0 rounded-full bg-[#047857] px-2 py-0.5 font-mono text-[9px] font-extrabold tracking-wide text-white shadow-xs">
                 FREE PDF
               </span>
             </div>

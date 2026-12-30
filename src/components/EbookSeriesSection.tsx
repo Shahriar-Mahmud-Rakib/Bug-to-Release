@@ -165,9 +165,9 @@ export function EbookSeriesSection({
               {/* Card Body */}
               <div className="flex flex-1 flex-col p-5">
                 <div>
-                  <h3 className="text-lg font-extrabold leading-snug text-[#0F172A]">
+                  <h2 className="text-lg font-extrabold leading-snug text-[#0F172A]">
                     {book.title}
-                  </h3>
+                  </h2>
                   <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#334155] sm:text-sm">
                     {book.subtitle}
                   </p>
@@ -300,9 +300,9 @@ export function EbookSeriesSection({
                   {bundleBook.seriesLabel}
                 </span>
               </div>
-              <h3 className="text-2xl font-extrabold text-white sm:text-3xl">
+              <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
                 {bundleBook.title}
-              </h3>
+              </h2>
               <p className="text-sm leading-relaxed text-slate-300">
                 {bundleBook.description}
               </p>
@@ -330,9 +330,9 @@ export function EbookSeriesSection({
                 </span>
               </div>
 
-              <h4 className="mt-4 text-base font-extrabold text-[#0F172A]">
+              <h3 className="mt-4 text-base font-extrabold text-[#0F172A]">
                 Unlocks After Book 2 &amp; 3 Release
-              </h4>
+              </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-[#334155]">
                 Complete 3-book bundle pricing and instant checkout will open
                 once Books 2 &amp; 3 are published. Join the waitlist for

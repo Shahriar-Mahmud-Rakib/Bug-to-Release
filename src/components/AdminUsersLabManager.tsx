@@ -441,8 +441,8 @@ export function AdminUsersLabManager({
                           Active
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#64748B]">
-                          <span className="h-2 w-2 rounded-full bg-slate-400" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#475569]">
+                          <span className="h-2 w-2 rounded-full bg-slate-500" />
                           Inactive
                         </span>
                       )}
@@ -514,8 +514,12 @@ export function AdminUsersLabManager({
                             ? "Revoke Paid"
                             : "Grant Paid"}
                         </button>
+                      ) : row.isProUnlocked ? (
+                        <span className="inline-flex items-center rounded-full border border-[#FACC15] bg-[#FEFCE8] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#854D0E]">
+                          Paid Buyer
+                        </span>
                       ) : (
-                        <span className="font-mono text-[11px] text-[#94A3B8]">
+                        <span className="font-mono text-[11px] font-medium text-[#64748B]">
                           Guest
                         </span>
                       )}

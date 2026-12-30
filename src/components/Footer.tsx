@@ -93,9 +93,9 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-3 space-y-2">
-            <h3 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FEF08A]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FEF08A]">
               Explore
-            </h3>
+            </p>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs font-medium lg:grid-cols-1">
               <li>
                 <Link
@@ -194,7 +194,7 @@ export function Footer() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0284C7] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#0369A1] disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0369A1] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#075985] disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />

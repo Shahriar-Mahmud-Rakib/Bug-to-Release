@@ -367,7 +367,7 @@ export function ApiSandboxClient() {
               <button
                 type="button"
                 onClick={handleSend}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0284C7] px-5 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#0369A1]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0369A1] px-5 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#075985]"
               >
                 <Send className="h-3.5 w-3.5" />
                 Send

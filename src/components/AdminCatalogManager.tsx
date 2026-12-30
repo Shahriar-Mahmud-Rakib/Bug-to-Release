@@ -607,7 +607,7 @@ export function AdminEbooksManager({
                       {book.status.toUpperCase()}
                     </span>
                     <span className="font-mono text-xs font-bold text-[#15803D]">
-                      ৳{book.priceBdt} / ${book.priceUsd}
+                      ৳{book.priceBdt} / ${Number(book.priceUsd).toFixed(2)}
                     </span>
                     {book.downloadUrl && (
                       <span className="rounded bg-[#DCFCE7] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#15803D]">
@@ -1145,8 +1145,11 @@ export function AdminFreeResourcesManager({
                     <span className="rounded bg-[#E0F2FE] px-2 py-0.5 font-mono text-[10px] font-medium text-[#0369A1]">
                       {resItem.fileName}
                     </span>
-                    <span className="rounded bg-[#DCFCE7] px-2 py-0.5 font-mono text-[10px] font-bold text-[#15803D]">
-                      📥 {downloadCounts[resItem.id] ?? 0} Downloads
+                    <span className="whitespace-nowrap rounded bg-[#DCFCE7] px-2 py-0.5 font-mono text-[10px] font-bold text-[#15803D]">
+                      📥 {downloadCounts[resItem.id] ?? 0}{" "}
+                      {(downloadCounts[resItem.id] ?? 0) === 1
+                        ? "Download"
+                        : "Downloads"}
                     </span>
                   </div>
                   <h3 className="mt-1 font-bold text-[#0F172A]">

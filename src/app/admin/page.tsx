@@ -920,7 +920,7 @@ Bug to Release`;
                   <button
                     type="button"
                     onClick={exportCsv}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#0284C7] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#0369A1]"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#0369A1] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#075985]"
                   >
                     <Download className="h-3.5 w-3.5" />
                     Export Leads CSV
@@ -949,7 +949,8 @@ Bug to Release`;
                     ৳{verifiedRevenue}
                   </p>
                   <p className="mt-1 text-[11px] text-[#64748B]">
-                    {verifiedCount} verified e-book sales
+                    {verifiedCount} verified e-book{" "}
+                    {verifiedCount === 1 ? "sale" : "sales"}
                   </p>
                 </button>
 
@@ -1320,7 +1321,7 @@ Bug to Release`;
                             </span>
                           </div>
                           {order.coupon_code && (
-                            <span className="inline-block rounded bg-[#E0F2FE] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#0369A1]">
+                            <span className="inline-block whitespace-nowrap rounded bg-[#E0F2FE] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#0369A1]">
                               {order.coupon_code} (-৳{order.discount_amount ?? 0})
                             </span>
                           )}

@@ -165,6 +165,18 @@ export function FreeResourceLeadModal({
       setDownloadUrl(finalUrl);
       setStatus("success");
       triggerPdfDownload(finalUrl, resource.fileName);
+
+      // Track every Free Vault PDF download in real time
+      void fetch("/api/vault/track-download", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          resourceId: resource.id,
+          resourceTitle: resource.title,
+          userEmail: leadEmail.trim().toLowerCase() || "guest",
+          userName: leadName.trim() || "Guest",
+        }),
+      }).catch(() => {});
     } catch {
       setStatus("error");
       setError("Network error. Please try again.");

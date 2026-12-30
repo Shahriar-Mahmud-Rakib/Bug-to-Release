@@ -45,6 +45,7 @@ import type { EbookItem } from "@/lib/config";
 import type { FreeResourceItem } from "@/lib/catalog";
 import type { CouponItem } from "@/lib/coupons";
 import type { SaleEventConfig } from "@/lib/sale-events";
+import type { FreePdfDownloadEvent } from "@/app/api/vault/track-download/route";
 import { AdminBlogManager } from "@/components/AdminBlogManager";
 import {
   AdminEbooksManager,
@@ -95,6 +96,13 @@ export default function AdminPage() {
   const [leads, setLeads] = useState<ResourceLead[]>([]);
   const [coupons, setCoupons] = useState<CouponItem[]>([]);
   const [saleEvent, setSaleEvent] = useState<SaleEventConfig | null>(null);
+  const [vaultDownloads, setVaultDownloads] = useState<FreePdfDownloadEvent[]>([]);
+  const [downloadCountsByResource, setDownloadCountsByResource] = useState<
+    Record<string, number>
+  >({});
+  const [totalPdfDownloads, setTotalPdfDownloads] = useState<number>(0);
+  const [audienceTab, setAudienceTab] = useState<"all" | "downloads">("all");
+  const [pdfFilter, setPdfFilter] = useState<string>("all");
   const [overviewStats, setOverviewStats] = useState<{
     learners: { total: number; free: number; pro: number };
     certificatesCount: number;
@@ -125,7 +133,7 @@ export default function AdminPage() {
   const fetchAllData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [ordRes, ebRes, cpnRes, saleRes, freeRes, blogRes, subRes, leadRes, statsRes, usersLabRes] =
+      const [ordRes, ebRes, cpnRes, saleRes, freeRes, blogRes, subRes, leadRes, statsRes, usersLabRes, dlRes] =
         await Promise.all([
           fetch("/api/orders", { cache: "no-store" }),
           fetch("/api/ebooks", { cache: "no-store" }),
@@ -137,6 +145,7 @@ export default function AdminPage() {
           fetch("/api/leads", { cache: "no-store" }),
           fetch("/api/admin/overview-stats", { cache: "no-store" }),
           fetch("/api/admin/users-lab", { cache: "no-store" }),
+          fetch("/api/vault/track-download", { cache: "no-store" }),
         ]);
       if (ordRes.ok) {
         const d = (await ordRes.json()) as { orders: EbookOrder[] };
@@ -198,6 +207,16 @@ export default function AdminPage() {
           setUsersLabKpis(d.kpis);
           setUsersLabCount(d.kpis.totalPlatformUsers);
         }
+      }
+      if (dlRes.ok) {
+        const d = (await dlRes.json()) as {
+          downloads?: FreePdfDownloadEvent[];
+          countsByResourceId?: Record<string, number>;
+          totalDownloads?: number;
+        };
+        if (Array.isArray(d.downloads)) setVaultDownloads(d.downloads);
+        if (d.countsByResourceId) setDownloadCountsByResource(d.countsByResourceId);
+        if (typeof d.totalDownloads === "number") setTotalPdfDownloads(d.totalDownloads);
       }
     } finally {
       setLoadingData(false);
@@ -1051,7 +1070,7 @@ Bug to Release`;
                     {freeResources.length}
                   </p>
                   <p className="mt-1 text-[11px] text-[#64748B]">
-                    Active checklists &amp; guides
+                    📥 {totalPdfDownloads} total PDF downloads
                   </p>
                 </button>
 
@@ -1070,7 +1089,7 @@ Bug to Release`;
                     {audienceTotal}
                   </p>
                   <p className="mt-1 text-[11px] text-[#64748B]">
-                    {subscribers.length} subs • {leads.length} leads
+                    {subscribers.length} subs • {leads.length} leads • 📥 {totalPdfDownloads}
                   </p>
                 </button>
 
@@ -1541,6 +1560,8 @@ Bug to Release`;
           {activeSection === "free-pdfs" && (
             <AdminFreeResourcesManager
               resources={filteredResources}
+              downloadCounts={downloadCountsByResource}
+              totalDownloads={totalPdfDownloads}
               onRefresh={fetchAllData}
               onToast={(msg) => {
                 setToast(msg);
@@ -1585,20 +1606,189 @@ Bug to Release`;
                     Subscribers &amp; Leads ({audienceTotal})
                   </h1>
                   <p className="text-xs text-[#64748B]">
-                    All newsletter subscribers, Free QA Vault downloads, and
+                    Newsletter subscribers, Free QA Vault downloaders, and
                     waitlist emails.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={exportCsv}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#86EFAC] bg-[#DCFCE7] px-4 py-2 text-xs font-semibold text-[#15803D] transition hover:brightness-95"
-                >
-                  <Download className="h-4 w-4" />
-                  Export CSV
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex rounded-xl border border-[#E2E8F0] bg-white p-1 text-xs font-bold">
+                    <button
+                      type="button"
+                      onClick={() => setAudienceTab("all")}
+                      className={`rounded-lg px-3 py-1.5 transition ${
+                        audienceTab === "all"
+                          ? "bg-[#0F172A] text-white"
+                          : "text-[#475569] hover:text-[#0F172A]"
+                      }`}
+                    >
+                      Subscribers &amp; Leads
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAudienceTab("downloads")}
+                      className={`rounded-lg px-3 py-1.5 transition ${
+                        audienceTab === "downloads"
+                          ? "bg-[#0284C7] text-white"
+                          : "text-[#475569] hover:text-[#0F172A]"
+                      }`}
+                    >
+                      📥 Free PDF Downloads ({vaultDownloads.length})
+                    </button>
+                  </div>
+
+                  {audienceTab === "downloads" ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const filtered = vaultDownloads.filter((d) =>
+                          pdfFilter === "all" ? true : d.resource_id === pdfFilter
+                        );
+                        const headers = [
+                          "Downloader Name",
+                          "Downloader Email",
+                          "PDF Title",
+                          "Conversion Status",
+                          "Downloaded At",
+                        ];
+                        const rows = filtered.map((d) => [
+                          d.user_name,
+                          d.user_email,
+                          d.resource_title,
+                          d.boughtBook01 ? "Bought Book 01" : "Lead Only",
+                          d.downloaded_at,
+                        ]);
+                        const csv = [headers, ...rows]
+                          .map((r) =>
+                            r
+                              .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+                              .join(",")
+                          )
+                          .join("\n");
+                        const blob = new Blob([csv], {
+                          type: "text/csv;charset=utf-8;",
+                        });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement("a");
+                        a.href = url;
+                        a.download = `free-pdf-downloads-${new Date().toISOString().slice(0, 10)}.csv`;
+                        a.click();
+                        URL.revokeObjectURL(url);
+                      }}
+                      className="inline-flex items-center gap-2 rounded-xl border border-[#86EFAC] bg-[#DCFCE7] px-4 py-2 text-xs font-semibold text-[#15803D] transition hover:brightness-95"
+                    >
+                      <Download className="h-4 w-4" />
+                      Export Downloads CSV
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={exportCsv}
+                      className="inline-flex items-center gap-2 rounded-xl border border-[#86EFAC] bg-[#DCFCE7] px-4 py-2 text-xs font-semibold text-[#15803D] transition hover:brightness-95"
+                    >
+                      <Download className="h-4 w-4" />
+                      Export CSV
+                    </button>
+                  )}
+                </div>
               </div>
 
+              {audienceTab === "downloads" ? (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#0F172A]">
+                      <span>Filter by PDF:</span>
+                      <select
+                        value={pdfFilter}
+                        onChange={(e) => setPdfFilter(e.target.value)}
+                        className="rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
+                      >
+                        <option value="all">
+                          All PDFs ({vaultDownloads.length})
+                        </option>
+                        {freeResources.map((r) => (
+                          <option key={r.id} value={r.id}>
+                            {r.title} ({downloadCountsByResource[r.id] ?? 0})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <span className="font-mono text-xs font-semibold text-[#0284C7]">
+                      Total Recorded Downloads: {totalPdfDownloads}
+                    </span>
+                  </div>
+
+                  <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xs">
+                    <div className="overflow-x-auto">
+                      <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-xs">
+                        <thead className="bg-[#F8FAFC] font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
+                          <tr>
+                            <th className="px-4 py-3">Downloader</th>
+                            <th className="px-4 py-3">Downloaded PDF</th>
+                            <th className="px-4 py-3">Date &amp; Time</th>
+                            <th className="px-4 py-3 text-right">Conversion Status</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#E2E8F0]">
+                          {vaultDownloads
+                            .filter((d) =>
+                              pdfFilter === "all"
+                                ? true
+                                : d.resource_id === pdfFilter
+                            )
+                            .filter((d) => {
+                              const q = searchQuery.trim().toLowerCase();
+                              if (!q) return true;
+                              return (
+                                d.user_name.toLowerCase().includes(q) ||
+                                d.user_email.toLowerCase().includes(q) ||
+                                d.resource_title.toLowerCase().includes(q)
+                              );
+                            })
+                            .map((d) => (
+                              <tr key={d.id} className="hover:bg-[#F8FAFC]">
+                                <td className="px-4 py-3">
+                                  <p className="font-bold text-[#0F172A]">
+                                    {d.user_name}
+                                  </p>
+                                  <p className="font-mono text-[11px] text-[#64748B]">
+                                    {d.user_email}
+                                  </p>
+                                </td>
+                                <td className="px-4 py-3 font-medium text-[#0369A1]">
+                                  {d.resource_title}
+                                </td>
+                                <td className="px-4 py-3 font-mono text-[11px] text-[#64748B]">
+                                  {new Date(d.downloaded_at).toLocaleString()}
+                                </td>
+                                <td className="px-4 py-3 text-right">
+                                  {d.boughtBook01 ? (
+                                    <span className="inline-flex items-center gap-1 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#15803D]">
+                                      Bought Book 01
+                                    </span>
+                                  ) : (
+                                    <span className="inline-flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#475569]">
+                                      Lead Only
+                                    </span>
+                                  )}
+                                </td>
+                              </tr>
+                            ))}
+                          {vaultDownloads.length === 0 && (
+                            <tr>
+                              <td
+                                colSpan={4}
+                                className="py-10 text-center text-[#64748B]"
+                              >
+                                No Free PDF downloads recorded yet.
+                              </td>
+                            </tr>
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              ) : (
               <div className="grid gap-6 lg:grid-cols-2">
                 <div className="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-6 shadow-xs">
                   <div className="flex items-center gap-2">
@@ -1682,6 +1872,7 @@ Bug to Release`;
                   </div>
                 </div>
               </div>
+              )}
             </div>
           )}
         </main>

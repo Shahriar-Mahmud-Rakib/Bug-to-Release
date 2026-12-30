@@ -655,12 +655,16 @@ export function AdminEbooksManager({
 
 interface AdminFreeResourcesManagerProps {
   resources: FreeResourceItem[];
+  downloadCounts?: Record<string, number>;
+  totalDownloads?: number;
   onRefresh: () => Promise<void>;
   onToast: (msg: string) => void;
 }
 
 export function AdminFreeResourcesManager({
   resources,
+  downloadCounts = {},
+  totalDownloads = 0,
   onRefresh,
   onToast,
 }: AdminFreeResourcesManagerProps) {
@@ -1096,6 +1100,20 @@ export function AdminFreeResourcesManager({
         </div>
       )}
 
+      <div className="rounded-2xl border border-[#BAE6FD] bg-gradient-to-r from-[#F0F9FF] to-white p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0369A1]">
+            Total Free PDF Downloads
+          </p>
+          <p className="mt-0.5 font-mono text-2xl font-extrabold text-[#0F172A]">
+            📥 {totalDownloads}
+          </p>
+        </div>
+        <span className="rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-bold text-[#15803D]">
+          {resources.filter((r) => r.isActive).length} Active PDFs
+        </span>
+      </div>
+
       <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
         <div className="divide-y divide-[#E2E8F0]">
           {resources.map((resItem, idx) => (
@@ -1126,6 +1144,9 @@ export function AdminFreeResourcesManager({
                     )}
                     <span className="rounded bg-[#E0F2FE] px-2 py-0.5 font-mono text-[10px] font-medium text-[#0369A1]">
                       {resItem.fileName}
+                    </span>
+                    <span className="rounded bg-[#DCFCE7] px-2 py-0.5 font-mono text-[10px] font-bold text-[#15803D]">
+                      📥 {downloadCounts[resItem.id] ?? 0} Downloads
                     </span>
                   </div>
                   <h3 className="mt-1 font-bold text-[#0F172A]">

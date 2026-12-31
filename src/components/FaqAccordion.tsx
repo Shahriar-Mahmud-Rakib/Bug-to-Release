@@ -9,10 +9,6 @@ const HOME_FAQS = [
     a: "Send the amount shown in the checkout modal, enter your Transaction ID (TrxID), and submit. Once verified (usually within 15–60 minutes), your PDF download link and bonus templates are sent directly to your Email.",
   },
   {
-    q: "Can I pay from outside Bangladesh?",
-    a: "Yes! Click 'Card / PayPal' on Book 1 to purchase internationally via Gumroad with instant automated delivery.",
-  },
-  {
     q: "Is this useful for beginners as well as working QA engineers?",
     a: "Yes. Book 1 starts with systematic test design (BVA, Equivalence Partitioning, Decision Tables) and scales up to Chrome DevTools network forensics and Postman JavaScript assertions.",
   },

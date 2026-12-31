@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { cacheLife } from "next/cache";
-import { BookOpen, HelpCircle, ShieldCheck, Smartphone, Globe } from "lucide-react";
+import { BookOpen, HelpCircle, ShieldCheck, Smartphone } from "lucide-react";
 import { EbookSeriesSection } from "@/components/EbookSeriesSection";
 import { FlashSaleBanner } from "@/components/FlashSaleBanner";
 import { getPublicEbooksAsync } from "@/lib/catalog";
@@ -18,10 +18,6 @@ const FAQS = [
   {
     q: "How do I receive my e-book after paying with bKash or Rocket?",
     a: "After submitting your Transaction ID in the checkout modal, our team verifies it (usually within 15–60 minutes) and sends the PDF download link + bonus templates directly to your Email.",
-  },
-  {
-    q: "Can I pay from outside Bangladesh?",
-    a: "Yes! Click 'Card / PayPal' on any available book or the Complete Bundle to purchase internationally via Gumroad with instant automated delivery.",
   },
   {
     q: "What happens if I join the Complete Full-Stack SQA Bundle waitlist?",
@@ -61,10 +57,6 @@ export default function EbooksPage() {
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5">
             <Smartphone className="h-3.5 w-3.5 text-[#15803D]" />
             bKash &amp; Rocket (BDT)
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5">
-            <Globe className="h-3.5 w-3.5 text-[#0284C7]" />
-            Card / PayPal via Gumroad (USD)
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#FACC15] bg-[#FEFCE8] px-3 py-1.5 text-[#713F12]">
             <ShieldCheck className="h-3.5 w-3.5 text-[#713F12]" />

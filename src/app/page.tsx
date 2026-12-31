@@ -206,9 +206,9 @@ export default function HomePage() {
               Featured 3-Book SQA Playbooks
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[#334155] sm:text-base">
-              Practical, field-tested guides designed for Bangladesh &amp;
-              global QA engineers. Pay locally via bKash/Rocket or
-              internationally via Gumroad.
+              Practical, field-tested guides designed for Bangladeshi QA
+              engineers. Pay easily via bKash or Rocket for instant verified
+              access.
             </p>
           </div>
           <Link

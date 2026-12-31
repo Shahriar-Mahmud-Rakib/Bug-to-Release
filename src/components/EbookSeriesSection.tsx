@@ -7,7 +7,6 @@ import {
   BookOpen,
   CheckCircle2,
   ListChecks,
-  Globe,
   Bell,
   Sparkles,
   Clock,
@@ -22,8 +21,8 @@ interface EbookSeriesSectionProps {
   ebooks?: EbookItem[];
   bkashNumber: string;
   rocketNumber: string;
-  gumroadBook1Url: string;
-  gumroadBundleUrl: string;
+  gumroadBook1Url?: string;
+  gumroadBundleUrl?: string;
   compact?: boolean;
 }
 
@@ -46,8 +45,6 @@ export function EbookSeriesSection({
   ebooks = EBOOKS,
   bkashNumber,
   rocketNumber,
-  gumroadBook1Url,
-  gumroadBundleUrl,
 }: EbookSeriesSectionProps) {
   const [tocBook, setTocBook] = useState<EbookItem | null>(null);
   const [sampleBook, setSampleBook] = useState<EbookItem | null>(null);
@@ -58,12 +55,6 @@ export function EbookSeriesSection({
 
   const individualBooks = ebooks.filter((b) => b.status !== "bundle");
   const bundleBook = ebooks.find((b) => b.status === "bundle");
-
-  function getGumroadUrl(book: EbookItem): string {
-    if (book.gumroadUrl) return book.gumroadUrl;
-    if (book.id === "bundle") return gumroadBundleUrl;
-    return gumroadBook1Url;
-  }
 
   return (
     <>
@@ -252,17 +243,6 @@ export function EbookSeriesSection({
                           <span>Table of Contents</span>
                         </button>
                       </div>
-
-                      <a
-                        href={getGumroadUrl(book)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center gap-1.5 py-1 text-xs font-semibold text-[#475569] transition hover:text-[#0369A1]"
-                      >
-                        <Globe className="h-3.5 w-3.5 shrink-0" />
-                        Outside Bangladesh? Global Edition ($
-                        {Number(book.priceUsd).toFixed(2)})
-                      </a>
                     </>
                   ) : (
                     <>

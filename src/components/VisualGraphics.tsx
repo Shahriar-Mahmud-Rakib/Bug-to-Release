@@ -99,12 +99,12 @@ export function HeroPipelineIllustration() {
 
       {/* Floating Metric Pill Bottom-Left */}
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-white px-3 py-1.5 text-xs font-semibold text-[#0369A1] shadow-sm">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#0284C7]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/40 bg-[#0284C7]/20 px-3.5 py-1.5 text-xs font-semibold text-[#BAE6FD] shadow-sm backdrop-blur-sm">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#38BDF8]" />
           Zero-Flake Playbooks
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-white px-3 py-1.5 text-xs font-semibold text-[#15803D] shadow-sm">
-          <CheckCircle2 className="h-3.5 w-3.5" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/40 bg-[#10B981]/15 px-3.5 py-1.5 text-xs font-semibold text-[#6EE7B7] shadow-sm backdrop-blur-sm">
+          <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" />
           Instant PDF + Templates
         </span>
       </div>

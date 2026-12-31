@@ -5,8 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Download,
   Sparkles,
 } from "lucide-react";
@@ -104,14 +102,6 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
   if (count === 0) return null;
 
   const safeActive = ((activeIndex % count) + count) % count;
-
-  function handlePrev() {
-    setActiveIndex((prev) => (prev - 1 + count) % count);
-  }
-
-  function handleNext() {
-    setActiveIndex((prev) => (prev + 1) % count);
-  }
 
   return (
     <>
@@ -222,53 +212,33 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
           })}
         </div>
 
-        {/* Controls + Pill Indicators + Browse All Link */}
+        {/* Dot Indicators + Browse All Link */}
         <div className="mt-4 flex flex-col items-center gap-4">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous free resource"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#CBD5E1] bg-white text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-
-            <div className="flex items-center gap-0.5 px-1">
-              {resources.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`Focus ${item.title}`}
-                  className="inline-flex min-h-[40px] min-w-[28px] items-center justify-center px-1"
-                >
-                  <span
-                    className={`h-2 rounded-full transition-all ${
-                      idx === safeActive
-                        ? "w-7 bg-[#0284C7]"
-                        : "w-2 bg-[#94A3B8] hover:bg-[#64748B]"
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next free resource"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#CBD5E1] bg-white text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
+          <div className="flex items-center justify-center gap-1">
+            {resources.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`Focus ${item.title}`}
+                className="inline-flex min-h-[36px] min-w-[24px] items-center justify-center px-1"
+              >
+                <span
+                  className={`h-2.5 rounded-full transition-all duration-300 ${
+                    idx === safeActive
+                      ? "w-8 bg-[#0369A1]"
+                      : "w-2.5 bg-[#CBD5E1] hover:bg-[#94A3B8]"
+                  }`}
+                />
+              </button>
+            ))}
           </div>
 
           <Link
             href="/free-vault"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-5 py-2.5 text-xs font-bold text-[#0F172A] shadow-2xs transition hover:border-[#0284C7] hover:text-[#0284C7]"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#0F172A] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0369A1] hover:shadow-md"
           >
-            Browse All Free Resources ({count})
+            Browse All Free Resources
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

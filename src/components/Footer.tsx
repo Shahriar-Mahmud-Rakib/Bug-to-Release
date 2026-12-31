@@ -71,18 +71,18 @@ export function Footer({ compact = false }: { compact?: boolean }) {
 
   return (
     <footer className="bg-gradient-to-br from-[#0369A1] via-[#0284C7] to-[#0EA5E9] text-white">
-      <div className="mx-auto max-w-7xl px-4 pt-6 pb-3.5 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-6 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-4 pt-5 pb-3 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-5 lg:grid-cols-12">
           {/* Brand & Bio */}
-          <div className="lg:col-span-4 space-y-2.5">
+          <div className="lg:col-span-4 space-y-2">
             <Link href="/" className="inline-flex items-center gap-2">
-              <div className="h-8 w-8 overflow-hidden rounded-lg bg-white p-0.5 shadow-xs">
+              <div className="h-7 w-7 overflow-hidden rounded-lg bg-white p-0.5 shadow-xs">
                 <Image
                   src="/logo.png"
                   alt="Bug to Release"
-                  width={32}
-                  height={32}
-                  className="h-full w-full object-contain rounded-md"
+                  width={28}
+                  height={28}
+                  className="h-full w-full rounded-md object-contain"
                 />
               </div>
               <span className="font-mono text-sm font-bold text-white sm:text-base">
@@ -90,30 +90,21 @@ export function Footer({ compact = false }: { compact?: boolean }) {
                 <span className="text-[#A7F3D0]">/&gt;</span>
               </span>
             </Link>
-            <p className="text-xs leading-relaxed text-sky-50">
+            <p className="max-w-xs text-xs leading-relaxed text-sky-50">
               {SITE_CONFIG.tagline}
             </p>
-            <div className="flex flex-wrap items-center gap-2 pt-0.5">
-              <Link
-                href="/#free-vault"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-white/15 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white hover:text-[#0369A1]"
-              >
-                <Mail className="h-3.5 w-3.5" />
-                Subscribe Newsletter
-              </Link>
-            </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="lg:col-span-3 space-y-2">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FEF08A]">
+          {/* Quick Links (Compact 2-Column Grid) */}
+          <div className="lg:col-span-4 space-y-1.5">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#FEF08A]">
               Explore
             </p>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs font-medium lg:grid-cols-1">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-xs font-medium">
               <li>
                 <Link
                   href="/"
-                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
+                  className="inline-block py-0.5 text-white transition hover:text-[#FEF08A]"
                 >
                   Home
                 </Link>
@@ -121,68 +112,68 @@ export function Footer({ compact = false }: { compact?: boolean }) {
               <li>
                 <Link
                   href="/ebooks"
-                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
+                  className="inline-block py-0.5 text-white transition hover:text-[#FEF08A]"
                 >
-                  SQA E-Book Series
+                  E-Books
                 </Link>
               </li>
               <li>
                 <Link
                   href="/practice"
-                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
+                  className="inline-block py-0.5 text-white transition hover:text-[#FEF08A]"
                 >
-                  Interactive QA Practice Lab
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blog"
-                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
-                >
-                  Engineering &amp; QA Blog
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/track-order"
-                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
-                >
-                  Track Order &amp; Download
+                  Practice Lab
                 </Link>
               </li>
               <li>
                 <Link
                   href="/free-vault"
-                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
+                  className="inline-block py-0.5 text-white transition hover:text-[#FEF08A]"
                 >
-                  Free QA Vault (PDF)
+                  Free QA Vault
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog"
+                  className="inline-block py-0.5 text-white transition hover:text-[#FEF08A]"
+                >
+                  QA Blog
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/track-order"
+                  className="inline-block py-0.5 text-white transition hover:text-[#FEF08A]"
+                >
+                  Track Order
                 </Link>
               </li>
               <li>
                 <Link
                   href="/#about"
-                  className="inline-block py-1 text-white transition hover:text-[#FEF08A]"
+                  className="inline-block py-0.5 text-white transition hover:text-[#FEF08A]"
                 >
-                  About Bug to Release
+                  About
                 </Link>
               </li>
             </ul>
           </div>
 
           {/* Compact Newsletter Box */}
-          <div id="newsletter-form" className="lg:col-span-5 scroll-mt-24">
-            <div className="rounded-xl border border-[#FACC15] bg-[#FEFCE8] p-4 shadow-md">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
-                <Mail className="h-4 w-4 text-[#0284C7]" />
+          <div id="newsletter-form" className="lg:col-span-4 scroll-mt-24">
+            <div className="rounded-xl border border-[#FACC15] bg-[#FEFCE8] p-3.5 shadow-md">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F172A]">
+                <Mail className="h-3.5 w-3.5 text-[#0284C7]" />
                 Subscribe to Bug to Release
               </div>
-              <p className="mt-1 text-xs text-[#713F12]">
-                Weekly SQA teardowns, Postman tips &amp; mobile QA checklists.
+              <p className="mt-0.5 text-[11px] text-[#713F12]">
+                Weekly SQA tips, Postman &amp; mobile QA checklists.
               </p>
 
               <form
                 onSubmit={handleSubscribe}
-                className="mt-3 flex flex-col gap-2 sm:flex-row"
+                className="mt-2 flex flex-col gap-1.5 sm:flex-row"
               >
                 <input
                   type="text"
@@ -233,7 +224,7 @@ export function Footer({ compact = false }: { compact?: boolean }) {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-col items-center justify-between gap-2 border-t border-white/20 pt-2.5 text-xs text-sky-100 sm:flex-row">
+        <div className="mt-3 flex flex-col items-center justify-between gap-2 border-t border-white/20 pt-2.5 text-[11px] text-sky-100 sm:flex-row sm:pr-36">
           <p className="font-medium text-white">
             © 2026 Bug to Release. All rights reserved.
           </p>

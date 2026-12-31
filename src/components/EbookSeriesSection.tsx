@@ -3,11 +3,11 @@
 import { useState } from "react";
 import Image from "next/image";
 import {
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   ListChecks,
   Globe,
-  Smartphone,
   Bell,
   Sparkles,
   Clock,
@@ -101,24 +101,26 @@ export function EbookSeriesSection({
               )}
 
               {/* Uniform Top Cover Showcase */}
-              <div className="relative flex h-72 items-center justify-center overflow-hidden bg-gradient-to-br from-[#0B1120] via-[#0F172A] to-[#1E293B] p-2.5 sm:h-80">
+              <div className="relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#0B1120] via-[#0F172A] to-[#1E293B] px-4 py-6 sm:py-7">
                 <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[#06B6D4]/20 blur-2xl" />
                 <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-[#F59E0B]/15 blur-2xl" />
 
                 {book.coverImage ? (
-                  <Image
-                    src={book.coverImage}
-                    alt={book.title}
-                    width={440}
-                    height={560}
-                    quality={95}
-                    priority={idx === 0}
-                    unoptimized={!book.coverImage.startsWith("/")}
-                    className="relative z-10 h-64 w-auto rounded-lg object-contain shadow-2xl transition-transform duration-300 group-hover:scale-[1.04] sm:h-72"
-                  />
+                  <div className="relative z-10 aspect-[3/4] w-44 overflow-hidden rounded-xl border border-slate-200/80 bg-[#0B1120] shadow-lg transition-transform duration-300 group-hover:scale-[1.03] sm:w-52">
+                    <Image
+                      src={book.coverImage}
+                      alt={book.title}
+                      fill
+                      sizes="(max-width: 640px) 176px, 208px"
+                      quality={95}
+                      priority={idx === 0}
+                      unoptimized={!book.coverImage.startsWith("/")}
+                      className="object-contain"
+                    />
+                  </div>
                 ) : (
                   <div
-                    className={`relative z-10 flex h-60 w-44 flex-col justify-between rounded-r-xl rounded-l-sm border-l-4 bg-gradient-to-br p-4 text-white shadow-2xl transition-transform duration-300 group-hover:scale-[1.04] sm:h-64 sm:w-48 ${
+                    className={`relative z-10 flex aspect-[3/4] w-44 flex-col justify-between rounded-r-xl rounded-l-sm border border-slate-200/30 border-l-4 bg-gradient-to-br p-5 text-white shadow-lg transition-transform duration-300 group-hover:scale-[1.03] sm:w-52 ${
                       UPCOMING_COVER_STYLES[
                         Math.max(0, idx - 1) % UPCOMING_COVER_STYLES.length
                       ]
@@ -194,8 +196,8 @@ export function EbookSeriesSection({
                 <div className="mt-auto pt-4 space-y-3">
                   {isAvailable ? (
                     <>
-                      <div className="rounded-xl border border-[#FDE047] bg-[#FEFCE8]/80 px-3.5 py-2.5">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div className="rounded-xl bg-[#FEFCE8]/90 px-3.5 py-2.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-baseline gap-1.5">
                             <span className="text-2xl font-extrabold text-[#0F172A]">
                               ৳{book.priceBdt}
@@ -205,56 +207,61 @@ export function EbookSeriesSection({
                                 ৳{book.originalPriceBdt}
                               </span>
                             )}
+                            {discountPct > 0 && (
+                              <span className="rounded-full bg-[#FEF08A] px-2 py-0.5 font-mono text-[10px] font-extrabold text-[#854D0E]">
+                                {discountPct}% OFF
+                              </span>
+                            )}
                           </div>
                           <span className="font-mono text-[11px] font-semibold text-[#475569]">
-                            ${book.priceUsd} USD • {book.pages}
+                            {book.pages || "114 Pages"} • 28 Chapters
                           </span>
                         </div>
                       </div>
 
-                      <div className="rounded-xl border border-[#10B981]/30 bg-[#ECFDF5] px-3 py-2 text-[11px] font-semibold leading-snug text-[#065F46]">
-                        ✓ Licensed PDF • ✓ 10/day AI Mentor • ✓ ShopKori Lab
-                        Solutions
-                      </div>
+                      <p className="text-center text-[11px] font-semibold text-[#065F46]">
+                        ✓ Licensed PDF • ✓ 30-Day PRO Track • ✓ ShopKori Solutions
+                      </p>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setModalState({ book, mode: "checkout" })
+                        }
+                        className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-4 py-2.5 text-sm font-extrabold text-[#0F172A] shadow-md shadow-amber-500/20 transition hover:brightness-105"
+                      >
+                        <span>Get Instant Access — ৳{book.priceBdt}</span>
+                        <ArrowRight className="h-4 w-4 shrink-0" />
+                      </button>
 
                       <div className="grid grid-cols-2 gap-2.5">
                         <button
                           type="button"
-                          onClick={() =>
-                            setModalState({ book, mode: "checkout" })
-                          }
-                          className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-3 py-2.5 text-xs font-extrabold text-[#0F172A] shadow-md shadow-amber-500/20 transition hover:brightness-105 sm:text-sm"
+                          onClick={() => setSampleBook(book)}
+                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#0369A1]/40 bg-[#F0F9FF] px-2.5 py-2 text-xs font-bold text-[#0369A1] transition hover:border-[#0369A1] hover:bg-[#E0F2FE]"
                         >
-                          <Smartphone className="h-4 w-4 shrink-0" />
-                          Buy Now — ৳{book.priceBdt}
+                          <span>📖</span>
+                          <span>Free Sample (12p)</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setTocBook(book)}
-                          className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2.5 text-xs font-bold text-[#0F172A] transition hover:border-[#0284C7] hover:bg-[#E0F2FE]/50 hover:text-[#0369A1] sm:text-sm"
+                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-2 text-xs font-bold text-[#0F172A] transition hover:border-[#0369A1] hover:bg-[#E0F2FE]/50 hover:text-[#0369A1]"
                         >
-                          <ListChecks className="h-4 w-4 shrink-0 text-[#0284C7]" />
-                          TOC
+                          <ListChecks className="h-3.5 w-3.5 shrink-0 text-[#0369A1]" />
+                          <span>Table of Contents</span>
                         </button>
                       </div>
-
-                      <button
-                        type="button"
-                        onClick={() => setSampleBook(book)}
-                        className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#0369A1]/40 bg-[#F0F9FF] px-3 py-2 text-xs font-bold text-[#0369A1] transition hover:border-[#0369A1] hover:bg-[#E0F2FE]"
-                      >
-                        <span>📖</span>
-                        <span>Read Free Sample (First 12 Pages)</span>
-                      </button>
 
                       <a
                         href={getGumroadUrl(book)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center gap-1.5 py-1 text-xs font-semibold text-[#475569] transition hover:text-[#0284C7]"
+                        className="inline-flex w-full items-center justify-center gap-1.5 py-1 text-xs font-semibold text-[#475569] transition hover:text-[#0369A1]"
                       >
                         <Globe className="h-3.5 w-3.5 shrink-0" />
-                        Buy internationally (${book.priceUsd})
+                        Outside Bangladesh? Global Edition ($
+                        {Number(book.priceUsd).toFixed(2)})
                       </a>
                     </>
                   ) : (

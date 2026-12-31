@@ -11,7 +11,7 @@ import {
 import { SITE_CONFIG } from "@/lib/config";
 import { isValidEmail } from "@/lib/validation";
 
-export function Footer() {
+export function Footer({ compact = false }: { compact?: boolean }) {
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<
@@ -54,6 +54,19 @@ export function Footer() {
       setStatus("error");
       setMessage("Network error. Please try again.");
     }
+  }
+
+  if (compact) {
+    return (
+      <footer className="border-t border-[#1E293B] bg-[#0F172A] px-4 py-2 text-[11px] text-slate-300">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+          <span>© 2026 Bug to Release</span>
+          <span className="font-mono text-[#FEF08A]">
+            Built for SQA Engineers • Ship with Confidence
+          </span>
+        </div>
+      </footer>
+    );
   }
 
   return (

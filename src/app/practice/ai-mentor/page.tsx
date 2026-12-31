@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function AiMentorPage() {
   return (
-    <div className="min-h-[80vh] bg-[#F8FAFC] px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-4xl">
+    <div className="bg-[#F8FAFC] lg:h-[calc(100dvh-64px-34px)] lg:overflow-hidden">
+      <div className="mx-auto h-full max-w-7xl px-2 py-2 sm:px-4 sm:py-3">
         <AiMentorClient />
       </div>
     </div>

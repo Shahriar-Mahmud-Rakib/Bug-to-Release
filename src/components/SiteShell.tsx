@@ -10,6 +10,7 @@ import { LabAutoSync } from "@/components/LabAutoSync";
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
+  const isAiMentor = pathname === "/practice/ai-mentor";
 
   if (isAdmin) {
     return <div className="min-h-screen bg-[#F8FAFC]">{children}</div>;
@@ -20,8 +21,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <Navbar />
       <LabAutoSync />
       <main className="flex-1">{children}</main>
-      <Footer />
-      <BrandSupportPill />
+      <Footer compact={isAiMentor} />
+      {!isAiMentor && <BrandSupportPill />}
     </>
   );
 }

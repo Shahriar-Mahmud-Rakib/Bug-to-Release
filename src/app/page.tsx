@@ -236,22 +236,22 @@ export default function HomePage() {
 
       {/* WHO IS THIS FOR? — TARGET AUDIENCE CARDS */}
       <section className="border-t border-[#E2E8F0] bg-[#F8FAFC]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+          <div className="mx-auto max-w-5xl text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
               <Users className="h-3.5 w-3.5" />
               Who Is This For?
             </span>
-            <h2 className="mt-3 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+            <h2 className="mt-2.5 text-2xl font-extrabold text-[#0F172A] sm:text-3xl lg:text-[34px]">
               Built for Engineers Who Own Release Quality
             </h2>
-            <p className="mt-3 text-sm text-[#334155] sm:text-base">
+            <p className="mt-2 text-sm text-[#334155] sm:text-base">
               Skip abstract theory. Every playbook focuses on the exact workflows
               you use in sprint standups, DevTools tabs, and production sign-offs.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-7 grid gap-6 md:grid-cols-3">
             <div className="rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:border-[#38BDF8] hover:shadow-md">
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7]">
                 <GraduationCap className="h-6 w-6" />
@@ -350,18 +350,18 @@ export default function HomePage() {
 
       {/* READER TESTIMONIALS */}
       <section className="border-t border-[#E2E8F0] bg-gradient-to-b from-[#F0F9FF]/60 to-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+          <div className="mx-auto max-w-5xl text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#15803D]">
               <CheckCircle2 className="h-3.5 w-3.5" />
               Trusted by QA Teams
             </span>
-            <h2 className="mt-3 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+            <h2 className="mt-2.5 text-2xl font-extrabold text-[#0F172A] sm:text-3xl lg:text-[34px]">
               Practical Playbooks That Pay Off in Every Sprint
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-7 grid gap-6 md:grid-cols-3">
             <div className="flex flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm">
               <div>
                 <Quote className="h-7 w-7 text-[#38BDF8]" />

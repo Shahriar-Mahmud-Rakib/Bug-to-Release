@@ -123,7 +123,7 @@ export function FreeVaultSection({ resources }: FreeVaultSectionProps) {
         className="rounded-3xl border border-[#FACC15] bg-gradient-to-b from-[#FEFCE8] via-white to-[#F0F9FF]/60 px-4 py-8 sm:px-8 sm:py-12 shadow-lg shadow-amber-500/10"
       >
         {/* Centered Header */}
-        <div className="mx-auto max-w-2xl text-center space-y-2.5">
+        <div className="mx-auto max-w-5xl text-center space-y-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3.5 py-1 font-mono text-xs font-semibold text-[#15803D]">
             <Sparkles className="h-3.5 w-3.5" />
             Free QA Vault ({count} {count === 1 ? "Free PDF" : "Free PDFs"})

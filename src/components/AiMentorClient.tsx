@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Copy,
+  ExternalLink,
   KeyRound,
   Loader2,
   LogOut,
@@ -159,6 +160,7 @@ export function AiMentorClient() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [claudeToast, setClaudeToast] = useState(false);
 
   const [quota, setQuota] = useState<QuotaState>({
     used: 0,
@@ -460,6 +462,45 @@ export function AiMentorClient() {
     } catch {
       // ignore
     }
+  }
+
+  function buildExternalSqaPrompt(): string {
+    const lastUserMessage = [...messages]
+      .reverse()
+      .find((m) => m.role === "user")?.content;
+    const rawText =
+      input.trim() ||
+      lastUserMessage ||
+      (mode === "grader"
+        ? "Title: ShopKori SAVE10 coupon discount bug\nExpected: Max 200 BDT discount\nActual: Gives 300 BDT on 3000 BDT order"
+        : "Explain Boundary Value Analysis (BVA) and Equivalence Partitioning (EP) with ShopKori Cart qty 1-10.");
+
+    if (mode === "grader") {
+      return `Act as a Senior SQA Lead (Bug to Release — ShopKori Playbook: REQ-01 3-fail login lockout, REQ-04 Cart qty 1-10, REQ-05 Coupon SAVE10 10% max 200 BDT on 1000+, REQ-06 Delivery 60/120/Free 2000+). Grade my Bug Report / Test Cases from 0-10 on Title clarity, Steps, Expected vs Actual, Severity/Priority, and Negative/Boundary coverage, then give 3 actionable improvements (reply in clear Bangla with English SQA terms):\n\n${rawText}`;
+    }
+
+    return `Act as the Bug to Release Book 01 SQA Mentor. Answer concisely in clear Bangla with English SQA technical terms (BVA, EP, Chrome DevTools, STLC, HTTP status codes) using ShopKori e-commerce examples where helpful:\n\n${rawText}`;
+  }
+
+  function handleOpenChatGpt() {
+    const prompt = buildExternalSqaPrompt();
+    window.open(
+      `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  }
+
+  async function handleOpenClaude() {
+    const prompt = buildExternalSqaPrompt();
+    try {
+      await navigator.clipboard.writeText(prompt);
+      setClaudeToast(true);
+      setTimeout(() => setClaudeToast(false), 3000);
+    } catch {
+      // ignore clipboard errors
+    }
+    window.open("https://claude.ai/new", "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -838,10 +879,31 @@ export function AiMentorClient() {
             </div>
           )}
 
-          {/* Error Banner */}
-          {error && (
-            <div className="border-t border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-800">
-              {error}
+          {/* Error / Quota Reached Banner */}
+          {(error || (quota.remaining === 0 && !byokKey)) && (
+            <div className="border-t border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800 space-y-2.5">
+              <p className="font-semibold">
+                {error ||
+                  "আজকের ফ্রি AI কোটা শেষ হয়ে গেছে। আগামীকাল আবার ফ্রি চেক করতে পারবেন — অথবা নিচের Unlimited Free AI দিয়ে এখনই চালিয়ে যান!"}
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleOpenChatGpt}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3 py-1.5 text-[11px] font-bold text-emerald-800 shadow-2xs transition hover:bg-emerald-50"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Continue in ChatGPT (Free)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleOpenClaude()}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-[11px] font-bold text-amber-900 shadow-2xs transition hover:bg-amber-50"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Ask in Claude (Free)
+                </button>
+              </div>
             </div>
           )}
 
@@ -851,7 +913,7 @@ export function AiMentorClient() {
               e.preventDefault();
               void sendMessage();
             }}
-            className="border-t border-[#E2E8F0] bg-white p-3 sm:p-4"
+            className="border-t border-[#E2E8F0] bg-white p-3 sm:p-4 space-y-2.5"
           >
             <div className="flex items-end gap-2">
               <textarea
@@ -878,6 +940,37 @@ export function AiMentorClient() {
                 )}
                 <span className="hidden sm:inline">Send</span>
               </button>
+            </div>
+
+            {/* Unlimited External Free AI Launchers */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-semibold text-[#475569]">
+                  Unlimited External AI:
+                </span>
+                <button
+                  type="button"
+                  onClick={handleOpenChatGpt}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-bold text-[#0F172A] transition hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-800"
+                >
+                  <ExternalLink className="h-3 w-3 text-emerald-600" />
+                  Continue in ChatGPT (Free)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleOpenClaude()}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-bold text-[#0F172A] transition hover:border-amber-400 hover:bg-amber-50 hover:text-amber-900"
+                >
+                  <ExternalLink className="h-3 w-3 text-amber-600" />
+                  Ask in Claude (Free)
+                </button>
+              </div>
+              {claudeToast && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                  <Check className="h-3 w-3" />
+                  Prompt copied! Paste in Claude
+                </span>
+              )}
             </div>
           </form>
         </div>

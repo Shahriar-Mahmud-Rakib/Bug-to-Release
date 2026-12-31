@@ -516,12 +516,12 @@ export function AdminUsersLabManager({
                             ? "Revoke Paid"
                             : "Grant Paid"}
                         </button>
-                      ) : row.isProUnlocked ? (
-                        <span className="inline-flex items-center rounded-full border border-[#FACC15] bg-[#FEFCE8] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#854D0E]">
-                          Paid Buyer
+                      ) : row.segment === "paid_track" || row.isProUnlocked ? (
+                        <span className="inline-flex items-center rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#15803D]">
+                          PRO Active
                         </span>
                       ) : (
-                        <span className="font-mono text-[11px] font-medium text-[#64748B]">
+                        <span className="font-mono text-[11px] font-medium text-[#475569]">
                           Guest
                         </span>
                       )}

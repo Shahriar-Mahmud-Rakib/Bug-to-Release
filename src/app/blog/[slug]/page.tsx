@@ -44,6 +44,9 @@ async function getCachedMetadata(slug: string): Promise<Metadata> {
     title: post.title,
     description: post.description,
     keywords: post.tags,
+    alternates: {
+      canonical: `/blog/${slug}`,
+    },
   };
 }
 
@@ -81,9 +84,38 @@ async function CachedBlogPost({ slug }: { slug: string }) {
   if (!post) notFound();
 
   const book1 = EBOOKS[0];
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://bug-to-release.vercel.app";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    author: {
+      "@type": "Organization",
+      name: "Bug to Release",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Bug to Release",
+      logo: {
+        "@type": "ImageObject",
+        url: `${baseUrl}/logo.png`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${baseUrl}/blog/${slug}`,
+    },
+  };
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Link
         href="/blog"
         className="inline-flex items-center gap-1.5 font-mono text-xs text-[#64748B] transition hover:text-[#0284C7]"

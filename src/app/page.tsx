@@ -213,7 +213,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/ebooks"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2 text-sm font-semibold text-[#0284C7] transition hover:bg-[#E0F2FE]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2 text-sm font-semibold text-[#0369A1] transition hover:bg-[#E0F2FE]"
           >
             View full book details &amp; FAQs
             <ArrowRight className="h-4 w-4" />
@@ -325,7 +325,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2 text-sm font-semibold text-[#0284C7] transition hover:bg-[#E0F2FE]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2 text-sm font-semibold text-[#0369A1] transition hover:bg-[#E0F2FE]"
           >
             Browse all articles
             <ArrowRight className="h-4 w-4" />

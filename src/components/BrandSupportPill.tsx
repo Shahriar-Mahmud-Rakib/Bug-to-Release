@@ -35,7 +35,7 @@ export function BrandSupportPill() {
   }
 
   return (
-    <div className="fixed bottom-3 right-3 z-40 flex max-w-[calc(100vw-1.5rem)] flex-col items-end gap-3 sm:bottom-4 sm:right-4">
+    <div className="fixed bottom-4 right-4 z-40 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-3">
       {open && (
         <div className="w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-2xl shadow-slate-900/20">
           <div className="flex items-center justify-between bg-gradient-to-r from-[#0F172A] to-[#1E293B] px-4 py-3 text-white">
@@ -136,7 +136,7 @@ export function BrandSupportPill() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Open Brand Support"
-        className="inline-flex h-11 w-11 items-center justify-center gap-2 rounded-full border border-[#06B6D4]/50 bg-[#0F172A] p-0 text-xs font-bold text-white shadow-lg shadow-slate-900/25 transition-all hover:-translate-y-0.5 hover:border-[#22D3EE] hover:bg-[#1E293B] sm:h-auto sm:w-auto sm:px-3.5 sm:py-2"
+        className="inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full border border-[#06B6D4]/50 bg-[#0F172A] p-0 text-xs font-bold text-white shadow-lg shadow-slate-900/25 transition-all hover:-translate-y-0.5 hover:border-[#22D3EE] hover:bg-[#1E293B] sm:h-auto sm:w-auto sm:px-3.5 sm:py-2"
       >
         <span className="hidden h-2 w-2 animate-pulse rounded-full bg-[#10B981] sm:inline-block" />
         <MessageSquareText className="h-4 w-4 text-[#22D3EE]" />

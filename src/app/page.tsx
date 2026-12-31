@@ -533,9 +533,9 @@ export default function HomePage() {
       </section>
 
       {/* COMMUNITY & PLATFORM MOMENTUM KPI STRIP */}
-      <section className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="text-center">
+      <section className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 text-center">
             <h2 className="text-xl font-extrabold text-[#0F172A] sm:text-2xl">
               Community &amp; Platform Momentum
             </h2>

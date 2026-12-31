@@ -140,7 +140,7 @@ export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {
       className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-3"
     >
       {/* Card 1: Active QA Learners */}
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5">
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#15803D]">
             <span className="relative flex h-2 w-2">
@@ -149,59 +149,59 @@ export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {
             </span>
             LIVE
           </span>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#059669]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#059669]">
             <Users className="h-4 w-4" />
           </span>
         </div>
-        <p className="mt-3 font-mono text-2xl font-extrabold tabular-nums text-[#0F172A] sm:text-3xl">
+        <p className="mt-2.5 font-mono text-2xl font-extrabold leading-tight tabular-nums text-[#0F172A] sm:text-3xl">
           {animatedLearners}+
         </p>
-        <p className="mt-1 text-sm font-bold text-[#0F172A]">
+        <p className="mt-0.5 text-sm font-bold leading-snug text-[#0F172A]">
           Active QA Learners
         </p>
-        <p className="mt-0.5 text-xs text-[#475569]">
+        <p className="mt-0.5 text-xs leading-snug text-[#475569]">
           Practicing real-world bugs in Lab
         </p>
       </div>
 
       {/* Card 2: Free QA Playbooks */}
-      <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-[#F0F9FF]/70 p-5 shadow-sm transition-shadow hover:shadow-md">
+      <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-[#F0F9FF]/70 p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5">
         <div className="flex items-center justify-between">
           <span className="rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#0369A1]">
             FREE VAULT
           </span>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0284C7]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0284C7]">
             <BookOpen className="h-4 w-4" />
           </span>
         </div>
-        <p className="mt-3 font-mono text-2xl font-extrabold tabular-nums text-[#0F172A] sm:text-3xl">
+        <p className="mt-2.5 font-mono text-2xl font-extrabold leading-tight tabular-nums text-[#0F172A] sm:text-3xl">
           {animatedGuides}
         </p>
-        <p className="mt-1 text-sm font-bold text-[#0F172A]">
+        <p className="mt-0.5 text-sm font-bold leading-snug text-[#0F172A]">
           Free QA Playbooks
         </p>
-        <p className="mt-0.5 text-xs text-[#475569]">
+        <p className="mt-0.5 text-xs leading-snug text-[#475569]">
           Instant Bangla &amp; English PDF guides
         </p>
       </div>
 
       {/* Card 3: Guides Downloaded */}
-      <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-[#FEFCE8]/70 p-5 shadow-sm transition-shadow hover:shadow-md">
+      <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-[#FEFCE8]/70 p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5">
         <div className="flex items-center justify-between">
           <span className="rounded-full border border-[#FDE047] bg-[#FEF9C3] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#713F12]">
             COMMUNITY
           </span>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FEF9C3] text-[#B45309]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FEF9C3] text-[#B45309]">
             <Download className="h-4 w-4" />
           </span>
         </div>
-        <p className="mt-3 font-mono text-2xl font-extrabold tabular-nums text-[#0F172A] sm:text-3xl">
+        <p className="mt-2.5 font-mono text-2xl font-extrabold leading-tight tabular-nums text-[#0F172A] sm:text-3xl">
           {animatedDownloads}+
         </p>
-        <p className="mt-1 text-sm font-bold text-[#0F172A]">
+        <p className="mt-0.5 text-sm font-bold leading-snug text-[#0F172A]">
           Guides Downloaded
         </p>
-        <p className="mt-0.5 text-xs text-[#475569]">
+        <p className="mt-0.5 text-xs leading-snug text-[#475569]">
           Used for interview &amp; release prep
         </p>
       </div>

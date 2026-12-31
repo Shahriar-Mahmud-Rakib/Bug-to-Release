@@ -3,22 +3,22 @@ import { CheckCircle2, XCircle, Sparkles } from "lucide-react";
 export function BeforeAfterProof() {
   return (
     <section className="border-y border-[#E2E8F0] bg-[#F8FAFC]">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div className="mx-auto max-w-5xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8] bg-[#E0F2FE] px-3 py-1 font-mono text-xs font-semibold text-[#0369A1]">
             <Sparkles className="h-3.5 w-3.5" />
             The Bug to Release Difference
           </span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+          <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl lg:text-[34px]">
             Stop Getting &ldquo;Cannot Reproduce&rdquo; Replies
           </h2>
-          <p className="mt-2.5 text-sm text-[#334155] sm:text-base">
+          <p className="mt-2 text-sm text-[#334155] sm:text-base">
             See how the exact DevTools &amp; API forensics inside Book 1
             transform vague bug tickets into 15-minute fixes.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-7 grid gap-6 lg:grid-cols-2">
           {/* BEFORE */}
           <div className="min-w-0 rounded-3xl border border-rose-200 bg-white p-5 sm:p-8 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rose-100 pb-4">

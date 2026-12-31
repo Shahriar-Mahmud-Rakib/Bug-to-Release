@@ -93,8 +93,8 @@ export function BrandSupportPill() {
                 rel="noopener noreferrer"
                 className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0F172A] to-[#1E293B] px-3.5 py-2.5 font-semibold text-white shadow-sm transition hover:from-[#0284C7] hover:to-[#06B6D4]"
               >
-                <Mail className="h-3.5 w-3.5 text-[#22D3EE]" />
-                Email {supportEmail}
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#22D3EE]" />
+                <span>{supportEmail}</span>
               </a>
               <button
                 type="button"

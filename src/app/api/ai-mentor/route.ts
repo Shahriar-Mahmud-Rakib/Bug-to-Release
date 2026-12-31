@@ -277,8 +277,16 @@ async function callGeminiModel(
   return { ok: true, status: 200, text };
 }
 
+const GEMINI_MODELS = [
+  "gemini-3.1-flash-lite",
+  "gemini-flash-lite-latest",
+  "gemini-flash-latest",
+];
+const GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
+
 async function callGroqModel(
   apiKey: string,
+  model: string,
   systemPrompt: string,
   turns: ChatTurn[]
 ): Promise<{ ok: boolean; status: number; text?: string; error?: string }> {
@@ -289,7 +297,7 @@ async function callGroqModel(
       Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: "llama-3.3-70b-versatile",
+      model,
       max_tokens: 700,
       temperature: 0.4,
       messages: [
@@ -323,10 +331,17 @@ async function generateWithPool(
   if (byokKey && byokKey.trim()) {
     const cleanKey = byokKey.trim();
     if (cleanKey.startsWith("gsk_")) {
-      const groqRes = await callGroqModel(cleanKey, systemPrompt, turns);
-      return { ...groqRes, provider: "BYOK Groq" };
+      for (const model of GROQ_MODELS) {
+        const groqRes = await callGroqModel(cleanKey, model, systemPrompt, turns);
+        if (groqRes.ok) return { ...groqRes, provider: `BYOK ${model}` };
+      }
+      return {
+        ok: false,
+        status: 429,
+        error: "Your personal Groq API key hit rate limit or is invalid.",
+      };
     }
-    for (const model of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
+    for (const model of GEMINI_MODELS) {
       const res = await callGeminiModel(cleanKey, model, systemPrompt, turns);
       if (res.ok) return { ...res, provider: `BYOK ${model}` };
       if (res.status !== 429 && res.status !== 503 && res.status !== 404) {
@@ -361,9 +376,9 @@ async function generateWithPool(
   let lastStatus = 502;
   let sawRateLimit = false;
 
-  // Rotate Gemini keys & models: gemini-2.5-flash -> gemini-2.0-flash
+  // Rotate Gemini keys & models
   for (const key of geminiKeys) {
-    for (const model of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
+    for (const model of GEMINI_MODELS) {
       const res = await callGeminiModel(key, model, systemPrompt, turns);
       if (res.ok) {
         return { ...res, provider: model };
@@ -374,14 +389,16 @@ async function generateWithPool(
     }
   }
 
-  // Fallback & rotate across Groq keys
+  // Fallback & rotate across Groq keys & models
   for (const key of groqKeys) {
-    const res = await callGroqModel(key, systemPrompt, turns);
-    if (res.ok) {
-      return { ...res, provider: "llama-3.3-70b-versatile" };
+    for (const model of GROQ_MODELS) {
+      const res = await callGroqModel(key, model, systemPrompt, turns);
+      if (res.ok) {
+        return { ...res, provider: model };
+      }
+      lastStatus = res.status;
+      if (res.status === 429) sawRateLimit = true;
     }
-    lastStatus = res.status;
-    if (res.status === 429) sawRateLimit = true;
   }
 
   return {

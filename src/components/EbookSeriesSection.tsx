@@ -16,6 +16,7 @@ import {
 import { EBOOKS, type EbookItem } from "@/lib/config";
 import { TocModal } from "@/components/TocModal";
 import { CheckoutModal } from "@/components/CheckoutModal";
+import { SampleReaderModal } from "@/components/SampleReaderModal";
 
 interface EbookSeriesSectionProps {
   ebooks?: EbookItem[];
@@ -49,6 +50,7 @@ export function EbookSeriesSection({
   gumroadBundleUrl,
 }: EbookSeriesSectionProps) {
   const [tocBook, setTocBook] = useState<EbookItem | null>(null);
+  const [sampleBook, setSampleBook] = useState<EbookItem | null>(null);
   const [modalState, setModalState] = useState<{
     book: EbookItem | null;
     mode: "checkout" | "waitlist";
@@ -235,6 +237,15 @@ export function EbookSeriesSection({
                         </button>
                       </div>
 
+                      <button
+                        type="button"
+                        onClick={() => setSampleBook(book)}
+                        className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#0369A1]/40 bg-[#F0F9FF] px-3 py-2 text-xs font-bold text-[#0369A1] transition hover:border-[#0369A1] hover:bg-[#E0F2FE]"
+                      >
+                        <span>📖</span>
+                        <span>Read Free Sample (First 12 Pages)</span>
+                      </button>
+
                       <a
                         href={getGumroadUrl(book)}
                         target="_blank"
@@ -369,6 +380,12 @@ export function EbookSeriesSection({
         seriesBooks={individualBooks}
         onClose={() => setTocBook(null)}
         onBuyClick={(book) => setModalState({ book, mode: "checkout" })}
+      />
+
+      <SampleReaderModal
+        book={sampleBook}
+        onClose={() => setSampleBook(null)}
+        onUnlockFull={(book) => setModalState({ book, mode: "checkout" })}
       />
 
       <CheckoutModal

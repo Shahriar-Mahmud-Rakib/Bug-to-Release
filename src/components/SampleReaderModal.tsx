@@ -1,6 +1,15 @@
 "use client";
 
-import { Download, ArrowRight, X, BookOpen, ExternalLink } from "lucide-react";
+import { useState } from "react";
+import {
+  Download,
+  ArrowRight,
+  X,
+  BookOpen,
+  ExternalLink,
+  Maximize2,
+  Minimize2,
+} from "lucide-react";
 import type { EbookItem } from "@/lib/config";
 
 interface SampleReaderModalProps {
@@ -16,22 +25,30 @@ export function SampleReaderModal({
   onClose,
   onUnlockFull,
 }: SampleReaderModalProps) {
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
   if (!book) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-2 backdrop-blur-xs sm:p-4"
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-xs ${
+        isFullscreen ? "p-0" : "p-2 sm:p-4"
+      }`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="sample-reader-title"
       onClick={onClose}
     >
       <div
-        className="flex h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-2xl sm:rounded-3xl"
+        className={`flex flex-col overflow-hidden border border-[#CBD5E1] bg-white shadow-2xl transition-all ${
+          isFullscreen
+            ? "h-screen w-screen rounded-none border-0"
+            : "h-[94vh] w-full max-w-5xl rounded-2xl sm:rounded-3xl"
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Bar */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#0F172A] px-4 py-3 text-white sm:px-6">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#0F172A] px-4 py-2.5 text-white sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#06B6D4]/20 text-[#22D3EE]">
               <BookOpen className="h-4 w-4" />
@@ -49,16 +66,42 @@ export function SampleReaderModal({
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <a
+              href={SAMPLE_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open in new browser tab"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20"
+            >
+              <ExternalLink className="h-3.5 w-3.5 text-[#22D3EE]" />
+              <span className="hidden md:inline">New Tab</span>
+            </a>
             <a
               href={SAMPLE_PDF_URL}
               download="The-First-Bug-Free-Sample.pdf"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20 sm:px-3"
             >
               <Download className="h-3.5 w-3.5 text-[#22D3EE]" />
               <span className="hidden sm:inline">Download Sample PDF</span>
               <span className="sm:hidden">PDF</span>
             </a>
+            <button
+              type="button"
+              onClick={() => setIsFullscreen((prev) => !prev)}
+              aria-label={isFullscreen ? "Exit full screen" : "Full screen"}
+              title={isFullscreen ? "Exit full screen" : "Full screen"}
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-white/20 bg-white/10 px-2.5 text-xs font-semibold text-slate-200 transition hover:bg-white/20 hover:text-white"
+            >
+              {isFullscreen ? (
+                <Minimize2 className="h-3.5 w-3.5" />
+              ) : (
+                <Maximize2 className="h-3.5 w-3.5" />
+              )}
+              <span className="hidden sm:inline">
+                {isFullscreen ? "Exit Full" : "Full Page"}
+              </span>
+            </button>
             <button
               type="button"
               onClick={onClose}
@@ -70,28 +113,17 @@ export function SampleReaderModal({
           </div>
         </div>
 
-        {/* Embedded PDF Viewer */}
+        {/* Embedded PDF Viewer (#view=Fit shows full page cleanly) */}
         <div className="relative flex-1 bg-slate-100">
           <iframe
-            src={`${SAMPLE_PDF_URL}#toolbar=1&view=FitH`}
+            src={`${SAMPLE_PDF_URL}#toolbar=1&view=Fit`}
             title="The First Bug — Free Sample Reader"
             className="h-full w-full border-0"
           />
-          <div className="border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-1.5 text-center text-[11px] text-[#475569] sm:hidden">
-            PDF not displaying on mobile?{" "}
-            <a
-              href={SAMPLE_PDF_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-bold text-[#0369A1] underline"
-            >
-              Open in Browser Tab <ExternalLink className="h-3 w-3" />
-            </a>
-          </div>
         </div>
 
         {/* Sticky Bottom Conversion Bar */}
-        <div className="flex shrink-0 flex-col items-center justify-between gap-2.5 border-t border-[#E2E8F0] bg-gradient-to-r from-[#FEFCE8] via-white to-[#F0F9FF] px-4 py-3 sm:flex-row sm:px-6">
+        <div className="flex shrink-0 flex-col items-center justify-between gap-2 border-t border-[#E2E8F0] bg-gradient-to-r from-[#FEFCE8] via-white to-[#F0F9FF] px-4 py-2.5 sm:flex-row sm:px-6">
           <p className="text-center text-xs font-semibold text-[#334155] sm:text-left">
             Enjoying the sample? Get all{" "}
             <strong className="text-[#0F172A]">114 pages</strong> +{" "}
@@ -104,7 +136,7 @@ export function SampleReaderModal({
               onClose();
               onUnlockFull(book);
             }}
-            className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-5 py-2 text-xs font-extrabold text-[#0F172A] shadow-md transition hover:brightness-105 sm:w-auto sm:text-sm"
+            className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-5 py-2 text-xs font-extrabold text-[#0F172A] shadow-md transition hover:brightness-105 sm:w-auto sm:text-sm"
           >
             <span>
               Continue Reading — Unlock Full 114-Page Playbook (৳
@@ -117,4 +149,3 @@ export function SampleReaderModal({
     </div>
   );
 }
-

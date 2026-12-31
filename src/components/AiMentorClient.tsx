@@ -64,7 +64,9 @@ export function AiMentorClient() {
   }, []);
 
   useEffect(() => {
-    void refreshQuota();
+    queueMicrotask(() => {
+      void refreshQuota();
+    });
   }, [refreshQuota]);
 
   async function handleUnlockBuyer(e: FormEvent) {

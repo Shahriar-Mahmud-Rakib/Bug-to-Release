@@ -78,7 +78,9 @@ export function AdminUsersLabManager({
   }, [onCountChange]);
 
   useEffect(() => {
-    void fetchUsersLab();
+    queueMicrotask(() => {
+      void fetchUsersLab();
+    });
   }, [fetchUsersLab]);
 
   // Supabase Realtime subscription + 10s background sync fallback
@@ -86,7 +88,7 @@ export function AdminUsersLabManager({
     const fallbackTimer = setInterval(() => void fetchUsersLab(), 10000);
     const supabase = getSupabaseBrowserClient();
     if (!supabase) {
-      setRealtimeStatus("polling");
+      queueMicrotask(() => setRealtimeStatus("polling"));
       return () => clearInterval(fallbackTimer);
     }
 

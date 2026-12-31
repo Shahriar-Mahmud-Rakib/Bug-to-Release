@@ -21,17 +21,14 @@ function useCountUp(target: number, enabled: boolean, durationMs = 1200): number
   const [value, setValue] = useState(enabled ? 0 : target);
 
   useEffect(() => {
-    if (!enabled) {
-      setValue(target);
-      return;
-    }
+    if (!enabled) return;
 
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      setValue(target);
-      return;
+      const id = window.requestAnimationFrame(() => setValue(target));
+      return () => window.cancelAnimationFrame(id);
     }
 
     let rafId = 0;
@@ -50,7 +47,7 @@ function useCountUp(target: number, enabled: boolean, durationMs = 1200): number
     return () => window.cancelAnimationFrame(rafId);
   }, [target, enabled, durationMs]);
 
-  return value;
+  return enabled ? value : target;
 }
 
 export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {

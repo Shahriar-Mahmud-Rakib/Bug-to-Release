@@ -86,29 +86,31 @@ export function FreeResourceLeadModal({
 
   useEffect(() => {
     if (!resource) return;
-    setStatus("idle");
-    setError("");
-    setDownloadUrl("");
-    setUseDifferentEmail(false);
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<SavedLead>;
-        if (parsed.email && isValidEmail(parsed.email)) {
-          const lead = {
-            name: (parsed.name || "").trim(),
-            email: parsed.email.trim().toLowerCase(),
-          };
-          setSavedLead(lead);
-          setName(lead.name);
-          setEmail(lead.email);
-          return;
+    queueMicrotask(() => {
+      setStatus("idle");
+      setError("");
+      setDownloadUrl("");
+      setUseDifferentEmail(false);
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<SavedLead>;
+          if (parsed.email && isValidEmail(parsed.email)) {
+            const lead = {
+              name: (parsed.name || "").trim(),
+              email: parsed.email.trim().toLowerCase(),
+            };
+            setSavedLead(lead);
+            setName(lead.name);
+            setEmail(lead.email);
+            return;
+          }
         }
+      } catch {
+        // ignore localStorage errors
       }
-    } catch {
-      // ignore localStorage errors
-    }
-    setSavedLead(null);
+      setSavedLead(null);
+    });
   }, [resource]);
 
   if (!resource) return null;

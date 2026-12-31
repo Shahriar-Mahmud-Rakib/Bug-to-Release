@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -120,21 +120,12 @@ export function PracticeHubClient({
   initialDays: LearningDay[];
 }) {
   const searchParams = useSearchParams();
-  const initialTab =
-    searchParams.get("tab") === "track" ? "track" : "lab";
-  const [activeTab, setActiveTab] = useState<"lab" | "track">(initialTab);
-
-  useEffect(() => {
-    const paramTab = searchParams.get("tab");
-    if (paramTab === "track") {
-      setActiveTab("track");
-    } else if (paramTab === "lab") {
-      setActiveTab("lab");
-    }
-  }, [searchParams]);
+  const urlTab = searchParams.get("tab") === "track" ? "track" : "lab";
+  const [overrideTab, setOverrideTab] = useState<"lab" | "track" | null>(null);
+  const activeTab = overrideTab ?? urlTab;
 
   const handleSelectTab = (tab: "lab" | "track") => {
-    setActiveTab(tab);
+    setOverrideTab(tab);
     const nextUrl = tab === "track" ? "/practice?tab=track" : "/practice?tab=lab";
     window.history.replaceState(null, "", nextUrl);
   };

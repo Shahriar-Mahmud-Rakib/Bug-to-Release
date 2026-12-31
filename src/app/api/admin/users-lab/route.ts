@@ -1,11 +1,11 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import type { UserLearningProgress } from "@/lib/learn-storage";
 import type { LabProgressRecord } from "@/app/api/practice/sync/route";
 import { listOrders } from "@/lib/storage";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 export type PlatformUserSegment = "free_lab" | "free_track" | "paid_track";
 
@@ -39,19 +39,6 @@ function computeIsOnline(
   const isRecent = Date.now() - ts <= TEN_MINUTES_MS;
   if (explicitFlag === false) return false;
   return isRecent;
-}
-
-function getSupabaseAdmin() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const key = (
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  )?.trim();
-  if (!url || !key) return null;
-  return createClient(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
 }
 
 async function readJsonArray<T>(filePath: string): Promise<T[]> {

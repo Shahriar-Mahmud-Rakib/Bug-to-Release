@@ -11,7 +11,9 @@ export function getAdminEmail(): string {
 }
 
 export function getAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD || "bugtorelease-admin";
+  const configured = process.env.ADMIN_PASSWORD?.trim();
+  if (configured) return configured;
+  return process.env.NODE_ENV === "production" ? "" : "bugtorelease-admin";
 }
 
 export function safeEqual(a: string, b: string): boolean {
@@ -22,6 +24,7 @@ export function safeEqual(a: string, b: string): boolean {
 
 function signToken(payload: string): string {
   const secret = getAdminPassword();
+  if (!secret) return "";
   return crypto.createHmac("sha256", secret).update(payload).digest("hex");
 }
 
@@ -32,7 +35,7 @@ export function createSessionValue(): string {
 }
 
 export function verifySessionValue(value: string | undefined): boolean {
-  if (!value) return false;
+  if (!value || !getAdminPassword()) return false;
   const lastDot = value.lastIndexOf(".");
   if (lastDot === -1) return false;
   const payload = value.slice(0, lastDot);

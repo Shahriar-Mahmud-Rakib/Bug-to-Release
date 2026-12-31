@@ -4,11 +4,14 @@ const COOKIE_NAME = "btr_admin_session";
 const SESSION_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 function getSecret(): string {
-  return process.env.ADMIN_PASSWORD || "bugtorelease-admin";
+  const configured = process.env.ADMIN_PASSWORD?.trim();
+  if (configured) return configured;
+  return process.env.NODE_ENV === "production" ? "" : "bugtorelease-admin";
 }
 
 async function verifyAdminCookie(value: string | undefined): Promise<boolean> {
-  if (!value) return false;
+  const secret = getSecret();
+  if (!value || !secret) return false;
   const lastDot = value.lastIndexOf(".");
   if (lastDot === -1) return false;
   const payload = value.slice(0, lastDot);
@@ -24,7 +27,7 @@ async function verifyAdminCookie(value: string | undefined): Promise<boolean> {
     const enc = new TextEncoder();
     const key = await crypto.subtle.importKey(
       "raw",
-      enc.encode(getSecret()),
+      enc.encode(secret),
       { name: "HMAC", hash: "SHA-256" },
       false,
       ["sign"]

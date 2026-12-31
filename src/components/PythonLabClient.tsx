@@ -149,15 +149,17 @@ export function PythonLabClient() {
   const [completedIds, setCompletedIds] = useState<string[]>([]);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(PRACTICE_STORAGE_KEYS.python);
-      if (saved) {
-        const parsed = JSON.parse(saved) as string[];
-        if (Array.isArray(parsed)) setCompletedIds(parsed);
+    queueMicrotask(() => {
+      try {
+        const saved = localStorage.getItem(PRACTICE_STORAGE_KEYS.python);
+        if (saved) {
+          const parsed = JSON.parse(saved) as string[];
+          if (Array.isArray(parsed)) setCompletedIds(parsed);
+        }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
+    });
 
     let cancelled = false;
     async function initPyodide() {

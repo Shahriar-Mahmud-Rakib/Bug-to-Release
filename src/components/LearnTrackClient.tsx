@@ -153,7 +153,7 @@ export function LearnTrackClient({ initialDays }: LearnTrackClientProps) {
   useEffect(() => {
     const supabase = getSupabaseBrowserClient();
     if (!supabase) {
-      setAuthLoading(false);
+      queueMicrotask(() => setAuthLoading(false));
       return;
     }
 

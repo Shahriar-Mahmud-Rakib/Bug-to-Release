@@ -41,14 +41,16 @@ export function PracticeProgressBar() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    setProgress(getPracticeProgress());
-    const existing = getLabProfile();
-    setLabProfileState(existing);
-    void syncPracticeProgressToServer(
-      existing
-        ? { email: existing.email, fullName: existing.fullName || null }
-        : undefined
-    );
+    queueMicrotask(() => {
+      setProgress(getPracticeProgress());
+      const existing = getLabProfile();
+      setLabProfileState(existing);
+      void syncPracticeProgressToServer(
+        existing
+          ? { email: existing.email, fullName: existing.fullName || null }
+          : undefined
+      );
+    });
   }, []);
 
   async function handleSaveLabProfile(e: FormEvent) {

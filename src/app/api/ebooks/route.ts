@@ -21,9 +21,12 @@ export async function GET() {
     if (authed) {
       return NextResponse.json({ ebooks });
     }
-    const publicEbooks = ebooks.map(
-      ({ downloadUrl: _d, pdfName: _p, ...rest }) => rest
-    );
+    const publicEbooks = ebooks.map((ebook) => {
+      const { downloadUrl, pdfName, ...rest } = ebook;
+      void downloadUrl;
+      void pdfName;
+      return rest;
+    });
     return NextResponse.json({ ebooks: publicEbooks });
   } catch (err) {
     return NextResponse.json(

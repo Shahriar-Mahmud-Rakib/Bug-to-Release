@@ -198,9 +198,13 @@ export async function getAllEbooksAsync(): Promise<
  */
 export async function getPublicEbooksAsync(): Promise<EbookItem[]> {
   const ebooks = await getAllEbooksAsync();
-  return ebooks.map(
-    ({ downloadUrl: _d, storagePath: _s, pdfName: _p, ...rest }) => rest
-  );
+  return ebooks.map((ebook) => {
+    const { downloadUrl, storagePath, pdfName, ...rest } = ebook;
+    void downloadUrl;
+    void storagePath;
+    void pdfName;
+    return rest;
+  });
 }
 
 export async function saveEbookAsync(

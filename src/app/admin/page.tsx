@@ -24,7 +24,6 @@ import {
   Menu,
   RefreshCw,
   Search,
-  Send,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
@@ -32,7 +31,6 @@ import {
   Trash2,
   Users,
   X,
-  XCircle,
 } from "lucide-react";
 import type {
   EbookOrder,
@@ -695,7 +693,7 @@ Bug to Release`;
 
   const activeNav = navItems.find((n) => n.id === activeSection) || navItems[0];
 
-  const SidebarContent = () => (
+  const renderSidebarContent = () => (
     <div className="flex h-full flex-col overflow-hidden">
       {/* Brand Header */}
       <div className="flex shrink-0 items-center gap-3 border-b border-[#E2E8F0] px-5 py-4">
@@ -800,7 +798,7 @@ Bug to Release`;
       {/* Desktop Left Sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-[#E2E8F0] bg-white lg:block">
         <div className="sticky top-0 h-screen">
-          <SidebarContent />
+          {renderSidebarContent()}
         </div>
       </aside>
 
@@ -822,7 +820,7 @@ Bug to Release`;
             >
               <X className="h-4 w-4" />
             </button>
-            <SidebarContent />
+            {renderSidebarContent()}
           </div>
         </div>
       )}

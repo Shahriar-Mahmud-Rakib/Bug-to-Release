@@ -57,14 +57,16 @@ export function CertificateClient() {
   const [issueDate, setIssueDate] = useState("");
 
   useEffect(() => {
-    setProgress(getPracticeProgress());
-    setIssueDate(
-      new Date().toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    );
+    queueMicrotask(() => {
+      setProgress(getPracticeProgress());
+      setIssueDate(
+        new Date().toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })
+      );
+    });
 
     const supabase = getSupabaseBrowserClient();
     if (!supabase) return;

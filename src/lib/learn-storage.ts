@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { INITIAL_LEARNING_DAYS, type LearningDay } from "@/lib/learn-seed";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DAYS_FILE = path.join(DATA_DIR, "learning-days.json");
@@ -34,19 +34,6 @@ export interface DailyTaskSubmission {
   feedback_bn_en: string;
   tip: string;
   created_at: string;
-}
-
-function getSupabaseAdmin(): SupabaseClient | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const key = (
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  )?.trim();
-  if (!url || !key) return null;
-  return createClient(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
 }
 
 async function readLocal<T>(filePath: string, fallback: T): Promise<T> {

@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   Code2,
   Download,
-  FileCheck2,
   GraduationCap,
   Layers,
   Quote,

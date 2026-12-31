@@ -4,7 +4,6 @@ import { useEffect, useState, type FormEvent } from "react";
 import {
   CheckCircle2,
   Edit3,
-  GraduationCap,
   Loader2,
   Plus,
   Trash2,
@@ -51,7 +50,21 @@ export function AdminLearningManager({ onToast }: AdminLearningManagerProps) {
   }
 
   useEffect(() => {
-    void loadDays();
+    let active = true;
+    void (async () => {
+      try {
+        const res = await fetch("/api/learn/days");
+        if (res.ok && active) {
+          const data = (await res.json()) as { days?: LearningDay[] };
+          setDays(data.days ?? []);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
   }, []);
 
   function resetForm(nextDay?: number) {

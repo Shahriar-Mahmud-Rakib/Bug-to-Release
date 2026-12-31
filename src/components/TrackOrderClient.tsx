@@ -103,7 +103,9 @@ export function TrackOrderClient() {
 
   useEffect(() => {
     if (initialEmail && initialRef) {
-      void runLookup(initialEmail, initialRef);
+      queueMicrotask(() => {
+        void runLookup(initialEmail, initialRef);
+      });
     }
   }, [initialEmail, initialRef, runLookup]);
 

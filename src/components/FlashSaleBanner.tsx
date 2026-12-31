@@ -29,12 +29,8 @@ export function FlashSaleBanner({ event }: { event: SaleEventConfig }) {
   );
 
   useEffect(() => {
-    if (!event.is_active) {
-      setTimeLeft(null);
-      return;
-    }
+    if (!event.is_active) return;
     const update = () => setTimeLeft(getTimeLeft(event.ends_at));
-    update();
     const timer = setInterval(update, 1000);
     return () => clearInterval(timer);
   }, [event.is_active, event.ends_at]);

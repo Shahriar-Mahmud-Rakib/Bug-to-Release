@@ -158,16 +158,18 @@ export function SqlLabClient() {
   }, []);
 
   useEffect(() => {
-    void initDatabase();
-    try {
-      const saved = localStorage.getItem(PRACTICE_STORAGE_KEYS.sql);
-      if (saved) {
-        const parsed = JSON.parse(saved) as string[];
-        if (Array.isArray(parsed)) setCompletedIds(parsed);
+    queueMicrotask(() => {
+      void initDatabase();
+      try {
+        const saved = localStorage.getItem(PRACTICE_STORAGE_KEYS.sql);
+        if (saved) {
+          const parsed = JSON.parse(saved) as string[];
+          if (Array.isArray(parsed)) setCompletedIds(parsed);
+        }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
+    });
     return () => {
       dbRef.current?.close();
     };

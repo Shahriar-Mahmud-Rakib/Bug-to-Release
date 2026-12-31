@@ -47,18 +47,20 @@ export function AutomationRepoClient() {
   const [result, setResult] = useState<VerifyResult | null>(null);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(PRACTICE_STORAGE_KEYS.github);
-      if (saved) {
-        const parsed = JSON.parse(saved) as VerifyResult;
-        if (parsed?.verified) {
-          setResult(parsed);
-          setRepoUrl(parsed.repo || "");
+    queueMicrotask(() => {
+      try {
+        const saved = localStorage.getItem(PRACTICE_STORAGE_KEYS.github);
+        if (saved) {
+          const parsed = JSON.parse(saved) as VerifyResult;
+          if (parsed?.verified) {
+            setResult(parsed);
+            setRepoUrl(parsed.repo || "");
+          }
         }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
+    });
   }, []);
 
   async function handleCopyWorkflow() {

@@ -93,9 +93,9 @@ export function Navbar() {
                     setActiveHash("");
                   }
                 }}
-                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition ${
+                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? "bg-white text-[#0369A1] font-semibold shadow-sm"
+                    ? "bg-white text-[#0369A1] font-semibold shadow-sm ring-1 ring-white/40"
                     : "text-white/90 hover:bg-white/15 hover:text-white"
                 }`}
               >

@@ -38,6 +38,7 @@ import type {
   OrderStatus,
   ResourceLead,
 } from "@/lib/storage";
+import { SpotlightCard } from "@/components/MotionPrimitives";
 import type { BlogPostMeta } from "@/lib/blog";
 import type { EbookItem } from "@/lib/config";
 import type { FreeResourceItem } from "@/lib/catalog";
@@ -898,11 +899,11 @@ Bug to Release`;
 
           {/* OVERVIEW SECTION */}
           {activeSection === "overview" && (
-            <div className="space-y-8">
+            <div className="space-y-8 btr-tab-enter">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#15803D]">
-                    <span className="h-2 w-2 rounded-full bg-[#15803D]" />
+                  <div className="btr-shiny-pill inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-3 py-1 font-mono text-xs font-semibold text-[#15803D]">
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-[#15803D]" />
                     Platform Live • Overview
                   </div>
                   <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
@@ -929,40 +930,49 @@ Bug to Release`;
               {/* Unified 10-Card KPI Grid */}
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 {/* Row 1 */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOrderStatusFilter("verified");
-                    setActiveSection("orders");
-                  }}
-                  className="rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-xs transition hover:border-[#86EFAC]"
+                <SpotlightCard
+                  spotlightColor="rgba(16, 185, 129, 0.14)"
+                  className="rounded-2xl border border-[#E2E8F0] bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#86EFAC] hover:shadow-md"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DCFCE7]">
-                    <DollarSign className="h-5 w-5 text-[#15803D]" />
-                  </div>
-                  <p className="mt-4 text-xs font-medium text-[#64748B]">
-                    Verified Revenue (BDT)
-                  </p>
-                  <p className="mt-1 font-mono text-2xl font-extrabold text-[#15803D]">
-                    ৳{verifiedRevenue}
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#64748B]">
-                    {verifiedCount} verified e-book{" "}
-                    {verifiedCount === 1 ? "sale" : "sales"}
-                  </p>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOrderStatusFilter("verified");
+                      setActiveSection("orders");
+                    }}
+                    className="h-full w-full p-5 text-left"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DCFCE7]">
+                      <DollarSign className="h-5 w-5 text-[#15803D]" />
+                    </div>
+                    <p className="mt-4 text-xs font-medium text-[#64748B]">
+                      Verified Revenue (BDT)
+                    </p>
+                    <p className="mt-1 font-mono text-2xl font-extrabold text-[#15803D]">
+                      ৳{verifiedRevenue}
+                    </p>
+                    <p className="mt-1 text-[11px] text-[#64748B]">
+                      {verifiedCount} verified e-book{" "}
+                      {verifiedCount === 1 ? "sale" : "sales"}
+                    </p>
+                  </button>
+                </SpotlightCard>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOrderStatusFilter("pending");
-                    setActiveSection("orders");
-                  }}
-                  className="rounded-2xl border border-[#FACC15] bg-[#FEFCE8] p-5 text-left shadow-xs transition hover:brightness-98"
+                <SpotlightCard
+                  spotlightColor="rgba(245, 158, 11, 0.16)"
+                  className="rounded-2xl border border-[#FACC15] bg-[#FEFCE8] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white">
-                    <Clock className="h-5 w-5 text-[#B45309]" />
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOrderStatusFilter("pending");
+                      setActiveSection("orders");
+                    }}
+                    className="h-full w-full p-5 text-left"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white">
+                      <Clock className="h-5 w-5 text-[#B45309]" />
+                    </div>
                   <p className="mt-4 text-xs font-medium text-[#713F12]">
                     Pending Verifications
                   </p>
@@ -973,6 +983,7 @@ Bug to Release`;
                     bKash / Rocket TrxIDs awaiting check
                   </p>
                 </button>
+                </SpotlightCard>
 
                 <button
                   type="button"

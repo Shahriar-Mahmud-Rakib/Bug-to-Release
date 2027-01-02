@@ -17,6 +17,7 @@ import type {
   PlatformUserSegment,
 } from "@/app/api/admin/users-lab/route";
 import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
+import { SpotlightCard } from "@/components/MotionPrimitives";
 
 type FilterTab = "all" | PlatformUserSegment;
 
@@ -266,8 +267,11 @@ export function AdminUsersLabManager({
       )}
 
       {/* 4 Real-Time KPI Cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 btr-tab-enter">
+        <SpotlightCard
+          spotlightColor="rgba(2, 132, 199, 0.12)"
+          className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+        >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#64748B]">
               Total Platform Users
@@ -282,9 +286,12 @@ export function AdminUsersLabManager({
           <p className="mt-1 text-[11px] text-[#64748B]">
             Combined learners &amp; lab sessions
           </p>
-        </div>
+        </SpotlightCard>
 
-        <div className="rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-5 shadow-xs">
+        <SpotlightCard
+          spotlightColor="rgba(2, 132, 199, 0.14)"
+          className="rounded-2xl border border-[#BAE6FD] bg-[#F0F9FF] p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+        >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#0369A1]">
               Free Practice Lab Users
@@ -299,9 +306,12 @@ export function AdminUsersLabManager({
           <p className="mt-1 text-[11px] text-[#0369A1]">
             Practicing in sandboxes &amp; drills
           </p>
-        </div>
+        </SpotlightCard>
 
-        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+        <SpotlightCard
+          spotlightColor="rgba(16, 185, 129, 0.14)"
+          className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+        >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#64748B]">
               30-Day Free Trial (Days 1–5)
@@ -316,9 +326,12 @@ export function AdminUsersLabManager({
           <p className="mt-1 text-[11px] text-[#64748B]">
             Signed-up learners on free days
           </p>
-        </div>
+        </SpotlightCard>
 
-        <div className="rounded-2xl border border-[#FACC15] bg-[#FEFCE8] p-5 shadow-xs">
+        <SpotlightCard
+          spotlightColor="rgba(245, 158, 11, 0.16)"
+          className="rounded-2xl border border-[#FACC15] bg-[#FEFCE8] p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+        >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#713F12]">
               30-Day Paid Unlocked (Days 6–30)
@@ -333,7 +346,7 @@ export function AdminUsersLabManager({
           <p className="mt-1 text-[11px] text-[#713F12]">
             Unlocked via Book 01 or Admin
           </p>
-        </div>
+        </SpotlightCard>
       </div>
 
       {/* Filter Tabs + Search */}

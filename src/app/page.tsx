@@ -24,6 +24,7 @@ import { EbookSeriesSection } from "@/components/EbookSeriesSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FlashSaleBanner } from "@/components/FlashSaleBanner";
 import { FreeVaultSection } from "@/components/FreeVaultSection";
+import { RevealItem, SpotlightCard } from "@/components/MotionPrimitives";
 import { ScrollToNewsletterButton } from "@/components/ScrollToNewsletterButton";
 import { TrustBar } from "@/components/TrustBar";
 import {
@@ -85,7 +86,7 @@ export default function HomePage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="space-y-6 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#06B6D4]/40 bg-[#06B6D4]/15 px-4 py-1.5 font-mono text-xs font-semibold text-[#22D3EE] backdrop-blur-xs">
+              <div className="btr-shiny-pill inline-flex items-center gap-2 rounded-full border border-[#06B6D4]/40 bg-[#06B6D4]/15 px-4 py-1.5 font-mono text-xs font-semibold text-[#22D3EE] backdrop-blur-xs">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-[#10B981]" />
                 Practical SQA Playbooks &amp; Engineering Insights
               </div>
@@ -160,7 +161,7 @@ export default function HomePage() {
 
           {/* 4 SQA Pillars Strip */}
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SQA_PILLARS.map((pillar) => {
+            {SQA_PILLARS.map((pillar, idx) => {
               const Icon = pillar.icon;
               const badgeClass =
                 pillar.tone === "yellow"
@@ -168,23 +169,31 @@ export default function HomePage() {
                   : pillar.tone === "emerald"
                     ? "border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]"
                     : "border-[#BAE6FD] bg-[#E0F2FE] text-[#0369A1]";
+              const spotColor =
+                pillar.tone === "yellow"
+                  ? "rgba(245, 158, 11, 0.14)"
+                  : pillar.tone === "emerald"
+                    ? "rgba(16, 185, 129, 0.14)"
+                    : "rgba(2, 132, 199, 0.14)";
               return (
-                <div
-                  key={pillar.title}
-                  className="rounded-2xl border border-white/15 bg-white p-5 shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl"
-                >
-                  <div
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${badgeClass}`}
+                <RevealItem key={pillar.title} delayMs={idx * 70}>
+                  <SpotlightCard
+                    spotlightColor={spotColor}
+                    className="h-full rounded-2xl border border-white/15 bg-white p-5 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                   >
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h2 className="mt-3 text-sm font-bold text-[#0F172A]">
-                    {pillar.title}
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#475569]">
-                    {pillar.desc}
-                  </p>
-                </div>
+                    <div
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${badgeClass}`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h2 className="mt-3 text-sm font-bold text-[#0F172A]">
+                      {pillar.title}
+                    </h2>
+                    <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                      {pillar.desc}
+                    </p>
+                  </SpotlightCard>
+                </RevealItem>
               );
             })}
           </div>
@@ -252,46 +261,61 @@ export default function HomePage() {
           </div>
 
           <div className="mt-7 grid gap-6 md:grid-cols-3">
-            <div className="rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:border-[#38BDF8] hover:shadow-md">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7]">
-                <GraduationCap className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 text-lg font-extrabold text-[#0F172A]">
-                Aspiring &amp; Junior QA Engineers
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#334155]">
-                Move beyond basic UI click-testing. Master structured test
-                design, DevTools network forensics, and clear defect reports
-                that developers respect.
-              </p>
-            </div>
+            <RevealItem delayMs={0}>
+              <SpotlightCard
+                spotlightColor="rgba(2, 132, 199, 0.12)"
+                className="h-full rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:border-[#38BDF8] hover:shadow-md"
+              >
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7]">
+                  <GraduationCap className="h-6 w-6" />
+                </div>
+                <h3 className="mt-5 text-lg font-extrabold text-[#0F172A]">
+                  Aspiring &amp; Junior QA Engineers
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                  Move beyond basic UI click-testing. Master structured test
+                  design, DevTools network forensics, and clear defect reports
+                  that developers respect.
+                </p>
+              </SpotlightCard>
+            </RevealItem>
 
-            <div className="rounded-3xl border border-[#FACC15] bg-[#FEFCE8] p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#FDE047] bg-white text-[#713F12]">
-                <Terminal className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 text-lg font-extrabold text-[#0F172A]">
-                Mid-Level Manual &amp; API Testers
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#334155]">
-                Level up into Postman automated assertions, k6 load testing,
-                OWASP Top 10 security checks, and Playwright CI/CD pipelines.
-              </p>
-            </div>
+            <RevealItem delayMs={80}>
+              <SpotlightCard
+                spotlightColor="rgba(245, 158, 11, 0.14)"
+                className="h-full rounded-3xl border border-[#FACC15] bg-[#FEFCE8] p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#FDE047] bg-white text-[#713F12]">
+                  <Terminal className="h-6 w-6" />
+                </div>
+                <h3 className="mt-5 text-lg font-extrabold text-[#0F172A]">
+                  Mid-Level Manual &amp; API Testers
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                  Level up into Postman automated assertions, k6 load testing,
+                  OWASP Top 10 security checks, and Playwright CI/CD pipelines.
+                </p>
+              </SpotlightCard>
+            </RevealItem>
 
-            <div className="rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:border-[#38BDF8] hover:shadow-md">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]">
-                <Briefcase className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 text-lg font-extrabold text-[#0F172A]">
-                Business Analysts &amp; Tech Leads
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#334155]">
-                Turn ambiguous product specs into testable acceptance criteria,
-                catch edge cases early, and standardize release sign-off across
-                your squad.
-              </p>
-            </div>
+            <RevealItem delayMs={160}>
+              <SpotlightCard
+                spotlightColor="rgba(16, 185, 129, 0.12)"
+                className="h-full rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:border-[#38BDF8] hover:shadow-md"
+              >
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]">
+                  <Briefcase className="h-6 w-6" />
+                </div>
+                <h3 className="mt-5 text-lg font-extrabold text-[#0F172A]">
+                  Business Analysts &amp; Tech Leads
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                  Turn ambiguous product specs into testable acceptance criteria,
+                  catch edge cases early, and standardize release sign-off across
+                  your squad.
+                </p>
+              </SpotlightCard>
+            </RevealItem>
           </div>
         </div>
       </section>
@@ -362,60 +386,81 @@ export default function HomePage() {
           </div>
 
           <div className="mt-7 grid gap-6 md:grid-cols-3">
-            <div className="flex flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm">
-              <div>
-                <Quote className="h-7 w-7 text-[#38BDF8]" />
-                <p className="mt-4 text-sm leading-relaxed text-[#334155]">
-                  &ldquo;The DevTools network forensics checklist alone helped me
-                  isolate a silent 422 payload bug before our production
-                  release. Zero fluff, straight to the steps.&rdquo;
-                </p>
-              </div>
-              <div className="mt-6 border-t border-[#E2E8F0] pt-4">
-                <p className="text-sm font-bold text-[#0F172A]">
-                  Senior SQA Engineer
-                </p>
-                <p className="font-mono text-xs text-[#64748B]">
-                  FinTech SaaS Team • Dhaka
-                </p>
-              </div>
-            </div>
+            <RevealItem delayMs={0}>
+              <SpotlightCard
+                spotlightColor="rgba(56, 189, 248, 0.12)"
+                className="h-full rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition hover:shadow-md"
+              >
+                <div className="flex h-full flex-col justify-between">
+                  <div>
+                    <Quote className="h-7 w-7 text-[#38BDF8]" />
+                    <p className="mt-4 text-sm leading-relaxed text-[#334155]">
+                      &ldquo;The DevTools network forensics checklist alone helped me
+                      isolate a silent 422 payload bug before our production
+                      release. Zero fluff, straight to the steps.&rdquo;
+                    </p>
+                  </div>
+                  <div className="mt-6 border-t border-[#E2E8F0] pt-4">
+                    <p className="text-sm font-bold text-[#0F172A]">
+                      Senior SQA Engineer
+                    </p>
+                    <p className="font-mono text-xs text-[#64748B]">
+                      FinTech SaaS Team • Dhaka
+                    </p>
+                  </div>
+                </div>
+              </SpotlightCard>
+            </RevealItem>
 
-            <div className="flex flex-col justify-between rounded-3xl border border-[#FACC15] bg-[#FEFCE8] p-7 shadow-sm">
-              <div>
-                <Quote className="h-7 w-7 text-[#CA8A04]" />
-                <p className="mt-4 text-sm leading-relaxed text-[#334155]">
-                  &ldquo;Our bug reports used to bounce back as &lsquo;cannot
-                  reproduce&rsquo;. Adopting the Bug to Release ticket format
-                  cut developer triage time in half.&rdquo;
-                </p>
-              </div>
-              <div className="mt-6 border-t border-[#FDE047] pt-4">
-                <p className="text-sm font-bold text-[#0F172A]">QA Team Lead</p>
-                <p className="font-mono text-xs text-[#713F12]">
-                  E-Commerce Platform
-                </p>
-              </div>
-            </div>
+            <RevealItem delayMs={80}>
+              <SpotlightCard
+                spotlightColor="rgba(245, 158, 11, 0.14)"
+                className="h-full rounded-3xl border border-[#FACC15] bg-[#FEFCE8] p-7 shadow-sm transition hover:shadow-md"
+              >
+                <div className="flex h-full flex-col justify-between">
+                  <div>
+                    <Quote className="h-7 w-7 text-[#CA8A04]" />
+                    <p className="mt-4 text-sm leading-relaxed text-[#334155]">
+                      &ldquo;Our bug reports used to bounce back as &lsquo;cannot
+                      reproduce&rsquo;. Adopting the Bug to Release ticket format
+                      cut developer triage time in half.&rdquo;
+                    </p>
+                  </div>
+                  <div className="mt-6 border-t border-[#FDE047] pt-4">
+                    <p className="text-sm font-bold text-[#0F172A]">QA Team Lead</p>
+                    <p className="font-mono text-xs text-[#713F12]">
+                      E-Commerce Platform
+                    </p>
+                  </div>
+                </div>
+              </SpotlightCard>
+            </RevealItem>
 
-            <div className="flex flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm">
-              <div>
-                <Quote className="h-7 w-7 text-[#38BDF8]" />
-                <p className="mt-4 text-sm leading-relaxed text-[#334155]">
-                  &ldquo;Finally an SQA resource that connects business
-                  requirements with real Postman API assertions and mobile edge
-                  cases.&rdquo;
-                </p>
-              </div>
-              <div className="mt-6 border-t border-[#E2E8F0] pt-4">
-                <p className="text-sm font-bold text-[#0F172A]">
-                  Business Analyst &amp; QA Lead
-                </p>
-                <p className="font-mono text-xs text-[#64748B]">
-                  Enterprise Software • SaaS
-                </p>
-              </div>
-            </div>
+            <RevealItem delayMs={160}>
+              <SpotlightCard
+                spotlightColor="rgba(56, 189, 248, 0.12)"
+                className="h-full rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition hover:shadow-md"
+              >
+                <div className="flex h-full flex-col justify-between">
+                  <div>
+                    <Quote className="h-7 w-7 text-[#38BDF8]" />
+                    <p className="mt-4 text-sm leading-relaxed text-[#334155]">
+                      &ldquo;Finally an SQA resource that connects business
+                      requirements with real Postman API assertions and mobile edge
+                      cases.&rdquo;
+                    </p>
+                  </div>
+                  <div className="mt-6 border-t border-[#E2E8F0] pt-4">
+                    <p className="text-sm font-bold text-[#0F172A]">
+                      Business Analyst &amp; QA Lead
+                    </p>
+                    <p className="font-mono text-xs text-[#64748B]">
+                      Enterprise Software • SaaS
+                    </p>
+                  </div>
+                </div>
+              </SpotlightCard>
+            </RevealItem>
           </div>
         </div>
       </section>

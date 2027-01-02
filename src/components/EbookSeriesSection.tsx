@@ -16,6 +16,7 @@ import { EBOOKS, type EbookItem } from "@/lib/config";
 import { TocModal } from "@/components/TocModal";
 import { CheckoutModal } from "@/components/CheckoutModal";
 import { SampleReaderModal } from "@/components/SampleReaderModal";
+import { RevealItem, SpotlightCard } from "@/components/MotionPrimitives";
 
 interface EbookSeriesSectionProps {
   ebooks?: EbookItem[];
@@ -74,14 +75,20 @@ export function EbookSeriesSection({
               : 0;
 
           return (
-            <div
-              key={book.id}
-              className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-white transition-all duration-300 hover:-translate-y-1 ${
-                isAvailable
-                  ? "border-[#F59E0B]/60 shadow-xl shadow-slate-900/10 hover:shadow-2xl"
-                  : "border-[#E2E8F0] shadow-sm hover:border-[#38BDF8] hover:shadow-lg"
-              }`}
-            >
+            <RevealItem key={book.id} delayMs={idx * 90} className="h-full">
+              <SpotlightCard
+                spotlightColor={
+                  isAvailable
+                    ? "rgba(245, 158, 11, 0.14)"
+                    : "rgba(14, 165, 233, 0.12)"
+                }
+                className={`flex h-full flex-col rounded-3xl border bg-white transition-all duration-300 hover:-translate-y-1 ${
+                  isAvailable
+                    ? "border-[#F59E0B]/60 shadow-xl shadow-slate-900/10 hover:shadow-2xl"
+                    : "border-[#E2E8F0] shadow-sm hover:border-[#38BDF8] hover:shadow-lg"
+                }`}
+              >
+                <div className="flex h-full flex-col">
               {/* Diagonal Discount Ribbon on Book 01 */}
               {discountPct > 0 && (
                 <div className="pointer-events-none absolute right-0 top-0 z-20 h-24 w-24 overflow-hidden">
@@ -278,7 +285,9 @@ export function EbookSeriesSection({
                   )}
                 </div>
               </div>
-            </div>
+              </div>
+              </SpotlightCard>
+            </RevealItem>
           );
         })}
       </div>

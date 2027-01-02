@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, Download, Users } from "lucide-react";
 import type { TrustStats } from "@/lib/trust-stats";
+import { SpotlightCard } from "@/components/MotionPrimitives";
 
 interface TrustBarProps {
   initialStats?: TrustStats;
@@ -140,7 +141,10 @@ export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {
       className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-3"
     >
       {/* Card 1: Active QA Learners */}
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5">
+      <SpotlightCard
+        spotlightColor="rgba(16, 185, 129, 0.12)"
+        className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"
+      >
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86EFAC] bg-[#DCFCE7] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#15803D]">
             <span className="relative flex h-2 w-2">
@@ -162,10 +166,13 @@ export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {
         <p className="mt-0.5 text-xs leading-snug text-[#475569]">
           Practicing real-world bugs in Lab
         </p>
-      </div>
+      </SpotlightCard>
 
       {/* Card 2: Free QA Playbooks */}
-      <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-[#F0F9FF]/70 p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5">
+      <SpotlightCard
+        spotlightColor="rgba(2, 132, 199, 0.12)"
+        className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-[#F0F9FF]/70 p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"
+      >
         <div className="flex items-center justify-between">
           <span className="rounded-full border border-[#BAE6FD] bg-[#E0F2FE] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#0369A1]">
             FREE VAULT
@@ -183,10 +190,13 @@ export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {
         <p className="mt-0.5 text-xs leading-snug text-[#475569]">
           Instant Bangla &amp; English PDF guides
         </p>
-      </div>
+      </SpotlightCard>
 
       {/* Card 3: Guides Downloaded */}
-      <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-[#FEFCE8]/70 p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5">
+      <SpotlightCard
+        spotlightColor="rgba(245, 158, 11, 0.14)"
+        className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-[#FEFCE8]/70 p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"
+      >
         <div className="flex items-center justify-between">
           <span className="rounded-full border border-[#FDE047] bg-[#FEF9C3] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#713F12]">
             COMMUNITY
@@ -204,7 +214,7 @@ export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {
         <p className="mt-0.5 text-xs leading-snug text-[#475569]">
           Used for interview &amp; release prep
         </p>
-      </div>
+      </SpotlightCard>
     </div>
   );
 }

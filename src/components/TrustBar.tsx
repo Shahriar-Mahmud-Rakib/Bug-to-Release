@@ -143,7 +143,7 @@ export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {
       {/* Card 1: Active QA Learners */}
       <SpotlightCard
         spotlightColor="rgba(52, 211, 153, 0.22)"
-        className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/40 hover:bg-white/[0.07]"
+        className="rounded-2xl border border-white/10 border-b-2 border-b-emerald-400/70 bg-white/[0.04] p-5 shadow-[0_8px_24px_-12px_rgba(16,185,129,0.35)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/40 hover:border-b-emerald-400 hover:bg-white/[0.07]"
       >
         <div className="flex items-center justify-between">
           <span className="btr-shiny-pill inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
@@ -171,15 +171,12 @@ export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {
         <p className="mt-0.5 text-xs text-slate-300">
           Practicing real-world bugs in Lab
         </p>
-        <div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-          <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400" />
-        </div>
       </SpotlightCard>
 
       {/* Card 2: Free QA Playbooks */}
       <SpotlightCard
         spotlightColor="rgba(56, 189, 248, 0.22)"
-        className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40 hover:bg-white/[0.07]"
+        className="rounded-2xl border border-white/10 border-b-2 border-b-sky-400/70 bg-white/[0.04] p-5 shadow-[0_8px_24px_-12px_rgba(56,189,248,0.35)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40 hover:border-b-sky-400 hover:bg-white/[0.07]"
       >
         <div className="flex items-center justify-between">
           <span className="rounded-full border border-sky-400/30 bg-sky-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-sky-300">
@@ -203,15 +200,12 @@ export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {
         <p className="mt-0.5 text-xs text-slate-300">
           Instant Bangla &amp; English PDF guides
         </p>
-        <div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-          <div className="h-full w-full rounded-full bg-gradient-to-r from-sky-400 to-cyan-300" />
-        </div>
       </SpotlightCard>
 
       {/* Card 3: Guides Downloaded */}
       <SpotlightCard
         spotlightColor="rgba(251, 191, 36, 0.22)"
-        className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/40 hover:bg-white/[0.07]"
+        className="rounded-2xl border border-white/10 border-b-2 border-b-amber-400/70 bg-white/[0.04] p-5 shadow-[0_8px_24px_-12px_rgba(251,191,36,0.35)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/40 hover:border-b-amber-400 hover:bg-white/[0.07]"
       >
         <div className="flex items-center justify-between">
           <span className="rounded-full border border-amber-400/30 bg-amber-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-300">
@@ -235,9 +229,6 @@ export function TrustBar({ initialStats, variant = "hero" }: TrustBarProps) {
         <p className="mt-0.5 text-xs text-slate-300">
           Used for interview &amp; release prep
         </p>
-        <div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-          <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-amber-400 to-orange-400" />
-        </div>
       </SpotlightCard>
     </div>
   );

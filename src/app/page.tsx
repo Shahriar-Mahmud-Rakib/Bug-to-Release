@@ -578,15 +578,20 @@ export default function HomePage() {
       </section>
 
       {/* COMMUNITY & PLATFORM MOMENTUM KPI STRIP */}
-      <section className="border-t border-[#E2E8F0] bg-gradient-to-b from-[#F8FAFC] to-[#F0F9FF]/50 py-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#0B1120] via-[#0F172A] to-[#0F172A] py-10">
+        <div className="pointer-events-none absolute -top-24 left-1/4 h-64 w-64 rounded-full bg-[#06B6D4]/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 right-1/4 h-64 w-64 rounded-full bg-[#10B981]/12 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-6 text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-white px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0369A1] shadow-2xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+            <span className="btr-shiny-pill inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
               Real-Time Platform Pulse
             </span>
-            <h2 className="mt-2 text-xl font-extrabold text-[#0F172A] sm:text-2xl">
-              Community &amp; Platform Momentum
+            <h2 className="mt-2.5 text-xl font-extrabold text-white sm:text-2xl">
+              Community &amp;{" "}
+              <span className="bg-gradient-to-r from-[#22D3EE] to-[#34D399] bg-clip-text text-transparent">
+                Platform Momentum
+              </span>
             </h2>
           </div>
           <Suspense

@@ -578,10 +578,14 @@ export default function HomePage() {
       </section>
 
       {/* COMMUNITY & PLATFORM MOMENTUM KPI STRIP */}
-      <section className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-10">
+      <section className="border-t border-[#E2E8F0] bg-gradient-to-b from-[#F8FAFC] to-[#F0F9FF]/50 py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-6 text-center">
-            <h2 className="text-xl font-extrabold text-[#0F172A] sm:text-2xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-white px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0369A1] shadow-2xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+              Real-Time Platform Pulse
+            </span>
+            <h2 className="mt-2 text-xl font-extrabold text-[#0F172A] sm:text-2xl">
               Community &amp; Platform Momentum
             </h2>
           </div>
